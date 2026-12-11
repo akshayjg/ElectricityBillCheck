@@ -88,3 +88,5 @@ nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justi
 nav.bottom a { flex: 1; max-width: 112px; text-align: center; padding: 0.7rem 0.2rem; color: var(--muted);
   text-decoration: none; font-size: 0.8rem; font-weight: 600; min-height: 3.25rem; }
 nav.bottom a.on { color: var(--green); box-shadow: inset 0 3px 0 var(--green); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

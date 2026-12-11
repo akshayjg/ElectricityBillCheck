@@ -7,6 +7,7 @@ import { googleCalendarUrl, icsText, isAndroid } from "../reminder";
 import { addReading, parseReading, startCycle } from "../store";
 import type { AppContext, Screen } from "./context";
 import { field, h } from "./dom";
+import { needsBackup } from "./history";
 
 const fmtDate = (d: string, lang: string) =>
   new Date(`${d}T00:00:00`).toLocaleDateString(lang === "ml" ? "ml-IN" : "en-IN", { day: "numeric", month: "short" });
@@ -49,8 +50,11 @@ export const renderHome: Screen = (root, ctx) => {
   // 6. chart
   if (cycle.readings.length >= 2) root.append(h("section", { class: "card" }, h("h2", {}, t("home.chart")), chart(cycle, !!jump)));
 
-  // 7. reminder
+  // 7. reminder, backup nudge
   root.append(reminderCard(ctx));
+  if (needsBackup(ctx.storage, store)) {
+    root.append(h("section", { class: "card", "data-nudge": "backup" }, h("p", {}, t("home.backupNudge"), " ", h("a", { href: "#/history" }, t("hist.backup.save")))));
+  }
 };
 
 function readerDate(ctx: AppContext, cycle: Cycle) {
