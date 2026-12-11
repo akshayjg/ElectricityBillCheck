@@ -78,3 +78,14 @@ test("main-switch flash points to the KSEB section office", () => {
   click(ctx.root, "[data-action=flash-yes]");
   expect(ctx.root.textContent).toMatch(/KSEB section office/);
 });
+
+test("results that leave things switched off remind you to switch them back on", () => {
+  const ctx = blinkCtx({ impPerKwh: 3200 });
+  click(ctx.root, "[data-flow=alwaysOn]");
+  click(ctx.root, "[data-action=next]");
+  measure(ctx, [0, 9000, 18000, 27000, 36000]);
+  expect(ctx.root.textContent).toMatch(/fridge back on/i);
+  resetBlinkFlow();
+  const ctx2 = blinkCtx({ impPerKwh: 3200 });
+  expect(runEverythingOff(ctx2, true)).toMatch(/back on/i);
+});

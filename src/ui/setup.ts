@@ -1,8 +1,11 @@
 import type { Setup } from "../boards";
-import { today } from "../engine/dates";
+import { daysBetween, today } from "../engine/dates";
 import { parseReading, startCycle } from "../store";
 import type { Screen } from "./context";
 import { field, h, select } from "./dom";
+
+/** A bill's reading is at most about two months old; older usually means a mistyped year. */
+export const MAX_BILL_AGE_DAYS = 120;
 
 export const renderSetup: Screen = (root, ctx) => {
   const { t, store } = ctx;
@@ -35,6 +38,7 @@ export const renderSetup: Screen = (root, ctx) => {
     const kwh = parseReading(f("reading"));
     if (kwh === null) return void (alert.textContent = t("setup.err.reading"));
     if (!f("date") || f("date") > today()) return void (alert.textContent = t("setup.err.date"));
+    if (daysBetween(f("date"), today()) > MAX_BILL_AGE_DAYS) return void (alert.textContent = t("setup.err.dateOld"));
     if (ctx.save(startCycle({ ...store, setup }, f("date"), kwh))) ctx.go("#/home");
   };
 
