@@ -1,0 +1,18 @@
+:root {
+  --green: #0b5d3b;
+  --green-soft: #e6f2ec;
+  --ink: #1a1a1a;
+  --muted: #555;
+  --warn: #9a3412;
+  --warn-soft: #fff1e6;
+  --line: #d9d9d9;
+  font-family: system-ui, "Noto Sans Malayalam", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fff;
+}
+:lang(ml), [lang="ml"] { font-family: "Noto Sans Malayalam", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 1.4rem; margin: 0; }
