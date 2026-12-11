@@ -1,8 +1,11 @@
 // Everything tariff-specific hangs off a board. A board without `estimate` runs units-only (no rupees, no line).
+import { today } from "./engine/dates";
 import { computeBill } from "./engine/compute";
-import { computeTgBill } from "./engine/tg";
+import { computeGeneric, linesForTariff, type Scheme } from "./engine/generic";
+import { STATE_TARIFFS, VERIFIED_STATES } from "./tariff/states/index";
 
-export type BoardId = "kseb" | "tg" | "other";
+/** "kseb" (Kerala, its own tested calculator), "other" (units only), or a state code with a tariff file, e.g. "TG". */
+export type BoardId = string;
 export type Setup = {
   board: BoardId;
   months: 1 | 2;
@@ -13,49 +16,69 @@ export type Setup = {
   lang: "ml" | "en";
   state?: string; // STATES code; absent in data saved before states were added
   lineMonthly?: number; // the household's own limit (e.g. a free-units scheme), used where the board has no lines
-  gruhaJyothi?: boolean; // Telangana free-power scheme
+  scheme?: boolean; // registered for the state's free-power scheme
 };
 /** What the screens need from a bill estimate. */
 export type Estimate = { total: number; provisional: boolean };
 export type Board = {
   id: BoardId;
-  live: boolean; // rupee figures shown only for live boards (checked against official tables or real bills)
+  live: boolean; // false = figures not yet matched against real bills (shown only in preview mode)
   estimate?: (units: number, setup: Setup, date: string) => Estimate;
   lines?: (months: 1 | 2) => number[];
 };
 
-const BOARDS: Record<BoardId, Board> = {
-  kseb: {
-    id: "kseb",
-    live: true,
-    estimate: (units, s, date) =>
-      computeBill({ billDate: date, months: s.months, units: Math.round(units), phase: s.phase, connectedLoadW: s.connectedLoadW, bpl: s.bpl }),
-    // 250/month is the telescopic cliff; the non-telescopic slabs above it also step up.
-    lines: (months) => [250, 300, 350, 400, 500].map((x) => x * months),
-  },
-  tg: {
-    id: "tg",
-    live: false, // waiting for 5 real Telangana bills to match (docs/expansion-plan.md, Stage B rule 2)
-    estimate: (units, s, date) =>
-      computeTgBill({ billDate: date, units: Math.round(units), connectedLoadW: s.connectedLoadW, gruhaJyothi: !!s.gruhaJyothi }),
-    // category jumps at 100 and 200 (also the Gruha Jyothi line), then the slab steps
-    lines: () => [100, 200, 300, 400, 800],
-  },
-  other: { id: "other", live: true },
+const KSEB: Board = {
+  id: "kseb",
+  live: true,
+  estimate: (units, s, date) =>
+    computeBill({ billDate: date, months: s.months, units: Math.round(units), phase: s.phase, connectedLoadW: s.connectedLoadW, bpl: s.bpl }),
+  // 250/month is the telescopic cliff; the non-telescopic slabs above it also step up.
+  lines: (months) => [250, 300, 350, 400, 500].map((x) => x * months),
 };
+const OTHER: Board = { id: "other", live: true };
 
-export const board = (id: BoardId): Board => BOARDS[id];
-
-const STATE_BOARD: Record<string, BoardId> = { KL: "kseb", TG: "tg" };
-/** The board for a state, or units-only ("other") until that state's board is live. */
-export function boardFor(state: string): BoardId {
-  const id = STATE_BOARD[state];
-  return id && BOARDS[id].live ? id : "other";
+export function board(id: BoardId): Board {
+  if (id === "kseb") return KSEB;
+  const f = STATE_TARIFFS[id];
+  if (!f) return OTHER;
+  return {
+    id,
+    live: VERIFIED_STATES.has(id),
+    estimate: (units, s, date) =>
+      computeGeneric(f, { billDate: date, units: Math.round(units), months: s.months, connectedLoadW: s.connectedLoadW, scheme: !!s.scheme }),
+    lines: (months) => linesForTariff(f, today(), months),
+  };
 }
 
-/** Units lines for this bill: the board's own slabs, else the household's own monthly limit × months. */
-export function linesFor(s: Setup): number[] | undefined {
+export const isKnownBoard = (id: unknown): boolean => id === "kseb" || id === "other" || (typeof id === "string" && id in STATE_TARIFFS);
+
+/** Preview mode (open the app once with ?preview) shows unverified states' figures, to compare with real bills. */
+export function isPreview(): boolean {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem("detective.preview") === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** The board for a state: Kerala's own, a verified (or previewed) state tariff, else units-only. */
+export function boardFor(state: string, preview = isPreview()): BoardId {
+  if (state === "KL") return "kseb";
+  return STATE_TARIFFS[state] && (VERIFIED_STATES.has(state) || preview) ? state : "other";
+}
+
+export const schemeFor = (state: string): Scheme | undefined => STATE_TARIFFS[state]?.scheme;
+export const billingMonthsFor = (state: string): 1 | 2 | undefined => (state === "KL" ? 2 : STATE_TARIFFS[state]?.billingMonths);
+
+/** The board the screens should use: unverified state tariffs act as units-only unless preview mode is on. */
+export function activeBoard(s: Setup): Board {
   const b = board(s.board);
+  return b.live || isPreview() ? b : OTHER;
+}
+
+/** Units lines for this bill: the board's own, else the household's own monthly limit × months. */
+export function linesFor(s: Setup): number[] | undefined {
+  const b = activeBoard(s);
   if (b.lines) return b.lines(s.months);
   return s.lineMonthly ? [s.lineMonthly * s.months] : undefined;
 }

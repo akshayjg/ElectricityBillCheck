@@ -32,8 +32,13 @@ test("lines: KSEB uses its slabs; other states use the household's own limit, pe
 });
 
 test("Telangana's board is built but stays off until checked against real bills", () => {
-  expect(board("tg").live).toBe(false);
+  expect(board("TG").live).toBe(false);
   expect(boardFor("TG")).toBe("other");
-  expect(board("tg").lines!(1)).toEqual([100, 200, 300, 400, 800]);
+  expect(boardFor("TG", true)).toBe("TG"); // preview mode
+  expect(board("TG").lines!(1)).toEqual([100, 200]); // category jumps; 200 is also the Gruha Jyothi line
   expect(board("kseb").live).toBe(true);
+});
+
+test("an unknown board falls back to units-only", () => {
+  expect(board("ZZ").estimate).toBeUndefined();
 });

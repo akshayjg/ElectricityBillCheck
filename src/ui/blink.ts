@@ -1,4 +1,4 @@
-import { board } from "../boards";
+import { activeBoard } from "../boards";
 import { APPLIANCE_DEFAULTS } from "../content/drains";
 import { alwaysOnEstimate, applianceWatts, slowLoadCeiling, wattsFromTaps } from "../engine/blink";
 import { today } from "../engine/dates";
@@ -215,7 +215,7 @@ function nameForm(ctx: AppContext, off: number, on: number) {
 /** Extra rupees per month this appliance adds at its hours, slab effects included (KSEB only). */
 function monthlyCost(store: Store, watts: number, hoursPerDay?: number): { amount: number; provisional: boolean } | null {
   const s = store.setup!;
-  const b = board(s.board);
+  const b = activeBoard(s);
   const c = store.cycles.at(-1)!;
   const p = project(c);
   if (!b.estimate || !p || !hoursPerDay) return null;

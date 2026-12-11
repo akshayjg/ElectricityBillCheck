@@ -1,4 +1,4 @@
-import { boardFor, type Setup } from "../boards";
+import { billingMonthsFor, boardFor, schemeFor, type Setup } from "../boards";
 import { STATES } from "../content/states";
 import { addDays, daysBetween, today } from "../engine/dates";
 import { parseReading, startCycle } from "../store";
@@ -23,12 +23,24 @@ export const renderSetup: Screen = (root, ctx) => {
   const limit = h("input", { name: "limit", type: "number", inputmode: "numeric", min: "1", value: s?.lineMonthly ? String(s.lineMonthly) : "" });
   const limitField = field(t("setup.limit"), limit, t("setup.limit.hint"));
   limitField.setAttribute("data-field", "limit");
-  const syncLimit = () => {
-    limitField.hidden = state.value === "KL";
-    if (state.value === "TG" && !limit.value) limit.value = "200"; // Gruha Jyothi zero-bill limit
+  const months = select("months", String(s?.months ?? 2), [["2", t("setup.months.2")], ["1", t("setup.months.1")]]);
+  const scheme = h("input", { name: "scheme", type: "checkbox", checked: s?.scheme ?? false });
+  const schemeText = h("span", {});
+  const schemeField = h("label", { class: "check", "data-field": "scheme" }, scheme, schemeText);
+  const syncState = (changed: boolean) => {
+    const code = state.value;
+    const sc = schemeFor(code);
+    limitField.hidden = code === "KL";
+    schemeField.hidden = !sc;
+    if (sc) schemeText.textContent = t("setup.scheme", { name: sc.name });
+    // a scheme's free-units line doubles as the household's own limit while the state runs units-only
+    const free = sc?.kind === "zeroBillUpTo" ? sc.units : sc?.kind === "cappedSubsidy" ? sc.freeUpTo : undefined;
+    if (changed && free && !limit.value) limit.value = String(free);
+    const bm = billingMonthsFor(code);
+    if (changed && firstTime && bm) months.value = String(bm);
   };
-  state.addEventListener("change", syncLimit);
-  syncLimit();
+  state.addEventListener("change", () => syncState(true));
+  syncState(false);
 
   const onSave = () => {
     const f = (n: string) => (root.querySelector(`[name="${n}"]`) as HTMLInputElement).value;
@@ -47,6 +59,7 @@ export const renderSetup: Screen = (root, ctx) => {
       bpl: bpl.checked,
       impPerKwh: s?.impPerKwh,
       lang: ctx.lang,
+      ...(schemeFor(state.value) ? { scheme: scheme.checked } : {}),
     };
     if (!firstTime) {
       const c = store.cycles.at(-1);
@@ -70,9 +83,10 @@ export const renderSetup: Screen = (root, ctx) => {
       firstTime ? h("p", {}, t("setup.intro")) : null,
       field(t("setup.state"), state),
       limitField,
+      schemeField,
       firstTime ? field(t("setup.reading"), reading, t("setup.reading.hint")) : null,
       firstTime ? field(t("setup.date"), date, t("setup.date.hint")) : null,
-      field(t("setup.months"), select("months", String(s?.months ?? 2), [["2", t("setup.months.2")], ["1", t("setup.months.1")]])),
+      field(t("setup.months"), months),
       field(t("setup.phase"), select("phase", s?.phase ?? "1", [["1", t("setup.phase.1")], ["3", t("setup.phase.3")]]), t("setup.phase.hint")),
       field(t("setup.load"), load, t("setup.load.hint")),
       h("label", { class: "check" }, bpl, h("span", {}, t("setup.bpl"))),

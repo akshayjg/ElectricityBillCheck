@@ -1,4 +1,4 @@
-import { board } from "../boards";
+import { activeBoard } from "../boards";
 import { today } from "../engine/dates";
 import { formatRupees } from "../i18n/index";
 import type { Screen } from "./context";
@@ -7,7 +7,7 @@ import { h } from "./dom";
 export const renderAbout: Screen = (root, ctx) => {
   const { t, store } = ctx;
   const setup = store.setup!;
-  const b = board(setup.board);
+  const b = activeBoard(setup);
   const card = h("section", { class: "card" }, h("h2", {}, t("about.title")));
   root.append(card);
 

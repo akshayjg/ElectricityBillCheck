@@ -181,4 +181,6 @@ export const en: Record<string, string> = {
   "home.newBill.hint": "Enter the reading and date from your new bill. If your meter was replaced, enter the new meter's reading.",
   "home.err.newBillDate": "The date should be after this bill started and not in the future.",
   "home.err.future": "That date is in the future. Use today's date or earlier.",
+  "setup.scheme": "We're registered for {name} (free power scheme)",
+  "home.unverified": "Preview: these rupee figures haven't been checked against real bills yet.",
 };

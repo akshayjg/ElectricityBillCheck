@@ -1,4 +1,4 @@
-import { board, linesFor } from "../boards";
+import { activeBoard, linesFor } from "../boards";
 import { DRAINS, orderDrains, type DrainCard } from "../content/drains";
 import { ALWAYS_ON_HIGH_W } from "../engine/blink";
 import { project } from "../engine/projection";
@@ -60,7 +60,7 @@ function card(ctx: AppContext, d: DrainCard) {
  *  and whether fixing it alone keeps you under your first line. */
 function savings(ctx: AppContext, d: DrainCard): { amount?: number; provisional?: boolean; underLine?: number } | null {
   const s = ctx.store.setup!;
-  const b = board(s.board);
+  const b = activeBoard(s);
   const c = ctx.store.cycles.at(-1)!;
   const p = project(c);
   const limit = linesFor(s)?.[0];

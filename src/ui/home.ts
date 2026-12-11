@@ -1,4 +1,4 @@
-import { board, linesFor } from "../boards";
+import { activeBoard, linesFor } from "../boards";
 import { APPLIANCE_DEFAULTS } from "../content/drains";
 import { daysBetween, today } from "../engine/dates";
 import { detectJump, hoursLess, lineFor, project, type Cycle } from "../engine/projection";
@@ -79,7 +79,7 @@ function readerDate(ctx: AppContext, cycle: Cycle) {
 function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof project>) {
   const { t, store } = ctx;
   const setup = store.setup!;
-  const b = board(setup.board);
+  const b = activeBoard(setup);
 
   if (!cycle.readings.length) return h("section", { class: "card" }, h("p", {}, t("home.firstReading")));
   if (!p) return h("section", { class: "card" }, h("p", {}, t("home.tomorrow")));
@@ -105,6 +105,7 @@ function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof projec
   if (est) {
     card.append(h("p", {}, h("strong", {}, t("home.bill", { amount: formatRupees(est.total) })), " ", h("small", {}, t("home.bill.note"))));
     if (est.provisional) card.append(h("p", { class: "muted" }, t("home.provisional")));
+    if (!b.live) card.append(h("p", { class: "badge" }, t("home.unverified")));
   }
 
   const line = lines ? lineFor(p, lines) : null;

@@ -1,0 +1,132 @@
+// One calculator for every state's domestic tariff, driven by data files in src/tariff/states/.
+// All unit limits in the data are MONTHLY; a two-month bill doubles limits and monthly charges.
+
+/** [upTo monthly units (null = no limit), value] — the first row whose upTo ≥ units applies. */
+export type Step<T> = [upTo: number | null, value: T][];
+export type Slab = [upTo: number | null, rate: number]; // ₹/unit, telescopic within its group
+
+/**
+ * The bill's total units pick ONE group (first group whose maxUnits ≥ units); that group's slabs are applied
+ * telescopically. A plain telescopic tariff is one group. Kerala's "one rate on all units above 250" is a group
+ * with a single slab. Telangana's LT-I(A)/(B)(i)/(B)(ii) are three groups.
+ */
+export type Group = { maxUnits: number | null; slabs: Slab[] };
+
+export type DomesticTariff = {
+  effectiveFrom: string; // ISO date, inclusive
+  effectiveTo: string; // ISO date, inclusive
+  groups: Group[];
+  fixed?: {
+    perConnection?: Step<number>; // ₹/month by monthly units
+    perKw?: Step<number>; // ₹/kW/month by monthly units
+    kwRounding?: "exact" | "ceil"; // "ceil" = part of a kW counts as a whole kW (default exact)
+    minKw?: number;
+  };
+  customer?: Step<number>; // ₹/month (customer charge, meter rent…) by monthly units
+  duty?: { kind: "pctEnergy" | "pctEnergyFixed" | "perUnit"; value: number }; // % or ₹/unit
+};
+
+export type Scheme =
+  | { kind: "zeroBillUpTo"; units: number; name: string } // whole bill free up to N units/month; above, all payable
+  | { kind: "freeFirstUnits"; units: number; name: string } // energy charge of the first N units/month waived
+  | { kind: "cappedSubsidy"; freeUpTo: number; halfUpTo: number; cap: number; name: string }; // Delhi-style
+
+export type Source = { title: string; url: string; local?: string; pages?: string };
+
+export type StateTariffFile = {
+  state: string; // STATES code
+  discom: string; // whose tariff this is (other discoms in the state may differ)
+  regulator: string;
+  billingMonths: 1 | 2;
+  periods: DomesticTariff[];
+  scheme?: Scheme;
+  sources: Source[];
+  gaps: string[]; // what the official documents didn't settle; check on real bills
+  notes: string[];
+};
+
+export type GenericInput = { billDate: string; units: number; months: 1 | 2; connectedLoadW: number; scheme: boolean };
+export type GenericResult = {
+  provisional: boolean;
+  energy: number;
+  fixed: number;
+  customer: number;
+  duty: number;
+  subsidy: number; // scheme relief already taken off the total
+  total: number; // fuel/power-purchase surcharges are extra
+};
+
+const paise = (r: number) => Math.round(r * 100);
+const rupees = (p: number) => p / 100;
+const pick = <T>(table: Step<T>, units: number, months: number) =>
+  table.find(([upTo]) => upTo === null || units <= upTo * months)![1];
+
+export function periodFor(f: StateTariffFile, date: string): { t: DomesticTariff; provisional: boolean } {
+  const latest = f.periods.reduce((a, b) => (a.effectiveTo > b.effectiveTo ? a : b));
+  if (date > latest.effectiveTo) return { t: latest, provisional: true };
+  const t = f.periods.find((p) => p.effectiveFrom <= date && date <= p.effectiveTo);
+  if (!t) throw new Error(`No tariff known for ${date}`);
+  return { t, provisional: false };
+}
+
+/** Energy charge in paise for `units` (monthly limits × months), using the group the total falls in. */
+function energyPaise(t: DomesticTariff, units: number, months: number, cap = units): number {
+  const g = t.groups.find((x) => x.maxUnits === null || units <= x.maxUnits * months)!;
+  let left = Math.min(units, cap), prev = 0, sum = 0;
+  for (const [upTo, rate] of g.slabs) {
+    if (left <= 0) break;
+    const take = upTo === null ? left : Math.min(left, upTo * months - prev);
+    sum += take * paise(rate);
+    left -= take;
+    if (upTo !== null) prev = upTo * months;
+  }
+  return sum;
+}
+
+export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResult {
+  if (!Number.isInteger(b.units) || b.units < 0) throw new Error("units must be a whole number ≥ 0");
+  const { t, provisional } = periodFor(f, b.billDate);
+  const m = b.months;
+
+  const energy = energyPaise(t, b.units, m);
+  let kw = b.connectedLoadW / 1000;
+  if (t.fixed?.kwRounding === "ceil") kw = Math.ceil(kw);
+  kw = Math.max(kw, t.fixed?.minKw ?? 0);
+  const fixed =
+    (t.fixed?.perConnection ? paise(pick(t.fixed.perConnection, b.units, m)) * m : 0) +
+    (t.fixed?.perKw ? Math.round(paise(pick(t.fixed.perKw, b.units, m)) * kw) * m : 0);
+  const customer = t.customer ? paise(pick(t.customer, b.units, m)) * m : 0;
+  const duty =
+    !t.duty ? 0
+    : t.duty.kind === "perUnit" ? b.units * paise(t.duty.value)
+    : Math.round(((t.duty.kind === "pctEnergy" ? energy : energy + fixed) * t.duty.value) / 100);
+  const gross = energy + fixed + customer + duty;
+
+  let subsidy = 0;
+  const s = b.scheme ? f.scheme : undefined;
+  if (s?.kind === "zeroBillUpTo" && b.units <= s.units * m) subsidy = gross;
+  if (s?.kind === "freeFirstUnits") subsidy = energyPaise(t, b.units, m, s.units * m);
+  if (s?.kind === "cappedSubsidy") {
+    if (b.units <= s.freeUpTo * m) subsidy = gross;
+    else if (b.units <= s.halfUpTo * m) subsidy = Math.min(Math.round(gross / 2), paise(s.cap) * m);
+  }
+
+  return {
+    provisional,
+    energy: rupees(energy),
+    fixed: rupees(fixed),
+    customer: rupees(customer),
+    duty: rupees(duty),
+    subsidy: rupees(subsidy),
+    total: rupees(gross - subsidy),
+  };
+}
+
+/** Units where the bill jumps: each group boundary, plus the scheme's limit, scaled to the bill. */
+export function linesForTariff(f: StateTariffFile, date: string, months: 1 | 2): number[] {
+  const { t } = periodFor(f, date);
+  const lines = new Set(t.groups.map((g) => g.maxUnits).filter((x): x is number => x !== null));
+  if (f.scheme?.kind === "zeroBillUpTo") lines.add(f.scheme.units);
+  if (f.scheme?.kind === "cappedSubsidy") [f.scheme.freeUpTo, f.scheme.halfUpTo].forEach((x) => lines.add(x));
+  return [...lines].sort((a, b) => a - b).map((x) => x * months);
+}

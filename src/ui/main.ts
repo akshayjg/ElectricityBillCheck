@@ -92,4 +92,9 @@ export function mount(root: HTMLElement, storage: Storage): void {
 }
 
 const app = document.getElementById("app");
-if (app) mount(app, localStorage);
+if (app) {
+  // ?preview turns on unverified state figures (for checking them against real bills); ?preview=off turns it off.
+  const p = new URLSearchParams(location.search).get("preview");
+  if (p !== null) p === "off" ? localStorage.removeItem("detective.preview") : localStorage.setItem("detective.preview", "1");
+  mount(app, localStorage);
+}

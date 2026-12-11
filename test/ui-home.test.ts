@@ -140,3 +140,18 @@ test("switching language keeps what you've typed", () => {
   click(root, "[data-action=lang]");
   expect(root.querySelector<HTMLInputElement>("[name=kwh]")!.value).toBe("10333");
 });
+
+test("preview mode shows an unverified state's rupees with a warning; without preview, units only", () => {
+  const s = storeWith([["2026-10-21", 10200], ["2026-11-10", 10372]], "TG");
+  s.setup = { ...s.setup!, state: "TG", months: 1 };
+  s.cycles[0] = { ...s.cycles[0], expectedEndDate: "2026-11-30" };
+  expect(renderHome(s).text).not.toContain("₹");
+  localStorage.setItem("detective.preview", "1");
+  try {
+    const { text } = renderHome(s);
+    expect(text).toContain("₹");
+    expect(text).toMatch(/haven't been checked against real bills/);
+  } finally {
+    localStorage.removeItem("detective.preview");
+  }
+});
