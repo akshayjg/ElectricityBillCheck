@@ -1,0 +1,202 @@
+import { board } from "../boards";
+import { APPLIANCE_DEFAULTS } from "../content/drains";
+import { daysBetween, today } from "../engine/dates";
+import { detectJump, hoursLess, lineFor, project, type Cycle } from "../engine/projection";
+import { formatRupees } from "../i18n/index";
+import { googleCalendarUrl, icsText, isAndroid } from "../reminder";
+import { addReading, parseReading, startCycle } from "../store";
+import type { AppContext, Screen } from "./context";
+import { field, h } from "./dom";
+
+const fmtDate = (d: string, lang: string) =>
+  new Date(`${d}T00:00:00`).toLocaleDateString(lang === "ml" ? "ml-IN" : "en-IN", { day: "numeric", month: "short" });
+
+export const renderHome: Screen = (root, ctx) => {
+  const { t, store } = ctx;
+  const cycle = store.cycles.at(-1)!;
+  const p = project(cycle);
+  const last = cycle.readings.at(-1);
+
+  // 1. where we are
+  const day = daysBetween(cycle.startDate, last?.date ?? cycle.startDate);
+  const total = daysBetween(cycle.startDate, cycle.expectedEndDate);
+  root.append(
+    h("section", { class: "card" },
+      h("div", { class: "big-number" }, t("home.unitsSoFar", { n: p?.unitsSoFar ?? (last ? Math.round((last.kwh - cycle.startReading) * 10) / 10 : 0) })),
+      h("p", { class: "muted" }, t("home.dayOf", { day, total })),
+      readerDate(ctx, cycle),
+    ),
+  );
+
+  // 2–3. projection, bill, the line
+  root.append(forecastCard(ctx, cycle, p));
+
+  // 4. jump alert
+  const jump = detectJump(cycle);
+  if (jump) {
+    root.append(
+      h("section", { class: "card warn" },
+        h("h2", {}, t("home.jump.title")),
+        h("p", {}, t("home.jump.text", { from: jump.from, to: jump.to, since: fmtDate(jump.sinceDate, ctx.lang) })),
+        h("p", {}, h("a", { href: "#/checklist" }, t("home.jump.checks")), " · ", h("a", { href: "#/blink" }, t("home.jump.test"))),
+      ),
+    );
+  }
+
+  // 5. add a reading
+  root.append(addReadingCard(ctx));
+
+  // 6. chart
+  if (cycle.readings.length >= 2) root.append(h("section", { class: "card" }, h("h2", {}, t("home.chart")), chart(cycle, !!jump)));
+
+  // 7. reminder
+  root.append(reminderCard(ctx));
+};
+
+function readerDate(ctx: AppContext, cycle: Cycle) {
+  const { t } = ctx;
+  const wrap = h("p", { class: "row" }, t("home.readerExpected", { date: fmtDate(cycle.expectedEndDate, ctx.lang) }));
+  const edit = () => {
+    const input = h("input", { type: "date", name: "expectedEnd", value: cycle.expectedEndDate, min: cycle.startDate });
+    const ok = h("button", {
+      class: "small-btn",
+      onclick: () => {
+        if (!input.value || input.value <= cycle.startDate) return;
+        const cycles = [...ctx.store.cycles.slice(0, -1), { ...cycle, expectedEndDate: input.value }];
+        ctx.save({ ...ctx.store, cycles });
+      },
+    }, t("common.save"));
+    wrap.replaceChildren(field(t("home.readerExpected.edit"), input), ok);
+  };
+  wrap.append(h("button", { class: "link", onclick: edit }, t("common.change")));
+  return wrap;
+}
+
+function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof project>) {
+  const { t, store } = ctx;
+  const setup = store.setup!;
+  const b = board(setup.board);
+
+  if (!cycle.readings.length) return h("section", { class: "card" }, h("p", {}, t("home.firstReading")));
+  if (!p) return h("section", { class: "card" }, h("p", {}, t("home.tomorrow")));
+
+  if (p.status === "readerDue") {
+    const reading = h("input", { name: "newStart", inputmode: "decimal", autocomplete: "off" });
+    const date = h("input", { name: "newStartDate", type: "date", value: today(), max: today() });
+    const alert = h("p", { role: "alert", class: "alert" });
+    const start = () => {
+      const kwh = parseReading(reading.value);
+      if (kwh === null || !date.value) return void (alert.textContent = t("setup.err.reading"));
+      if (kwh < (cycle.readings.at(-1)?.kwh ?? cycle.startReading)) return void (alert.textContent = t("home.err.lower"));
+      ctx.save(startCycle(store, date.value, kwh));
+    };
+    return h("section", { class: "card warn" },
+      h("h2", {}, t("home.readerDue")),
+      h("p", {}, t("home.readerDue.text")),
+      field(t("setup.reading"), reading), field(t("setup.date"), date), alert,
+      h("button", { class: "big", "data-action": "new-cycle", onclick: start }, t("home.newCycle")),
+    );
+  }
+
+  const limit = 250 * setup.months;
+  const over = p.projected > limit;
+  const card = h("section", { class: over && b.lines ? "card warn" : "card" },
+    h("h2", {}, t("home.heading", { n: p.projected })),
+    h("p", { class: "muted" }, t(cycle.readings.length >= 3 ? "home.method.blend" : "home.method.average")),
+  );
+
+  if (b.estimate && b.lines) {
+    const est = b.estimate(p.projected, setup, cycle.expectedEndDate);
+    card.append(h("p", {}, h("strong", {}, t("home.bill", { amount: formatRupees(est.total) })), " ", h("small", {}, t("home.bill.note"))));
+    if (est.provisional) card.append(h("p", { class: "muted" }, t("home.provisional")));
+
+    const line = lineFor(p, b.lines(setup.months));
+    if (line) {
+      const atTarget = b.estimate(line.target, setup, cycle.expectedEndDate);
+      const biggest = [...store.appliances].sort((x, y) => y.watts - x.watts)[0];
+      const ac = APPLIANCE_DEFAULTS.find((a) => a.id === "ac15")!;
+      const name = biggest?.name ?? ac.name[ctx.lang];
+      const watts = biggest?.watts ?? ac.watts;
+      card.append(
+        h("p", {}, t("home.under", { target: line.target, amount: formatRupees(atTarget.total), save: formatRupees(est.total - atTarget.total) })),
+        h("p", { class: "big-number" }, t("home.budget", { n: line.budgetPerDay })),
+        h("p", {}, t("home.hours", { h: Math.round(hoursLess(line.savePerDay, watts) * 10) / 10, name })),
+      );
+    } else if (!over) {
+      card.className = "card good";
+      card.append(h("p", {}, t("home.onTrack", { n: limit })));
+    }
+    if (over) card.append(h("p", { class: "muted" }, t("home.tod")));
+  }
+  return card;
+}
+
+function addReadingCard(ctx: AppContext) {
+  const { t } = ctx;
+  const kwh = h("input", { name: "kwh", inputmode: "decimal", autocomplete: "off", placeholder: "e.g. 10372" });
+  const date = h("input", { name: "rdate", type: "date", value: today(), max: today() });
+  const alert = h("p", { role: "alert", class: "alert" });
+  const add = () => {
+    const value = parseReading(kwh.value);
+    if (value === null) return void (alert.textContent = t("setup.err.reading"));
+    if (!date.value) return void (alert.textContent = t("home.err.order"));
+    const reading = { date: date.value, kwh: value };
+    let r = addReading(ctx.store, reading);
+    if (r.ok && r.needsConfirm) {
+      if (!window.confirm(t("home.confirmBig"))) return;
+      r = addReading(ctx.store, reading, true);
+    }
+    if (!r.ok) return void (alert.textContent = t(r.reason === "lower" ? "home.err.lower" : "home.err.order"));
+    ctx.save(r.store);
+  };
+  return h("section", { class: "card" },
+    h("h2", {}, t("home.add")),
+    field(t("home.add.reading"), kwh, t("home.add.hint")),
+    field(t("home.add.date"), date),
+    alert,
+    h("button", { class: "big", "data-action": "add-reading", onclick: add }, t("home.add.button")),
+  );
+}
+
+/** Bars of units/day for each interval between readings. */
+function chart(cycle: Cycle, jump: boolean) {
+  const pts = [{ date: cycle.startDate, kwh: cycle.startReading }, ...cycle.readings];
+  const rates = pts.slice(1).map((r, i) => (r.kwh - pts[i].kwh) / Math.max(1, daysBetween(pts[i].date, r.date)));
+  const max = Math.max(...rates, 1);
+  const w = 300, hgt = 120, gap = 6, bw = (w - gap * (rates.length - 1)) / rates.length;
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${w} ${hgt}`);
+  svg.setAttribute("class", "chart");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", rates.map((r) => r.toFixed(1)).join(", "));
+  rates.forEach((r, i) => {
+    const bh = Math.max(2, (r / max) * (hgt - 4));
+    const rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("x", String(i * (bw + gap)));
+    rect.setAttribute("y", String(hgt - bh));
+    rect.setAttribute("width", String(bw));
+    rect.setAttribute("height", String(bh));
+    if (jump && i === rates.length - 1) rect.setAttribute("class", "jump");
+    svg.append(rect);
+  });
+  return svg;
+}
+
+function reminderCard(ctx: AppContext) {
+  const { t } = ctx;
+  const title = t("reminder.title");
+  const details = `${t("reminder.details")} ${location.origin}`;
+  const start = today();
+  if (isAndroid(navigator.userAgent)) {
+    return h("section", { class: "card" },
+      h("a", { class: "big secondary", href: googleCalendarUrl(title, details, start), target: "_blank", rel: "noopener", style: "text-align:center;text-decoration:none" }, t("reminder.button")));
+  }
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([icsText(title, details, start)], { type: "text/calendar" }));
+    const a = h("a", { href: url, download: "meter-reminder.ics" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  return h("section", { class: "card" }, h("button", { class: "big secondary", onclick: download }, t("reminder.button")));
+}

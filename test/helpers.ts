@@ -28,3 +28,20 @@ export function click(root: HTMLElement, selector: string) {
   if (!el) throw new Error(`nothing matches ${selector}`);
   el.click();
 }
+
+import type { BoardId } from "../src/boards";
+import type { Store } from "../src/store";
+
+/** KSEB two-month household, cycle from 2026-10-01 @ 10000 to 2026-11-30, with these readings. */
+export function storeWith(readings: [string, number][], board: BoardId = "kseb"): Store {
+  return {
+    version: 1,
+    setup: { board, months: 2, phase: "1", connectedLoadW: 3000, bpl: false, lang: "en" },
+    cycles: [{ startDate: "2026-10-01", startReading: 10000, expectedEndDate: "2026-11-30", readings: readings.map(([date, kwh]) => ({ date, kwh })) }],
+    appliances: [], tests: [], checklist: {},
+  };
+}
+
+export function seeded(s: Store): Storage {
+  return fakeStorage({ "detective.v1": JSON.stringify(s) });
+}
