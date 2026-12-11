@@ -26,7 +26,7 @@ const isNum = (n: unknown) => typeof n === "number" && Number.isFinite(n);
 
 function isSetup(x: unknown): boolean {
   const s = x as Setup;
-  return !!s && typeof s === "object" && (s.board === "kseb" || s.board === "other") &&
+  return !!s && typeof s === "object" && (s.board === "kseb" || s.board === "tg" || s.board === "other") &&
     (s.months === 1 || s.months === 2) && (s.phase === "1" || s.phase === "3") &&
     isNum(s.connectedLoadW) && typeof s.bpl === "boolean" && (s.lang === "en" || s.lang === "ml");
 }

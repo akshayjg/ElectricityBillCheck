@@ -72,3 +72,20 @@ Add Tamil, Telugu, Kannada, Punjabi and Hindi alongside the states that need the
 ## Decision for you
 
 Start with **Stage A** (all states, units only, with a "set your own line" option)? It's small, safe, and makes the app useful across India straight away. Then pick the first Stage B state. My suggestion is Telangana.
+
+## Status
+
+**Stage A: done.** Every state and union territory is in setup. Each household can set its own monthly limit, and Telangana pre-fills 200 (Gruha Jyothi).
+
+**Telangana (Stage B): built, switched off.**
+- Calculator: `src/engine/tg.ts`, rates in `src/tariff/tg-lt1.ts`. Both are taken from the TGERC retail supply tariff order FY 2025-26 (§4.2.3–4.2.4 and the customer-charge table) and the TGERC Gruha Jyothi order of 16.03.2024. Copies are in `docs/source/telangana/`.
+- Confirmed from the orders:
+  - The month's units decide the category: up to 100, 101–200, above 200. Slabs are telescopic within each category, so the whole bill jumps at 101 and at 201.
+  - The fixed charge is ₹10/kW (₹50/kW above 800 units). There is a customer charge by slab.
+  - Gruha Jyothi gives a zero bill when the month's use is ≤ 200 units, for households with a white ration card linked to Aadhaar. At 201 units the whole bill is payable (about ₹1,138 at 1 kW).
+- Still to confirm on real bills before switching it on (`live: true` in `src/boards.ts`):
+  1. Whether a part kW counts as a whole kW for the fixed charge.
+  2. The electricity duty rate (Telangana Electricity Duty Act; not in the order, so not included yet).
+  3. How fuel surcharge (FSA) appears on the bill.
+  4. The FY 2026-27 order (reported as "no hike"). Until it's read, 2026-27 figures show as provisional.
+- **Needed from you:** photos of 5 recent Telangana bills, ideally including one around 100 units, one just over 200, and one with Gruha Jyothi.

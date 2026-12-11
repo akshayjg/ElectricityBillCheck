@@ -72,3 +72,10 @@ test("a reading date more than 120 days old is rejected (a mistyped year)", () =
   expect(load(st).setup).toBeNull();
   expect(root.querySelector("[role=alert]")!.textContent).not.toBe("");
 });
+
+test("choosing Telangana suggests the Gruha Jyothi 200-unit limit", () => {
+  const root = document.createElement("div");
+  mount(root, fakeStorage());
+  fill(root, { state: "TG" });
+  expect(root.querySelector<HTMLInputElement>("[name=limit]")!.value).toBe("200");
+});

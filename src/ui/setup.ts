@@ -23,7 +23,10 @@ export const renderSetup: Screen = (root, ctx) => {
   const limit = h("input", { name: "limit", type: "number", inputmode: "numeric", min: "1", value: s?.lineMonthly ? String(s.lineMonthly) : "" });
   const limitField = field(t("setup.limit"), limit, t("setup.limit.hint"));
   limitField.setAttribute("data-field", "limit");
-  const syncLimit = () => void (limitField.hidden = state.value === "KL");
+  const syncLimit = () => {
+    limitField.hidden = state.value === "KL";
+    if (state.value === "TG" && !limit.value) limit.value = "200"; // Gruha Jyothi zero-bill limit
+  };
   state.addEventListener("change", syncLimit);
   syncLimit();
 
