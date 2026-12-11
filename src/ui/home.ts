@@ -84,21 +84,11 @@ function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof projec
   if (!cycle.readings.length) return h("section", { class: "card" }, h("p", {}, t("home.firstReading")));
   if (!p) return h("section", { class: "card" }, h("p", {}, t("home.tomorrow")));
 
-  if (p.status === "readerDue") {
-    const reading = h("input", { name: "newStart", inputmode: "decimal", autocomplete: "off" });
-    const date = h("input", { name: "newStartDate", type: "date", value: today(), max: today() });
-    const alert = h("p", { role: "alert", class: "alert" });
-    const start = () => {
-      const kwh = parseReading(reading.value);
-      if (kwh === null || !date.value) return void (alert.textContent = t("setup.err.reading"));
-      if (kwh < (cycle.readings.at(-1)?.kwh ?? cycle.startReading)) return void (alert.textContent = t("home.err.lower"));
-      ctx.save(startCycle(store, date.value, kwh));
-    };
+  if (p.status === "readerDue" || today() > cycle.expectedEndDate) {
     return h("section", { class: "card warn" },
       h("h2", {}, t("home.readerDue")),
       h("p", {}, t("home.readerDue.text")),
-      field(t("setup.reading"), reading), field(t("setup.date"), date), alert,
-      h("button", { class: "big", "data-action": "new-cycle", onclick: start }, t("home.newCycle")),
+      newBillForm(ctx, cycle),
     );
   }
 
@@ -109,6 +99,7 @@ function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof projec
     h("h2", {}, t("home.heading", { n: p.projected })),
     h("p", { class: "muted" }, t(cycle.readings.length >= 3 ? "home.method.blend" : "home.method.average")),
   );
+  if (limit !== undefined && p.unitsSoFar > limit) card.append(h("p", { class: "label" }, t("home.passed", { n: limit })));
 
   const est = b.estimate?.(p.projected, setup, cycle.expectedEndDate);
   if (est) {
@@ -118,20 +109,15 @@ function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof projec
 
   const line = lines ? lineFor(p, lines) : null;
   if (line) {
-    const biggest = [...store.appliances].sort((x, y) => y.watts - x.watts)[0];
-    const ac = APPLIANCE_DEFAULTS.find((a) => a.id === "ac15")!;
-    const name = biggest?.name ?? ac.name[ctx.lang];
-    const watts = biggest?.watts ?? ac.watts;
     if (est && b.estimate) {
       const atTarget = b.estimate(line.target, setup, cycle.expectedEndDate);
       card.append(h("p", {}, t("home.under", { target: line.target, amount: formatRupees(atTarget.total), save: formatRupees(est.total - atTarget.total) })));
     } else {
       card.append(h("p", {}, t("home.underUnits", { target: line.target })));
     }
-    card.append(
-      h("p", { class: "big-number" }, t("home.budget", { n: line.budgetPerDay })),
-      h("p", {}, t("home.hours", { h: Math.round(hoursLess(line.savePerDay, watts) * 10) / 10, name })),
-    );
+    card.append(h("p", { class: "big-number" }, t("home.budget", { n: line.budgetPerDay })));
+    const pick = hoursAppliance(ctx, line.savePerDay);
+    if (pick) card.append(h("p", {}, t("home.hours", { h: Math.round(hoursLess(line.savePerDay, pick.watts) * 10) / 10, name: pick.name })));
   } else if (limit !== undefined && !over) {
     card.className = "card good";
     card.append(h("p", {}, t("home.onTrack", { n: limit })));
@@ -141,11 +127,45 @@ function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof projec
   return card;
 }
 
+/** The biggest measured appliance whose "hours less" makes sense (≤ 24 h), else the 1.5-ton AC default. */
+function hoursAppliance(ctx: AppContext, savePerDay: number): { name: string; watts: number } | undefined {
+  const fits = (w: number) => w > 0 && hoursLess(savePerDay, w) <= 24;
+  const measured = [...ctx.store.appliances].sort((x, y) => y.watts - x.watts).find((a) => fits(a.watts));
+  if (measured) return measured;
+  const ac = APPLIANCE_DEFAULTS.find((a) => a.id === "ac15")!;
+  return fits(ac.watts) ? { name: ac.name[ctx.lang], watts: ac.watts } : undefined;
+}
+
+/** Start the next bill from a new bill's reading, or from a replaced meter's reading. */
+function newBillForm(ctx: AppContext, cycle: Cycle) {
+  const { t } = ctx;
+  const reading = h("input", { name: "newStart", inputmode: "decimal", autocomplete: "off" });
+  const date = h("input", { name: "newStartDate", type: "date", value: today(), max: today() });
+  const alert = h("p", { role: "alert", class: "alert" });
+  const start = () => {
+    const kwh = parseReading(reading.value);
+    if (kwh === null) return void (alert.textContent = t("setup.err.reading"));
+    if (!date.value || date.value <= cycle.startDate || date.value > today()) return void (alert.textContent = t("home.err.newBillDate"));
+    ctx.save(startCycle(ctx.store, date.value, kwh));
+  };
+  return h("div", { "data-form": "new-bill" },
+    h("p", { class: "muted" }, t("home.newBill.hint")),
+    field(t("setup.reading"), reading), field(t("setup.date"), date), alert,
+    h("button", { class: "big", "data-action": "new-cycle", onclick: start }, t("home.newCycle")),
+  );
+}
+
 function addReadingCard(ctx: AppContext) {
   const { t } = ctx;
   const kwh = h("input", { name: "kwh", inputmode: "decimal", autocomplete: "off", placeholder: "e.g. 10372" });
   const date = h("input", { name: "rdate", type: "date", value: today(), max: today() });
   const alert = h("p", { role: "alert", class: "alert" });
+  const card = h("section", { class: "card" });
+  const openNewBill = () => {
+    card.querySelector("[data-form=new-bill]")?.remove();
+    card.append(newBillForm(ctx, ctx.store.cycles.at(-1)!));
+  };
+  const newBillButton = () => h("button", { class: "link", "data-action": "open-new-bill", onclick: openNewBill }, t("home.newBill.open"));
   const add = () => {
     const value = parseReading(kwh.value);
     if (value === null) return void (alert.textContent = t("setup.err.reading"));
@@ -156,16 +176,19 @@ function addReadingCard(ctx: AppContext) {
       if (!window.confirm(t("home.confirmBig"))) return;
       r = addReading(ctx.store, reading, true);
     }
-    if (!r.ok) return void (alert.textContent = t(r.reason === "lower" ? "home.err.lower" : "home.err.order"));
+    if (!r.ok && r.reason === "lower") return void alert.replaceChildren(t("home.err.lower"), " ", newBillButton());
+    if (!r.ok) return void (alert.textContent = t("home.err.order"));
     ctx.save(r.store);
   };
-  return h("section", { class: "card" },
+  card.append(
     h("h2", {}, t("home.add")),
     field(t("home.add.reading"), kwh, t("home.add.hint")),
     field(t("home.add.date"), date),
     alert,
     h("button", { class: "big", "data-action": "add-reading", onclick: add }, t("home.add.button")),
+    newBillButton(),
   );
+  return card;
 }
 
 /** Bars of units/day for each interval between readings. */

@@ -21,12 +21,31 @@ const BIG_JUMP_PER_DAY = 50;
 
 export const emptyStore = (): Store => ({ version: 1, setup: null, cycles: [], appliances: [], tests: [], checklist: {} });
 
+const isDate = (d: unknown) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const isNum = (n: unknown) => typeof n === "number" && Number.isFinite(n);
+
+function isSetup(x: unknown): boolean {
+  const s = x as Setup;
+  return !!s && typeof s === "object" && (s.board === "kseb" || s.board === "other") &&
+    (s.months === 1 || s.months === 2) && (s.phase === "1" || s.phase === "3") &&
+    isNum(s.connectedLoadW) && typeof s.bpl === "boolean" && (s.lang === "en" || s.lang === "ml");
+}
+
+function isCycle(x: unknown): boolean {
+  const c = x as Cycle;
+  return !!c && typeof c === "object" && isDate(c.startDate) && isNum(c.startReading) && isDate(c.expectedEndDate) &&
+    Array.isArray(c.readings) && c.readings.every((r) => !!r && isDate(r.date) && isNum(r.kwh));
+}
+
+/** Deep enough that a store which passes can't crash a screen. */
 function isStore(x: unknown): x is Store {
   const s = x as Store;
   return (
     !!s && typeof s === "object" && s.version === 1 &&
-    (s.setup === null || typeof s.setup === "object") &&
-    Array.isArray(s.cycles) && Array.isArray(s.appliances) && Array.isArray(s.tests) &&
+    (s.setup === null || isSetup(s.setup)) &&
+    Array.isArray(s.cycles) && s.cycles.every(isCycle) && (s.setup === null || s.cycles.length > 0) &&
+    Array.isArray(s.appliances) && s.appliances.every((a) => !!a && typeof a.name === "string" && isNum(a.watts)) &&
+    Array.isArray(s.tests) &&
     !!s.checklist && typeof s.checklist === "object" && !Array.isArray(s.checklist)
   );
 }
@@ -62,7 +81,7 @@ export function addReading(s: Store, r: Reading, confirmed = false): AddResult {
   const c = s.cycles.at(-1);
   if (!c) throw new Error("addReading needs a cycle; run setup first");
   if (r.kwh < c.startReading) return { ok: false, reason: "lower" };
-  if (r.date < c.startDate) return { ok: false, reason: "outOfOrder" };
+  if (r.date <= c.startDate) return { ok: false, reason: "outOfOrder" }; // the start date already has the bill's reading
 
   const others = c.readings.filter((o) => o.date !== r.date);
   if (others.some((o) => (o.date < r.date && o.kwh > r.kwh) || (o.date > r.date && o.kwh < r.kwh))) {

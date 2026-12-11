@@ -90,3 +90,18 @@ test("import rejects wrong file and keeps current data", () => {
   const s = withCycle(10000);
   expect(importStore(exportStore(s))).toEqual({ ok: true, store: s });
 });
+
+test("a reading dated on the cycle start date is rejected, not a crash", () => {
+  expect(addReading(withCycle(10000), { date: "2026-10-01", kwh: 10005 })).toEqual({ ok: false, reason: "outOfOrder" });
+});
+
+test("import rejects a backup whose inside is broken", () => {
+  const good = JSON.parse(exportStore(withCycle(10000)));
+  const bad = (patch: (s: any) => void) => { const s = structuredClone(good); patch(s); return JSON.stringify(s); };
+  expect(importStore(bad((s) => { s.cycles = []; })).ok).toBe(false);
+  expect(importStore(bad((s) => { delete s.cycles[0].readings; })).ok).toBe(false);
+  expect(importStore(bad((s) => { s.cycles[0].readings = [{ date: "2026-10-05", kwh: "x" }]; })).ok).toBe(false);
+  expect(importStore(bad((s) => { s.setup.board = "mars"; })).ok).toBe(false);
+  expect(importStore(bad((s) => { s.setup.months = 3; })).ok).toBe(false);
+  expect(importStore(JSON.stringify(good)).ok).toBe(true);
+});
