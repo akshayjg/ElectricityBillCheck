@@ -17,5 +17,8 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
 export const field = (label: string, input: HTMLElement, hint?: string) =>
   h("label", { class: "field" }, h("span", { class: "label" }, label), input, hint ? h("small", { class: "hint" }, hint) : null);
 
-export const select = (name: string, value: string, options: [string, string][]) =>
-  h("select", { name }, ...options.map(([v, text]) => h("option", { value: v, selected: v === value }, text)));
+export function select(name: string, value: string, options: [string, string][]) {
+  const el = h("select", { name }, ...options.map(([v, text]) => h("option", { value: v, selected: v === value }, text)));
+  el.value = value; // set explicitly: an option's `selected` before insertion isn't honoured everywhere
+  return el;
+}

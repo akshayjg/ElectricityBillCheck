@@ -12,3 +12,21 @@ test("other boards are units-only", () => {
   expect(board("other").estimate).toBeUndefined();
   expect(board("other").lines).toBeUndefined();
 });
+
+import { boardFor, linesFor } from "../src/boards";
+import { STATES } from "../src/content/states";
+
+test("every state and UT is listed once; only Kerala uses the KSEB board", () => {
+  expect(STATES).toHaveLength(36);
+  expect(new Set(STATES.map((s) => s.code)).size).toBe(36);
+  expect(boardFor("KL")).toBe("kseb");
+  expect(boardFor("TG")).toBe("other");
+});
+
+test("lines: KSEB uses its slabs; other states use the household's own limit, per bill", () => {
+  const base = { phase: "1", connectedLoadW: 3000, bpl: false, lang: "en" } as const;
+  expect(linesFor({ ...base, board: "kseb", months: 2, lineMonthly: 100 })).toEqual([500, 600, 700, 800, 1000]);
+  expect(linesFor({ ...base, board: "other", months: 1, lineMonthly: 200 })).toEqual([200]);
+  expect(linesFor({ ...base, board: "other", months: 2, lineMonthly: 300 })).toEqual([600]);
+  expect(linesFor({ ...base, board: "other", months: 2 })).toBeUndefined();
+});

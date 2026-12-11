@@ -12,7 +12,7 @@ test("first visit shows setup; saving it lands on home with a cycle", () => {
   location.hash = "#/home";
   mount(root, st);
   expect(location.hash).toBe("#/setup");
-  fill(root, { reading: "10000", date: "2026-10-01", months: "2", phase: "1", load: "3000", board: "kseb" });
+  fill(root, { reading: "10000", date: "2026-10-01", months: "2", phase: "1", load: "3000", state: "KL" });
   click(root, "[data-action=save-setup]");
   expect(location.hash).toBe("#/home");
   expect(load(st).cycles).toHaveLength(1);
@@ -40,4 +40,22 @@ test("a bad reading keeps you on setup with a message", () => {
   expect(location.hash).toBe("#/setup");
   expect(root.querySelector("[role=alert]")!.textContent).not.toBe("");
   expect(load(st).setup).toBeNull();
+});
+
+test("another state saves units-only with the household's own monthly limit", () => {
+  const st = fakeStorage();
+  const root = document.createElement("div");
+  mount(root, st);
+  fill(root, { state: "TG" });
+  fill(root, { reading: "5000", date: "2026-10-01", months: "1", limit: "200" });
+  click(root, "[data-action=save-setup]");
+  expect(load(st).setup).toMatchObject({ board: "other", state: "TG", lineMonthly: 200, months: 1 });
+});
+
+test("the limit field is only offered outside Kerala", () => {
+  const root = document.createElement("div");
+  mount(root, fakeStorage());
+  expect(root.querySelector<HTMLElement>("[data-field=limit]")!.hidden).toBe(true);
+  fill(root, { state: "PB" });
+  expect(root.querySelector<HTMLElement>("[data-field=limit]")!.hidden).toBe(false);
 });

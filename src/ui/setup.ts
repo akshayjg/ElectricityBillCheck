@@ -1,4 +1,5 @@
-import type { Setup } from "../boards";
+import { boardFor, type Setup } from "../boards";
+import { STATES } from "../content/states";
 import { today } from "../engine/dates";
 import { parseReading, startCycle } from "../store";
 import type { Screen } from "./context";
@@ -14,13 +15,26 @@ export const renderSetup: Screen = (root, ctx) => {
   const date = h("input", { name: "date", type: "date", value: today(), max: today() });
   const load = h("input", { name: "load", type: "number", inputmode: "numeric", min: "100", step: "100", value: String(s?.connectedLoadW ?? 3000) });
   const bpl = h("input", { name: "bpl", type: "checkbox", checked: s?.bpl ?? false });
+  const initialState = s?.state ?? (s?.board === "other" ? "" : "KL");
+  const state = select("state", initialState, [["", t("setup.state.pick")], ...STATES.map((x): [string, string] => [x.code, x.name])]);
+  const limit = h("input", { name: "limit", type: "number", inputmode: "numeric", min: "1", value: s?.lineMonthly ? String(s.lineMonthly) : "" });
+  const limitField = field(t("setup.limit"), limit, t("setup.limit.hint"));
+  limitField.setAttribute("data-field", "limit");
+  const syncLimit = () => void (limitField.hidden = state.value === "KL");
+  state.addEventListener("change", syncLimit);
+  syncLimit();
 
   const onSave = () => {
     const f = (n: string) => (root.querySelector(`[name="${n}"]`) as HTMLInputElement).value;
     const loadW = Number(f("load"));
     if (!(loadW >= 100)) return void (alert.textContent = t("setup.err.load"));
+    if (!state.value) return void (alert.textContent = t("setup.err.state"));
+    const lineMonthly = state.value === "KL" || limit.value === "" ? undefined : Number(limit.value);
+    if (lineMonthly !== undefined && !(lineMonthly >= 1)) return void (alert.textContent = t("setup.err.limit"));
     const setup: Setup = {
-      board: f("board") as Setup["board"],
+      board: boardFor(state.value),
+      state: state.value,
+      ...(lineMonthly ? { lineMonthly } : {}),
       months: Number(f("months")) as 1 | 2,
       phase: f("phase") as "1" | "3",
       connectedLoadW: loadW,
@@ -42,7 +56,8 @@ export const renderSetup: Screen = (root, ctx) => {
     h("section", { class: "card" },
       h("h2", {}, t(firstTime ? "setup.title" : "setup.editTitle")),
       firstTime ? h("p", {}, t("setup.intro")) : null,
-      field(t("setup.board"), select("board", s?.board ?? "kseb", [["kseb", t("setup.board.kseb")], ["other", t("setup.board.other")]])),
+      field(t("setup.state"), state),
+      limitField,
       firstTime ? field(t("setup.reading"), reading, t("setup.reading.hint")) : null,
       firstTime ? field(t("setup.date"), date, t("setup.date.hint")) : null,
       field(t("setup.months"), select("months", String(s?.months ?? 2), [["2", t("setup.months.2")], ["1", t("setup.months.1")]])),

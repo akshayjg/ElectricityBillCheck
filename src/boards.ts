@@ -10,6 +10,8 @@ export type Setup = {
   bpl: boolean;
   impPerKwh?: number;
   lang: "ml" | "en";
+  state?: string; // STATES code; absent in data saved before states were added
+  lineMonthly?: number; // the household's own limit (e.g. a free-units scheme), used where the board has no lines
 };
 export type Board = {
   id: BoardId;
@@ -29,3 +31,12 @@ const BOARDS: Record<BoardId, Board> = {
 };
 
 export const board = (id: BoardId): Board => BOARDS[id];
+
+export const boardFor = (state: string): BoardId => (state === "KL" ? "kseb" : "other");
+
+/** Units lines for this bill: the board's own slabs, else the household's own monthly limit × months. */
+export function linesFor(s: Setup): number[] | undefined {
+  const b = board(s.board);
+  if (b.lines) return b.lines(s.months);
+  return s.lineMonthly ? [s.lineMonthly * s.months] : undefined;
+}

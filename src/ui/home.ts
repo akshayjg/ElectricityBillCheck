@@ -1,4 +1,4 @@
-import { board } from "../boards";
+import { board, linesFor } from "../boards";
 import { APPLIANCE_DEFAULTS } from "../content/drains";
 import { daysBetween, today } from "../engine/dates";
 import { detectJump, hoursLess, lineFor, project, type Cycle } from "../engine/projection";
@@ -102,36 +102,42 @@ function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof projec
     );
   }
 
-  const limit = 250 * setup.months;
-  const over = p.projected > limit;
-  const card = h("section", { class: over && b.lines ? "card warn" : "card" },
+  const lines = linesFor(setup);
+  const limit = b.lines ? 250 * setup.months : lines?.[0];
+  const over = limit !== undefined && p.projected > limit;
+  const card = h("section", { class: over ? "card warn" : "card" },
     h("h2", {}, t("home.heading", { n: p.projected })),
     h("p", { class: "muted" }, t(cycle.readings.length >= 3 ? "home.method.blend" : "home.method.average")),
   );
 
-  if (b.estimate && b.lines) {
-    const est = b.estimate(p.projected, setup, cycle.expectedEndDate);
+  const est = b.estimate?.(p.projected, setup, cycle.expectedEndDate);
+  if (est) {
     card.append(h("p", {}, h("strong", {}, t("home.bill", { amount: formatRupees(est.total) })), " ", h("small", {}, t("home.bill.note"))));
     if (est.provisional) card.append(h("p", { class: "muted" }, t("home.provisional")));
-
-    const line = lineFor(p, b.lines(setup.months));
-    if (line) {
-      const atTarget = b.estimate(line.target, setup, cycle.expectedEndDate);
-      const biggest = [...store.appliances].sort((x, y) => y.watts - x.watts)[0];
-      const ac = APPLIANCE_DEFAULTS.find((a) => a.id === "ac15")!;
-      const name = biggest?.name ?? ac.name[ctx.lang];
-      const watts = biggest?.watts ?? ac.watts;
-      card.append(
-        h("p", {}, t("home.under", { target: line.target, amount: formatRupees(atTarget.total), save: formatRupees(est.total - atTarget.total) })),
-        h("p", { class: "big-number" }, t("home.budget", { n: line.budgetPerDay })),
-        h("p", {}, t("home.hours", { h: Math.round(hoursLess(line.savePerDay, watts) * 10) / 10, name })),
-      );
-    } else if (!over) {
-      card.className = "card good";
-      card.append(h("p", {}, t("home.onTrack", { n: limit })));
-    }
-    if (over) card.append(h("p", { class: "muted" }, t("home.tod")));
   }
+
+  const line = lines ? lineFor(p, lines) : null;
+  if (line) {
+    const biggest = [...store.appliances].sort((x, y) => y.watts - x.watts)[0];
+    const ac = APPLIANCE_DEFAULTS.find((a) => a.id === "ac15")!;
+    const name = biggest?.name ?? ac.name[ctx.lang];
+    const watts = biggest?.watts ?? ac.watts;
+    if (est && b.estimate) {
+      const atTarget = b.estimate(line.target, setup, cycle.expectedEndDate);
+      card.append(h("p", {}, t("home.under", { target: line.target, amount: formatRupees(atTarget.total), save: formatRupees(est.total - atTarget.total) })));
+    } else {
+      card.append(h("p", {}, t("home.underUnits", { target: line.target })));
+    }
+    card.append(
+      h("p", { class: "big-number" }, t("home.budget", { n: line.budgetPerDay })),
+      h("p", {}, t("home.hours", { h: Math.round(hoursLess(line.savePerDay, watts) * 10) / 10, name })),
+    );
+  } else if (limit !== undefined && !over) {
+    card.className = "card good";
+    card.append(h("p", {}, t("home.onTrack", { n: limit })));
+  }
+  if (over && b.lines) card.append(h("p", { class: "muted" }, t("home.tod")));
+  if (!lines && !b.estimate) card.append(h("p", { class: "muted" }, t("home.setLimit"), " ", h("a", { href: "#/setup" }, t("common.change"))));
   return card;
 }
 

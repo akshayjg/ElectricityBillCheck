@@ -1,4 +1,4 @@
-import { board } from "../boards";
+import { board, linesFor } from "../boards";
 import { DRAINS, orderDrains, type DrainCard } from "../content/drains";
 import { ALWAYS_ON_HIGH_W } from "../engine/blink";
 import { project } from "../engine/projection";
@@ -37,10 +37,8 @@ function card(ctx: AppContext, d: DrainCard) {
   if (d.unitsPerDay[1] > 0) {
     el.append(h("p", { class: "muted" }, t("check.typical", { min: d.unitsPerDay[0], max: d.unitsPerDay[1] }), d.reviewed ? "" : ` ${t("check.beingChecked")}`));
     const impact = savings(ctx, d);
-    if (impact) {
-      el.append(h("p", {}, t("check.save", { amount: formatRupees(impact.amount) })));
-      if (impact.underLine) el.append(h("p", { class: "label" }, t("check.underLine", { n: impact.underLine })));
-    }
+    if (impact?.amount !== undefined) el.append(h("p", {}, t("check.save", { amount: formatRupees(impact.amount) })));
+    if (impact?.underLine) el.append(h("p", { class: "label" }, t("check.underLine", { n: impact.underLine })));
   }
   el.append(
     h("p", {}, h("strong", {}, t("check.fix")), " ", d.fix[lang]),
@@ -55,16 +53,16 @@ function card(ctx: AppContext, d: DrainCard) {
   return el;
 }
 
-/** If this drain is wasting its maximum all cycle, what fixing it saves per bill, and whether that alone gets you under the line. */
-function savings(ctx: AppContext, d: DrainCard): { amount: number; underLine?: number } | null {
+/** If this drain is wasting its maximum all cycle: what fixing it saves per bill (rupee boards only),
+ *  and whether fixing it alone keeps you under your first line. */
+function savings(ctx: AppContext, d: DrainCard): { amount?: number; underLine?: number } | null {
   const s = ctx.store.setup!;
   const b = board(s.board);
   const c = ctx.store.cycles.at(-1)!;
   const p = project(c);
-  if (!b.estimate || !p) return null;
-  const waste = d.unitsPerDay[1] * 30 * s.months;
-  const without = Math.max(0, p.projected - waste);
-  const amount = b.estimate(p.projected, s, c.expectedEndDate).total - b.estimate(without, s, c.expectedEndDate).total;
-  const limit = 250 * s.months;
-  return { amount, underLine: p.projected > limit && without <= limit ? limit : undefined };
+  const limit = linesFor(s)?.[0];
+  if (!p || (!b.estimate && limit === undefined)) return null;
+  const without = Math.max(0, p.projected - d.unitsPerDay[1] * 30 * s.months);
+  const amount = b.estimate ? b.estimate(p.projected, s, c.expectedEndDate).total - b.estimate(without, s, c.expectedEndDate).total : undefined;
+  return { amount, underLine: limit !== undefined && p.projected > limit && without <= limit ? limit : undefined };
 }

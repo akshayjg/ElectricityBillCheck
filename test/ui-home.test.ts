@@ -58,3 +58,12 @@ test("a big jump asks first and adds only when confirmed", () => {
   click(root, "[data-action=add-reading]");
   expect(load(storage).cycles[0].readings).toHaveLength(2);
 });
+
+test("units-only state with its own limit gets the line and daily budget, still no rupees", () => {
+  const s = storeWith([["2026-10-21", 10200], ["2026-11-10", 10372]], "other");
+  s.setup = { ...s.setup!, state: "TG", lineMonthly: 250 }; // two-month bill → 500
+  const { text } = renderHome(s);
+  expect(text).toContain("500");
+  expect(text).toContain("6.4");
+  expect(text).not.toContain("₹");
+});

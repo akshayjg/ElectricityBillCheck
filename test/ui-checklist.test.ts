@@ -40,3 +40,11 @@ test("a high always-on test puts always-on causes first", () => {
   const first = renderChecklist(s).root.querySelector("[data-card]")!.getAttribute("data-card");
   expect(["inverter", "pump", "fridge", "leakage", "standby", "outdoor"]).toContain(first);
 });
+
+test("units-only state with a limit says when fixing a drain alone keeps you under it", () => {
+  const s = storeWith([["2026-10-21", 10200], ["2026-11-10", 10372]], "other");
+  s.setup = { ...s.setup!, state: "TG", lineMonthly: 250 };
+  const text = renderChecklist(s).root.querySelector("[data-card=leakage]")!.textContent!;
+  expect(text).toContain("under 500 units");
+  expect(text).not.toContain("₹");
+});
