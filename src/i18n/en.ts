@@ -183,4 +183,10 @@ export const en: Record<string, string> = {
   "home.err.future": "That date is in the future. Use today's date or earlier.",
   "setup.scheme": "We're registered for {name} (free power scheme)",
   "home.unverified": "Preview: these rupee figures haven't been checked against real bills yet.",
+  "about.state.title": "How your bill is worked out",
+  "about.state.source": "Rates from the {regulator} tariff order for {discom}.",
+  "about.state.units": "{n} units this bill",
+  "about.state.jump": "Going from {n} to {m} units adds about {jump}.",
+  "about.state.gaps": "Not yet confirmed (checked against real bills before these figures are switched on for everyone)",
+  "about.state.sources": "Official sources",
 };

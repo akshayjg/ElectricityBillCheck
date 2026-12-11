@@ -68,3 +68,22 @@ test("restoring a backup also restores its language", async () => {
   await new Promise((r) => setTimeout(r, 0));
   expect(root.querySelector("h1")!.textContent).toBe("വൈദ്യുതി ഡിറ്റക്ടീവ്");
 });
+
+test("the bills page for a previewed state names its regulator, its first jump and its open questions", () => {
+  location.hash = "#/about";
+  const s = seed();
+  s.setup = { ...s.setup!, board: "TG", state: "TG", months: 1 };
+  localStorage.setItem("detective.preview", "1");
+  try {
+    const root = document.createElement("div");
+    mount(root, seeded(s));
+    const text = root.textContent!;
+    expect(text).toContain("TGERC");
+    expect(text).toContain("₹353"); // 252.50 energy + ₹70 customer + 3 kW × ₹10
+    expect(text).toContain("₹465"); // 344.80 + ₹90 + ₹30
+    expect(text).toContain("from 100 to 101 units");
+    expect(text).toMatch(/Electricity duty/);
+  } finally {
+    localStorage.removeItem("detective.preview");
+  }
+});
