@@ -4,6 +4,7 @@ export type BlinkResult = { status: "needMore" } | { status: "ok"; watts: number
 
 const MIN_INTERVALS = 4; // one mistimed tap stays a small error
 const MIN_SECONDS = 30;
+export const ALWAYS_ON_HIGH_W = 150; // above this, something is likely wasting power
 const FRIDGE_AVG_W = 55; // midpoint of a typical 30–80 W fridge average, added back after a fridge-off test
 
 export function wattsFromTaps(tapTimesMs: number[], impPerKwh: number): BlinkResult {
@@ -21,5 +22,5 @@ export const applianceWatts = (offWatts: number, onWatts: number): number => Mat
 
 export function alwaysOnEstimate(measuredWatts: number): { watts: number; high: boolean } {
   const watts = measuredWatts + FRIDGE_AVG_W;
-  return { watts, high: watts > 150 };
+  return { watts, high: watts > ALWAYS_ON_HIGH_W };
 }

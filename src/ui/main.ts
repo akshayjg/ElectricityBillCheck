@@ -5,11 +5,12 @@ import { load, save, type Store } from "../store";
 import type { AppContext, Screen } from "./context";
 import { h } from "./dom";
 import { renderBlink } from "./blink";
+import { renderChecklist } from "./checklist";
 import { renderHome } from "./home";
 import { renderSetup } from "./setup";
 
 /** Screens by route; later screens register here. */
-export const routes: Record<string, Screen> = { "#/setup": renderSetup, "#/home": renderHome, "#/blink": renderBlink };
+export const routes: Record<string, Screen> = { "#/setup": renderSetup, "#/home": renderHome, "#/blink": renderBlink, "#/checklist": renderChecklist };
 const NAV = [["#/home", "nav.home"], ["#/blink", "nav.blink"], ["#/checklist", "nav.checklist"], ["#/history", "nav.history"], ["#/about", "nav.about"]];
 
 export function mount(root: HTMLElement, storage: Storage): void {
