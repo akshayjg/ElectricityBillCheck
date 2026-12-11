@@ -29,7 +29,8 @@ test("Gruha Jyothi: zero bill up to 200 units; one unit more and the whole bill 
 });
 
 test("dates after the last known order are provisional; before the first, an error", () => {
-  expect(at(150, { billDate: "2026-12-11" }).provisional).toBe(true);
+  expect(at(150, { billDate: "2027-05-01" }).provisional).toBe(true);
   expect(at(150).provisional).toBe(false);
+  expect(at(150, { billDate: "2026-12-11" })).toMatchObject({ provisional: false, total: 680 }); // FY 2026-27 order: same rates
   expect(() => at(150, { billDate: "2025-04-15" })).toThrow(/no tariff/i);
 });

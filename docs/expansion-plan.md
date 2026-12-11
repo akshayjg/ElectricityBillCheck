@@ -87,5 +87,5 @@ Start with **Stage A** (all states, units only, with a "set your own line" optio
   1. Whether a part kW counts as a whole kW for the fixed charge.
   2. The electricity duty rate (Telangana Electricity Duty Act; not in the order, so not included yet).
   3. How fuel surcharge (FSA) appears on the bill.
-  4. The FY 2026-27 order (reported as "no hike"). Until it's read, 2026-27 figures show as provisional.
+  4. ~~The FY 2026-27 order~~: read. Domestic rates are unchanged, valid 01.04.2026–31.03.2027 (`docs/source/telangana/TGERC-RST-order-FY2026-27.pdf`), so current figures are no longer provisional.
 - **Needed from you:** photos of 5 recent Telangana bills, ideally including one around 100 units, one just over 200, and one with Gruha Jyothi.
