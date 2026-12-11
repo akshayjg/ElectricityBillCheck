@@ -117,3 +117,28 @@ describe("other tariff shapes", () => {
 });
 
 import { linesForTariff } from "../src/engine/generic";
+
+describe("load-based fixed charges and rounding", () => {
+  const f = (extra: Partial<DomesticTariff>): StateTariffFile => ({
+    state: "XX", discom: "X", regulator: "X", billingMonths: 1, sources: [], gaps: [], notes: [],
+    periods: [{ effectiveFrom: "2025-04-01", effectiveTo: "2027-03-31", groups: [{ maxUnits: null, slabs: [[null, 3]] }], ...extra }],
+  });
+  const run = (t: StateTariffFile, connectedLoadW: number, units = 100) =>
+    computeGeneric(t, { billDate: "2025-06-01", units, months: 1, connectedLoadW, scheme: false });
+
+  test("rate per kW chosen by the sanctioned load (after rounding)", () => {
+    const t = f({ fixed: { perKwByLoad: [[1, 75], [4, 85], [null, 100]], kwRounding: "ceil" } });
+    expect(run(t, 1000).fixed).toBe(75);
+    expect(run(t, 2500).fixed).toBe(255); // 3 kW × 85
+    expect(run(t, 5000).fixed).toBe(500); // 5 kW × 100
+  });
+  test("load rounded up to the next half kW", () => {
+    const t = f({ fixed: { perKw: [[null, 10]], kwRounding: "ceilHalf" } });
+    expect(run(t, 2100).fixed).toBe(25); // 2.5 kW
+    expect(run(t, 3000).fixed).toBe(30);
+  });
+  test("total rounded to the nearest rupee", () => {
+    expect(run(f({ roundTotal: true }), 0, 101).total).toBe(303);
+    expect(run(f({ roundTotal: true, groups: [{ maxUnits: null, slabs: [[null, 3.35]] }] }), 0, 101).total).toBe(338); // 338.35
+  });
+});

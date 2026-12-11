@@ -19,11 +19,13 @@ export type DomesticTariff = {
   fixed?: {
     perConnection?: Step<number>; // ₹/month by monthly units
     perKw?: Step<number>; // ₹/kW/month by monthly units
-    kwRounding?: "exact" | "ceil"; // "ceil" = part of a kW counts as a whole kW (default exact)
+    perKwByLoad?: [upToKw: number | null, rupees: number][]; // ₹/kW/month, rate chosen by the (rounded) sanctioned load
+    kwRounding?: "exact" | "ceil" | "ceilHalf"; // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW
     minKw?: number;
   };
   customer?: Step<number>; // ₹/month (customer charge, meter rent…) by monthly units
   duty?: { kind: "pctEnergy" | "pctEnergyFixed" | "perUnit"; value: number }; // % or ₹/unit
+  roundTotal?: boolean; // the bill is rounded to the nearest rupee
 };
 
 export type Scheme =
@@ -91,10 +93,12 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
   const energy = energyPaise(t, b.units, m);
   let kw = b.connectedLoadW / 1000;
   if (t.fixed?.kwRounding === "ceil") kw = Math.ceil(kw);
+  if (t.fixed?.kwRounding === "ceilHalf") kw = Math.ceil(kw * 2) / 2;
   kw = Math.max(kw, t.fixed?.minKw ?? 0);
   const fixed =
     (t.fixed?.perConnection ? paise(pick(t.fixed.perConnection, b.units, m)) * m : 0) +
-    (t.fixed?.perKw ? Math.round(paise(pick(t.fixed.perKw, b.units, m)) * kw) * m : 0);
+    (t.fixed?.perKw ? Math.round(paise(pick(t.fixed.perKw, b.units, m)) * kw) * m : 0) +
+    (t.fixed?.perKwByLoad ? Math.round(paise(t.fixed.perKwByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * kw) * m : 0);
   const customer = t.customer ? paise(pick(t.customer, b.units, m)) * m : 0;
   const duty =
     !t.duty ? 0
@@ -118,7 +122,7 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
     customer: rupees(customer),
     duty: rupees(duty),
     subsidy: rupees(subsidy),
-    total: rupees(gross - subsidy),
+    total: t.roundTotal ? Math.round(rupees(gross - subsidy)) : rupees(gross - subsidy),
   };
 }
 
