@@ -15,6 +15,7 @@ export type BillInput = {
 
 export type BillResult = {
   tariffFrom: string;
+  provisional: boolean; // true when the date is past the last known tariff and the latest rates were used
   mode: "free" | "concession" | "telescopic" | "flat";
   telescopicLimit: number; // units for this bill (250 × months)
   flatRate?: number; // ₹/unit applied to every unit when mode is "flat"
@@ -32,6 +33,13 @@ export function tariffFor(date: string): Tariff {
   const t = LT1_DOMESTIC.find((t) => t.effectiveFrom <= date && date <= t.effectiveTo);
   if (!t) throw new Error(`No tariff known for ${date}`);
   return t;
+}
+
+/** Like tariffFor, but past the last known tariff it returns the latest one, marked provisional. */
+export function tariffForEstimate(date: string): { tariff: Tariff; provisional: boolean } {
+  const latest = LT1_DOMESTIC.reduce((a, b) => (a.effectiveTo > b.effectiveTo ? a : b));
+  if (date > latest.effectiveTo) return { tariff: latest, provisional: true };
+  return { tariff: tariffFor(date), provisional: false };
 }
 
 /** Rate (₹/unit) that applies to every unit once a bill is above the telescopic limit. */
@@ -68,9 +76,9 @@ export function fixedCharge(t: Tariff, units: number, months: number, phase: Pha
 
 export function computeBill(b: BillInput): BillResult {
   if (!Number.isInteger(b.units) || b.units < 0) throw new Error("units must be a whole number ≥ 0");
-  const t = tariffFor(b.billDate);
+  const { tariff: t, provisional } = tariffForEstimate(b.billDate);
   const telescopicLimit = t.telescopicLimit * b.months;
-  const base = { tariffFrom: t.effectiveFrom, telescopicLimit };
+  const base = { tariffFrom: t.effectiveFrom, provisional, telescopicLimit };
   const done = (mode: BillResult["mode"], e: number, f: number, extra: Partial<BillResult> = {}): BillResult => {
     const d = Math.round((e * t.dutyPct) / 100);
     return { ...base, ...extra, mode, energy: rupees(e), fixed: f, duty: rupees(d), total: rupees(e + paise(f) + d) };

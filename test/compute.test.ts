@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { annexureBpl, annexureF } from "./annexure";
-import { computeBill, energyCharge, fixedCharge, tariffFor } from "../src/engine/compute";
+import { computeBill, energyCharge, fixedCharge, tariffFor, tariffForEstimate } from "../src/engine/compute";
 
 const OLD = tariffFor("2025-03-01");
 const REV = tariffFor("2025-06-01");
@@ -90,4 +90,12 @@ test("cancer/disability concession is reported as not checkable yet", () => {
   expect(() =>
     computeBill({ billDate: "2026-11-20", months: 2, units: 150, phase: "1", connectedLoadW: 1500, bpl: true, cancerOrDisability: true }),
   ).toThrow(/not supported/i);
+});
+
+test("after the last known tariff, estimates use the latest rates marked provisional", () => {
+  expect(tariffForEstimate("2027-05-01")).toMatchObject({ provisional: true, tariff: { effectiveFrom: "2025-04-01" } });
+  expect(tariffForEstimate("2026-12-11").provisional).toBe(false);
+  expect(() => tariffForEstimate("2024-12-04")).toThrow(/no tariff/i);
+  const b = computeBill({ billDate: "2027-05-01", months: 2, units: 500, phase: "1", connectedLoadW: 3000 });
+  expect([b.total, b.provisional]).toEqual([3471.5, true]);
 });
