@@ -93,7 +93,7 @@ function forecastCard(ctx: AppContext, cycle: Cycle, p: ReturnType<typeof projec
   }
 
   const lines = linesFor(setup);
-  const limit = b.lines ? 250 * setup.months : lines?.[0];
+  const limit = lines?.[0];
   const over = limit !== undefined && p.projected > limit;
   const card = h("section", { class: over ? "card warn" : "card" },
     h("h2", {}, t("home.heading", { n: p.projected })),
@@ -170,6 +170,7 @@ function addReadingCard(ctx: AppContext) {
     const value = parseReading(kwh.value);
     if (value === null) return void (alert.textContent = t("setup.err.reading"));
     if (!date.value) return void (alert.textContent = t("home.err.order"));
+    if (date.value > today()) return void (alert.textContent = t("home.err.future"));
     const reading = { date: date.value, kwh: value };
     let r = addReading(ctx.store, reading);
     if (r.ok && r.needsConfirm) {
@@ -194,7 +195,8 @@ function addReadingCard(ctx: AppContext) {
 /** Bars of units/day for each interval between readings. */
 function chart(cycle: Cycle, jump: boolean) {
   const pts = [{ date: cycle.startDate, kwh: cycle.startReading }, ...cycle.readings];
-  const rates = pts.slice(1).map((r, i) => (r.kwh - pts[i].kwh) / Math.max(1, daysBetween(pts[i].date, r.date)));
+  const MAX_BARS = 30; // keep bars readable on a phone; older intervals drop off the left
+  const rates = pts.slice(1).map((r, i) => (r.kwh - pts[i].kwh) / Math.max(1, daysBetween(pts[i].date, r.date))).slice(-MAX_BARS);
   const max = Math.max(...rates, 1);
   const w = 300, hgt = 120, gap = 6, bw = (w - gap * (rates.length - 1)) / rates.length;
   const ns = "http://www.w3.org/2000/svg";

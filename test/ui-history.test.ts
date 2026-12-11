@@ -52,3 +52,19 @@ test("the bills page shows the 500 vs 501 cliff for KSEB", () => {
   expect(root.textContent).toContain("₹3,472");
   expect(root.textContent).toContain("₹4,160");
 });
+
+test("restoring a backup also restores its language", async () => {
+  location.hash = "#/history";
+  const s = seed();
+  const st = seeded(s);
+  const root = document.createElement("div");
+  mount(root, st);
+  const backup = { ...seed(), setup: { ...seed().setup!, lang: "ml" as const } };
+  vi.spyOn(window, "confirm").mockReturnValueOnce(true);
+  const input = root.querySelector<HTMLInputElement>("[name=restore]")!;
+  Object.defineProperty(input, "files", { value: [new File([exportStore(backup)], "b.json")], configurable: true });
+  input.dispatchEvent(new Event("change"));
+  await new Promise((r) => setTimeout(r, 0));
+  await new Promise((r) => setTimeout(r, 0));
+  expect(root.querySelector("h1")!.textContent).toBe("വൈദ്യുതി ഡിറ്റക്ടീവ്");
+});

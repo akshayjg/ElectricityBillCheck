@@ -114,3 +114,29 @@ test("once the expected reading date has passed, home asks for the new bill even
   vi.setSystemTime(new Date("2026-12-05T10:00:00"));
   expect(renderHome(storeWith([["2026-10-21", 10200], ["2026-11-10", 10372]])).text).toContain("new bill");
 });
+
+test("a reading dated in the future is rejected", () => {
+  const { root, storage } = renderHome(storeWith([["2026-10-21", 10200]]));
+  fill(root, { kwh: "10300", rdate: "2026-12-01" }); // clock is 2026-11-26
+  click(root, "[data-action=add-reading]");
+  expect(load(storage).cycles[0].readings).toHaveLength(1);
+  expect(root.querySelector("[role=alert]")!.textContent).not.toBe("");
+});
+
+test("the chart keeps visible bars with 60 readings in one bill", () => {
+  const readings: [string, number][] = Array.from({ length: 55 }, (_, i) => {
+    const d = new Date(Date.UTC(2026, 9, 2 + i)).toISOString().slice(0, 10);
+    return [d, 10000 + (i + 1) * 5];
+  });
+  const { root } = renderHome(storeWith(readings));
+  const widths = [...root.querySelectorAll(".chart rect")].map((r) => Number(r.getAttribute("width")));
+  expect(widths.length).toBeGreaterThan(0);
+  expect(widths.every((w) => w > 0)).toBe(true);
+});
+
+test("switching language keeps what you've typed", () => {
+  const { root } = renderHome(storeWith([["2026-10-21", 10200]]));
+  fill(root, { kwh: "10333" });
+  click(root, "[data-action=lang]");
+  expect(root.querySelector<HTMLInputElement>("[name=kwh]")!.value).toBe("10333");
+});

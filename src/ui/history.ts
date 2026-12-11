@@ -77,6 +77,7 @@ export const renderHistory: Screen = (root, ctx) => {
   file.addEventListener("change", async () => {
     const f = file.files?.[0];
     if (!f) return;
+    file.value = ""; // so picking the same file again still fires "change"
     const r = await restore(ctx.storage, f, t("hist.confirmRestore"));
     if (r === "ok") ctx.save(load(ctx.storage));
     else if (r === "invalid") alert.textContent = t("hist.notBackup");

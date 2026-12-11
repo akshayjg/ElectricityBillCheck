@@ -59,10 +59,14 @@ export const renderBlink: Screen = (root, ctx) => {
     if (f.step === "on") card.append(h("p", {}, t("blink.measureOn")), tapMeter(ctx, imp, (w) => set({ ...f, step: "name", on: w })));
     if (f.step === "name") card.append(nameForm(ctx, f.off!, f.on!));
     if (f.step === "result") {
-      const a = store.appliances.at(-1)!;
+      const a = store.appliances.at(-1);
+      if (!a) return set({ kind: "menu" });
       card.append(h("p", { class: "big-number" }, `${a.watts} W`), h("p", {}, t("blink.savedAs", { name: a.name })));
       const cost = monthlyCost(store, a.watts, a.hoursPerDay);
-      if (cost !== null) card.append(h("p", {}, t("blink.cost", { amount: formatRupees(cost), h: a.hoursPerDay! })));
+      if (cost) {
+        card.append(h("p", {}, t("blink.cost", { amount: formatRupees(cost.amount), h: a.hoursPerDay! })));
+        if (cost.provisional) card.append(h("p", { class: "muted" }, t("home.provisional")));
+      }
       card.append(h("button", { class: "big secondary", onclick: () => set(start("appliance")) }, t("blink.another")));
     }
   }
@@ -191,8 +195,11 @@ function nameForm(ctx: AppContext, off: number, on: number) {
     const hrs = hours.value === "" ? undefined : Number(hours.value);
     if (hrs !== undefined && !(hrs >= 0 && hrs <= 24)) return void (alert.textContent = t("blink.err.hours"));
     const entry = { name, watts, measuredAt: today(), ...(hrs !== undefined ? { hoursPerDay: hrs } : {}) };
-    if (flow.kind === "appliance") flow = { ...flow, step: "result", saved: name }; // before save re-renders
-    ctx.save({ ...ctx.store, appliances: [...ctx.store.appliances, entry] });
+    const before = flow;
+    if (ctx.save({ ...ctx.store, appliances: [...ctx.store.appliances, entry] }) && before.kind === "appliance") {
+      flow = { ...before, step: "result", saved: name };
+      ctx.go("#/blink"); // re-render on the result step
+    }
   };
   return h("div", {},
     h("p", { class: "big-number" }, `${watts} W`),
@@ -206,7 +213,7 @@ function nameForm(ctx: AppContext, off: number, on: number) {
 }
 
 /** Extra rupees per month this appliance adds at its hours, slab effects included (KSEB only). */
-function monthlyCost(store: Store, watts: number, hoursPerDay?: number): number | null {
+function monthlyCost(store: Store, watts: number, hoursPerDay?: number): { amount: number; provisional: boolean } | null {
   const s = store.setup!;
   const b = board(s.board);
   const c = store.cycles.at(-1)!;
@@ -214,7 +221,8 @@ function monthlyCost(store: Store, watts: number, hoursPerDay?: number): number 
   if (!b.estimate || !p || !hoursPerDay) return null;
   const extra = (watts / 1000) * hoursPerDay * 30 * s.months;
   const base = Math.max(0, p.projected - extra); // the projection already includes this appliance's use
-  return (b.estimate(p.projected, s, c.expectedEndDate).total - b.estimate(base, s, c.expectedEndDate).total) / s.months;
+  const top = b.estimate(p.projected, s, c.expectedEndDate);
+  return { amount: (top.total - b.estimate(base, s, c.expectedEndDate).total) / s.months, provisional: top.provisional };
 }
 
 /** A visible countdown; purely a guide, the answer buttons work any time. */

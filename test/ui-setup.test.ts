@@ -79,3 +79,18 @@ test("choosing Telangana suggests the Gruha Jyothi 200-unit limit", () => {
   fill(root, { state: "TG" });
   expect(root.querySelector<HTMLInputElement>("[name=limit]")!.value).toBe("200");
 });
+
+test("changing two-month to monthly billing moves the current bill's expected end", () => {
+  const st = fakeStorage();
+  const root = document.createElement("div");
+  mount(root, st);
+  fill(root, { reading: "10000", date: "2026-11-01", months: "2", state: "KL" });
+  click(root, "[data-action=save-setup]");
+  expect(load(st).cycles[0].expectedEndDate).toBe("2026-12-31");
+  location.hash = "#/setup";
+  const again = document.createElement("div");
+  mount(again, st);
+  fill(again, { months: "1" });
+  click(again, "[data-action=save-setup]");
+  expect(load(st).cycles[0].expectedEndDate).toBe("2026-12-01");
+});

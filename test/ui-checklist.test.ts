@@ -48,3 +48,9 @@ test("units-only state with a limit says when fixing a drain alone keeps you und
   expect(text).toContain("under 500 units");
   expect(text).not.toContain("₹");
 });
+
+test("rupee figures after the known tariff are marked provisional on the checklist too", () => {
+  const s = seed();
+  s.cycles[0] = { ...s.cycles[0], expectedEndDate: "2027-05-01" };
+  expect(renderChecklist(s).root.querySelector("[data-card=pump]")!.textContent).toMatch(/provisional/i);
+});

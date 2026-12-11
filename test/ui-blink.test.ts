@@ -89,3 +89,17 @@ test("results that leave things switched off remind you to switch them back on",
   const ctx2 = blinkCtx({ impPerKwh: 3200 });
   expect(runEverythingOff(ctx2, true)).toMatch(/back on/i);
 });
+
+test("a full phone storage during the appliance save shows a message instead of breaking", () => {
+  const ctx = blinkCtx({ impPerKwh: 3200 });
+  click(ctx.root, "[data-flow=appliance]");
+  click(ctx.root, "[data-action=next]");
+  measure(ctx, [0, 7500, 15000, 22500, 30000]);
+  click(ctx.root, "[data-action=next]");
+  measure(ctx, [0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000, 22500, 25000, 27500, 30000]);
+  ctx.storage.setItem = () => { throw new DOMException("full", "QuotaExceededError"); };
+  fill(ctx.root, { customName: "Pump" });
+  click(ctx.root, "[data-action=save-appliance]");
+  expect(ctx.root.querySelector("[role=alert].banner")).not.toBeNull();
+  expect(ctx.root.querySelector("[data-action=save-appliance]")).not.toBeNull();
+});

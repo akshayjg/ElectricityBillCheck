@@ -105,3 +105,9 @@ test("import rejects a backup whose inside is broken", () => {
   expect(importStore(bad((s) => { s.setup.months = 3; })).ok).toBe(false);
   expect(importStore(JSON.stringify(good)).ok).toBe(true);
 });
+
+test("unreadable saved data is kept aside before the app starts fresh", () => {
+  const st = fakeStorage({ "detective.v1": "{broken" });
+  expect(load(st)).toEqual(emptyStore());
+  expect(st.getItem("detective.v1.unreadable")).toBe("{broken");
+});

@@ -60,7 +60,16 @@ function parse(text: string | null): Store | null {
   }
 }
 
-export const load = (storage: Storage): Store => parse(storage.getItem(KEY)) ?? emptyStore();
+export function load(storage: Storage): Store {
+  const raw = storage.getItem(KEY);
+  const s = parse(raw);
+  if (s) return s;
+  // Keep unreadable data aside instead of letting the next save overwrite it.
+  if (raw && storage.getItem(`${KEY}.unreadable`) === null) {
+    try { storage.setItem(`${KEY}.unreadable`, raw); } catch { /* storage full: nothing more we can do */ }
+  }
+  return emptyStore();
+}
 
 export function save(storage: Storage, s: Store): { ok: true } | { ok: false; reason: "quota" } {
   try {

@@ -37,7 +37,10 @@ function card(ctx: AppContext, d: DrainCard) {
   if (d.unitsPerDay[1] > 0) {
     el.append(h("p", { class: "muted" }, t("check.typical", { min: d.unitsPerDay[0], max: d.unitsPerDay[1] }), d.reviewed ? "" : ` ${t("check.beingChecked")}`));
     const impact = savings(ctx, d);
-    if (impact?.amount !== undefined) el.append(h("p", {}, t("check.save", { amount: formatRupees(impact.amount) })));
+    if (impact?.amount !== undefined) {
+      el.append(h("p", {}, t("check.save", { amount: formatRupees(impact.amount) })));
+      if (impact.provisional) el.append(h("p", { class: "muted" }, t("home.provisional")));
+    }
     if (impact?.underLine) el.append(h("p", { class: "label" }, t("check.underLine", { n: impact.underLine })));
   }
   el.append(
@@ -55,7 +58,7 @@ function card(ctx: AppContext, d: DrainCard) {
 
 /** If this drain is wasting its maximum all cycle: what fixing it saves per bill (rupee boards only),
  *  and whether fixing it alone keeps you under your first line. */
-function savings(ctx: AppContext, d: DrainCard): { amount?: number; underLine?: number } | null {
+function savings(ctx: AppContext, d: DrainCard): { amount?: number; provisional?: boolean; underLine?: number } | null {
   const s = ctx.store.setup!;
   const b = board(s.board);
   const c = ctx.store.cycles.at(-1)!;
@@ -63,6 +66,7 @@ function savings(ctx: AppContext, d: DrainCard): { amount?: number; underLine?: 
   const limit = linesFor(s)?.[0];
   if (!p || (!b.estimate && limit === undefined)) return null;
   const without = Math.max(0, p.projected - d.unitsPerDay[1] * 30 * s.months);
-  const amount = b.estimate ? b.estimate(p.projected, s, c.expectedEndDate).total - b.estimate(without, s, c.expectedEndDate).total : undefined;
-  return { amount, underLine: limit !== undefined && p.projected > limit && without <= limit ? limit : undefined };
+  const top = b.estimate?.(p.projected, s, c.expectedEndDate);
+  const amount = top && b.estimate ? top.total - b.estimate(without, s, c.expectedEndDate).total : undefined;
+  return { amount, provisional: top?.provisional, underLine: limit !== undefined && p.projected > limit && without <= limit ? limit : undefined };
 }

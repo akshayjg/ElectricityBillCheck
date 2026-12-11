@@ -1,6 +1,6 @@
 import { boardFor, type Setup } from "../boards";
 import { STATES } from "../content/states";
-import { daysBetween, today } from "../engine/dates";
+import { addDays, daysBetween, today } from "../engine/dates";
 import { parseReading, startCycle } from "../store";
 import type { Screen } from "./context";
 import { field, h, select } from "./dom";
@@ -49,7 +49,12 @@ export const renderSetup: Screen = (root, ctx) => {
       lang: ctx.lang,
     };
     if (!firstTime) {
-      if (ctx.save({ ...store, setup })) ctx.go("#/home");
+      const c = store.cycles.at(-1);
+      // a change of billing period moves the current bill's expected end
+      const cycles = c && setup.months !== s.months
+        ? [...store.cycles.slice(0, -1), { ...c, expectedEndDate: addDays(c.startDate, 30 * setup.months) }]
+        : store.cycles;
+      if (ctx.save({ ...store, setup, cycles })) ctx.go("#/home");
       return;
     }
     const kwh = parseReading(f("reading"));

@@ -16,6 +16,19 @@ export const routes: Record<string, Screen> = { "#/setup": renderSetup, "#/home"
   "#/history": renderHistory, "#/about": renderAbout };
 const NAV = [["#/home", "nav.home"], ["#/blink", "nav.blink"], ["#/checklist", "nav.checklist"], ["#/history", "nav.history"], ["#/about", "nav.about"]];
 
+/** Remember typed text/number/date values so a re-render (e.g. language switch) doesn't wipe them. */
+function keepTyped(root: HTMLElement): () => void {
+  const values = [...root.querySelectorAll<HTMLInputElement>("input[name]")]
+    .filter((i) => !["checkbox", "file", "hidden"].includes(i.type) && i.value !== "")
+    .map((i) => [i.name, i.value] as const);
+  return () => {
+    for (const [name, value] of values) {
+      const el = root.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+      if (el) el.value = value;
+    }
+  };
+}
+
 export function mount(root: HTMLElement, storage: Storage): void {
   let store: Store = load(storage);
   let lang: Lang = store.setup?.lang ?? "en";
@@ -37,6 +50,7 @@ export function mount(root: HTMLElement, storage: Storage): void {
       store, t, lang, go, storage,
       save(next) {
         const r = save(storage, next);
+        if (r.ok && next.setup) lang = next.setup.lang; // e.g. a restored backup brings its language
         if (!r.ok) {
           notice = t("err.storageFull");
           render();
@@ -52,9 +66,11 @@ export function mount(root: HTMLElement, storage: Storage): void {
     root.replaceChildren();
     document.documentElement.lang = lang;
     const toggle = () => {
+      const typed = keepTyped(root);
       lang = lang === "en" ? "ml" : "en";
       if (store.setup) ctx.save({ ...store, setup: { ...store.setup, lang } });
       else render();
+      typed();
     };
     root.append(
       h("header", { class: "top" },

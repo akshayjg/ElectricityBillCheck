@@ -180,4 +180,5 @@ export const en: Record<string, string> = {
   "home.newBill.open": "Got a new bill, or a new meter?",
   "home.newBill.hint": "Enter the reading and date from your new bill. If your meter was replaced, enter the new meter's reading.",
   "home.err.newBillDate": "The date should be after this bill started and not in the future.",
+  "home.err.future": "That date is in the future. Use today's date or earlier.",
 };
