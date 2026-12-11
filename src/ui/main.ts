@@ -1,4 +1,73 @@
 import "@fontsource/noto-sans-malayalam";
 import "./style.css";
+import { makeT, type Lang } from "../i18n/index";
+import { load, save, type Store } from "../store";
+import type { AppContext, Screen } from "./context";
+import { h } from "./dom";
+import { renderSetup } from "./setup";
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = "<h1>Electricity Detective</h1>";
+/** Screens by route; later screens register here. */
+export const routes: Record<string, Screen> = { "#/setup": renderSetup };
+const NAV = [["#/home", "nav.home"], ["#/blink", "nav.blink"], ["#/checklist", "nav.checklist"], ["#/history", "nav.history"], ["#/about", "nav.about"]];
+
+export function mount(root: HTMLElement, storage: Storage): void {
+  let store: Store = load(storage);
+  let lang: Lang = store.setup?.lang ?? "en";
+  let notice = "";
+
+  const go = (route: string) => {
+    if (location.hash === route) render();
+    else location.hash = route; // hashchange re-renders
+  };
+
+  const render = () => {
+    const t = makeT(lang);
+    let route = location.hash;
+    if (!store.setup) route = "#/setup";
+    else if (!(route in routes)) route = routes["#/home"] ? "#/home" : "#/setup";
+    if (location.hash !== route) location.hash = route;
+
+    const ctx: AppContext = {
+      store, t, lang, go, storage,
+      save(next) {
+        const r = save(storage, next);
+        if (!r.ok) {
+          notice = t("err.storageFull");
+          render();
+          return false;
+        }
+        store = next;
+        notice = "";
+        render();
+        return true;
+      },
+    };
+
+    root.replaceChildren();
+    document.documentElement.lang = lang;
+    const toggle = () => {
+      lang = lang === "en" ? "ml" : "en";
+      if (store.setup) ctx.save({ ...store, setup: { ...store.setup, lang } });
+      else render();
+    };
+    root.append(
+      h("header", { class: "top" },
+        h("h1", {}, t("app.title")),
+        h("button", { class: "lang", "data-action": "lang", lang: lang === "en" ? "ml" : "en", onclick: toggle }, t("lang.toggle"))),
+    );
+    if (notice) root.append(h("p", { role: "alert", class: "alert banner" }, notice));
+    const main = h("main", {});
+    root.append(main);
+    routes[route](main, ctx);
+    if (store.setup) {
+      root.append(h("nav", { class: "bottom" },
+        ...NAV.filter(([r]) => r in routes).map(([r, key]) => h("a", { href: r, class: r === route ? "on" : "" }, t(key)))));
+    }
+  };
+
+  window.addEventListener("hashchange", render);
+  render();
+}
+
+const app = document.getElementById("app");
+if (app) mount(app, localStorage);
