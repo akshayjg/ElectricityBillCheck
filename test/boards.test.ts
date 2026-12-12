@@ -42,3 +42,9 @@ test("Telangana's board is built but stays off until checked against real bills"
 test("an unknown board falls back to units-only", () => {
   expect(board("ZZ").estimate).toBeUndefined();
 });
+
+test("the household's own limit adds to a state's lines; Kerala ignores it", () => {
+  const base = { phase: "1", connectedLoadW: 3000, bpl: false, lang: "en" } as const;
+  expect(linesFor({ ...base, board: "other", months: 1, lineMonthly: 150 })).toEqual([150]);
+  expect(linesFor({ ...base, board: "kseb", months: 2, lineMonthly: 150 })).toEqual([500, 600, 700, 800, 1000]);
+});

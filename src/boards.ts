@@ -45,7 +45,7 @@ export function board(id: BoardId): Board {
     id,
     live: VERIFIED_STATES.has(id),
     estimate: (units, s, date) =>
-      computeGeneric(f, { billDate: date, units: Math.round(units), months: s.months, connectedLoadW: s.connectedLoadW, scheme: !!s.scheme, phase: s.phase }),
+      computeGeneric(f, { billDate: date, units: Math.round(units), months: s.months, connectedLoadW: s.connectedLoadW, scheme: !!s.scheme, phase: s.phase, allowance: s.lineMonthly }),
     lines: (months) => linesForTariff(f, today(), months),
   };
 }
@@ -76,9 +76,10 @@ export function activeBoard(s: Setup): Board {
   return b.live || isPreview() ? b : OTHER;
 }
 
-/** Units lines for this bill: the board's own, else the household's own monthly limit × months. */
+/** Units lines for this bill: the board's own plus the household's own monthly limit × months, if set. */
 export function linesFor(s: Setup): number[] | undefined {
   const b = activeBoard(s);
-  if (b.lines) return b.lines(s.months);
-  return s.lineMonthly ? [s.lineMonthly * s.months] : undefined;
+  const own = b.id === "kseb" ? [] : s.lineMonthly ? [s.lineMonthly * s.months] : [];
+  const all = [...new Set([...(b.lines?.(s.months) ?? []), ...own])].sort((x, y) => x - y);
+  return all.length ? all : undefined;
 }
