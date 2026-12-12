@@ -1,0 +1,356 @@
+
+===== PDF PAGE 1 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           243 
+ 
+ANNEXURE-I  
+ 
+GENERAL CONDITIONS OF TARIFF 
+1. General  
+Supply of electric energy to various categories of consumers shall be chargeable 
+under the relevant Schedule of Tariff. The particular schedule applicable to a new 
+consumer shall be determined with reference to the nature and/or quantum of 
+load/demand and intimated to the prospective consumer at the time of issue of 
+Demand Notice. This shall be subject to review on the basis of any change in nature 
+and/or the quantum of actual connected load/demand.  
+2. Tariffs to be exclusive of levies 
+The tariffs i.e. Fixed and Energy Charges shall be exclusive of electricity duty, 
+cesses, taxes and other charges levied by the Government or other competent 
+authority from time to time. 
+3. Tariffs to be exclusive of general charges 
+The tariffs shall be exclusive of rentals and other charges as per the Schedule of 
+General Charges as approved by the Commission from time to time. 
+4. Point of Supply 
+Unless otherwise approved by the Commission, the tariffs shall be applicable to 
+supply at a single point and at the voltage specified in the Supply Code , 2024 as 
+amended from time to time. Supply at other points and/or other voltages shall be 
+billed separately, if otherwise permissible. 
+5. Connected Load shall be as specified in the Supply Code 2024 as amended from 
+time to time. 
+6. Applicability of Industrial Tariff Category 
+The applicable category of tariff, under Schedules for Large Power Supply (LS), 
+Medium Power Supply (MS) & Small Power supply (SP) industrial consumers,  shall 
+be based on the total of industrial and general demand (kVA) i.e. bona -fide factory 
+lighting, residential quarters and colony lighting including street lighting. While 
+computing the total demand (kVA) for determining the applicable schedule, fraction 
+of half and above shall be taken as whole kVA and fraction below half shall be 
+ignored. 
+7. Periodicity of Billing 
+Periodicity of Billing shall be as per the Supply Code 2024 as amended from time to 
+time.  However, in case of bimonthly billing, consumption slabs shall be doubled while 
+applying the relevant tariff. 
+===== PDF PAGE 2 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           244 
+ 
+8. Fuel and Power Purchase Adjustment Surcharge (FPPAS) 
+8.1 To neutralize the changes in fuel and power purchase cost, FPPAS as per provisions 
+of the PSERC (Terms and Conditions for Determination of Generation, Transmission, 
+Wheeling and Retail Supply Tariff) Regulation, 20 25 and the PSERC (Conduct of 
+Business) Regulations, 2005, as amended from time to time, shall be applicable in 
+addition to the energy charges specified in the relevant Schedule of Tariff. 
+8.2 FPPAS clause shall be applicable to all metered and un -metered categories of 
+consumers. 
+9. Two Part Tariff (TPT) Structure/Fixed Charges 
+All consumers (except AP, AP High -Technology/High Density Farming, EV Charging 
+Stations, Start up power for Generators and CPPs, Sri Harmandir Sahib and Sri 
+Durgiana Mandir) shall be covered under the Two Part Tariff structure, as approved 
+by the Commission in the Tariff Order. Further , fixed charges (unless otherwise 
+specified in Schedules of Tariff) shall be charged as under: 
+(a)  For consumers covered under the Contract Demand system as per condition 
+10 below, the Fixed Charges shall be levied on 80% of the sanctioned 
+Contract Demand or Actual demand recorded during the billing cycle/month 
+(restricted to sanctioned Contract Demand), whichever is higher. In case, the 
+consumer exceeds the sanctioned Contract Demand during a billing 
+cycle/month, he/she shall be liable to pay applicable demand surcharge as 
+provided in the Schedule of Tariff for the relevant category. 
+(b)  For other consumers (not covered under the Contract Demand system as per 
+condition 10 below), the Fixed Charges shall be levied on 80% of the 
+sanctioned/contracted load (actual load recorded or detected, if higher) in kW 
+as may be applicable. 
+10. Contract Demand 
+10.1 Contract demand shall mean the maximum demand in kVA sanctioned to the 
+consumer. 
+10.2 All consumers (except DS consumers with load upto  20 kW, NRS consumers with 
+load upto 20 kW, Public Lighting, AP, AP High-Technology/High Density Farming, Sri 
+Harmandir Sahib and Sri Durgiana Mandir) are required to get their contract demand 
+sanctioned in kVA. 
+10.3 The maximum load/demand for any day or month, shall be considered as the highest 
+average load/demand measured in kilovolt Ampere (kVA) during a block of 30 or 15 
+minutes period as per the capability of the meter installed. 
+ 
+===== PDF PAGE 3 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           245 
+ 
+11. Metering 
+Metering equipment for HT/EHT consumers for the entire supply including general 
+load shall normally be installed on the HV side of the transformer at the point of 
+commencement of supply.  
+12. Non availability of Metering Equipment 
+In case of an HT/EHT consumers receiving supply at 11 kV and above, where 
+metering equipment is installed on the LV side of the transformer due to non -
+availability of metering equipment, both the energy consumption (kWh/kVAh) and 
+the maximum demand shall be enhanced by 3% to account for the transformation 
+losses. 
+13. Voltage Surcharge/rebate  
+13.1 Voltage Surcharge:  
+The levy of voltage surcharge on the energy charges shall be as under: - 
+i) All consumers catered at 400 volts against specified voltage of 11 kV shall be 
+levied surcharge at the rate of 15%. 
+ii) All consumers catered at 11 kV against specified voltage of 33/66 kV shall be 
+levied surcharge at the rate of 10%. 
+iii) All consumers catered at 33/66 kV against specified voltage of 132/220 kV 
+shall be levied surcharge at the rate of 5%. 
+iv) The exemptions from levy of surcharge(s) shall continue as under: 
+(a) LS consumers existing as on 31.03.2010 availing supply at 33/66 kV but 
+required to convert their system so as to receive supply at 132/220 kV will 
+not be levied any surcharge related to supply voltage, till such consumers 
+request for change of their Contract Demand. 
+(b) DS/NRS/BS consumers existing as on 31.03.2010 catered at a voltage 
+lower than specified in the Supply Code 2024 will be liable to pay 
+surcharge only in case of any change in the Contract Demand. 
+13.1.1 The release of new connection or additional load/demand to the consumers at the 
+specified supply voltage or at lower/higher voltage level  or conversion of supply 
+voltage as per the amended limits  shall be governed by the Supply Code, 2024, as 
+amended from time to time. 
+ 13.2 Voltage Rebate 
+As the cost to serve at higher voltage is lower than the cost to serve at lower 
+voltage, therefore the rebate on energy charges to the consumers getting supply at 
+HT/EHT voltages shall be applicable as under: 
+ 
+===== PDF PAGE 4 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           246 
+ 
+a) 40 paise/kVAh to all consumers getting supply at 400kV, 
+b) 30 paise/kVAh to all consumers getting supply at 220/132 kV, 
+c) 25 paise/kVAh to all consumers getting supply at 66/33 kV,  
+d) 20 paise/kVAh to DS (including Charitable Hospitals setup under the PWD 
+Act), NRS, MS consumers (including water works supply Schemes & 
+Compost / Solid Waste Management Plants for Municipalities/ Urban Local 
+Bodies) getting supply at 11 kV and  
+e) 20 paise/kWh to AP/AP High -Technology/High Density Farming consumers 
+getting supply at 11 kV shall be continued.  
+14. Steel Rolling Mill Surcharge (Deleted in Tariff Order FY 2018-19) 
+15. Time of Day (ToD) Tariff 
+Time of the Day (ToD) tariff  shall be applicable to NRS/BS consumers with 
+sanctioned Contract Demand exceeding 100 kVA, all LS/MS consumers (including 
+water works  Supply Schemes & Compost/Solid Waste Management Plants) as 
+under: 
+Period Time period ToD Tariff 
+1st April to  
+15th June 
+06.00 AM to 06.00 PM Normal Tariff* 
+06.00 PM to 10.00 PM 
+10.00 PM to 06.00 AM (next day) Normal Tariff* minus Rs.0.50/kVAh 
+16th June to  
+15th October 
+06.00 AM to 06.00 PM Normal Tariff*   
+06.00 PM to 10.00 PM Normal Tariff* plus Rs. 2.00/kVAh 
+10.00 PM to 06.00 AM (next day) Normal Tariff*   
+16th October to  
+31st  March 
+06.00 AM to 06.00 PM Normal Tariff* 06.00 PM to 10.00 PM 
+10.00 PM to 06.00 AM (next day) Normal Tariff* minus Rs. 1.00/kVAh 
+*As per applicable Schedule of Tariff for the year. 
+ 
+However, the cumulative effect of ToD rebate on the Energy Charges (including use 
+of electricity exclusively during night hours) at any time shall be limited to the Energy 
+Charge of Rs. 5.50/kVAh. Further, the limiting value of energy charges while 
+considering the cumulative effect of ToD rebate on the energy charges for ‘Compost/ 
+Solid Waste Management Plants for Municipalities of Urban Local Bodies & Water 
+Supply Schemes’ shall be Rs. 5.30/kVAh.  
+16.  Non-availability of MDI reading and/or kVAh Consumption 
+16.1 Defective MDI: 
+In case the MDI of a consumer becomes defective, the maximum demand shall be 
+computed as under: 
+16.1.1 Higher of the average of maximum demands recorded during the preceding three 
+months before the MDI became defective or the maximum demand of the 
+corresponding month of the previous year provided there was no change of 
+load/demand thereafter, shall be adopted for billing purposes for the period the MDI 
+remained defective.  
+ 
+===== PDF PAGE 5 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           247 
+ 
+16.1.2 If there was change of load/demand immediately before the MDI became defective, 
+the maximum demand computed as above shall be adjusted on pro -rata basis.  
+16.1.3 In case of new connections where the previous reading record is not available the 
+maximum demand shall be taken as 80% of the sanctioned contract demand for 
+billing purposes during the period MDI became defective.  
+16.2 Non-availability of kVAh consumption 
+16.2.1 In case kVAh consumption is not available due to a defective meter or otherwise, 
+monthly average power factor of the consumer’s installation recorded during the last 
+three correct working months preceding the period of overhauling (i.e. period of 
+review of billing account) shall be taken as monthly average power factor for the 
+purpose of power factor surcharge/incentive to the  applicable category till such time 
+the kVAh consumption is available. 
+16.2.2 Where the billing is done on kVAh  consumption basis, the procedure given in the 
+Supply Code 2024 shall be followed for billing purposes as applicable to 
+defective/dead stop meters. 
+17.  Tariff for News Paper Printing Presses 
+ Accredited news paper  printing presses shall be treated as industrial premises and 
+therefore the supply to these consumers shall be considered as industrial supply 
+and shall be charged under the relevant industrial tariff. However, the lighting load in 
+the premises of accredited news paper presses shall be metered separately and 
+charged as per rates under the Schedule as Non-Residential Supply. 
+18.  Seasonal Industries 
+18.1 Seasonal industries mean industries/factories which by virtue of the nature of their 
+production, work during a part of the year up to a maximum of 9 months during the 
+year, as specified below in Condition 18.2. 
+18.2 Approved seasonal industries are as under: 
+(i) All cotton ginning, pressing and bailing plants 
+(ii) All rice shellers 
+(iii) All rice bran stabilization units (without T.G. Sets) 
+(iv) Kinnow grading & Waxing Centers  
+(v) Maize Dryer Plants 
+(vi) Food (including fruits and vegetables) processing, packaging and storage 
+units. 
+• Seasonal period for industries at Sr. No. (i), (iii) and (iv) shall be considered 
+from 1st September to 31st May next year and seasonal period for rice sheller 
+industry at Sr. no. (ii) shall be from 1 st October to 30 th June next year. The 
+seasonal industrial consumers at Sr. no. (i) to (iv) shall not be required to 
+serve advance notice before starting or closing the unit.  
+===== PDF PAGE 6 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           248 
+ 
+• Seasonal industrial consumers at Sr. No. (v) and (vi) shall be required to 
+intimate the period of their season , subject to a maximum of 9 months , by 
+31st May or one month prior to the start of the season, whichever is earlier. 
+• Seasonal industry consumers shall not be required to give any undertaking 
+not to run his seasonal industry during their off season. 
+18.3 Rice bran stabilization units having T.G. Sets, Rice Huller Mills, Ice Factories and 
+Ice Candy Plants shall not be treated as seasonal industries.  
+18.4 The seasonal Industry consumers shall have the option to be covered under 
+General Industry Category and the relevant Industrial Tariff shall be applicable in 
+such cases. The seasonal industrial consumers shall exercise their option one 
+month prior to the start of the season. In such cases, the billing as general industry 
+shall be done for the whole one year i.e. for a period of 12 months from the date of 
+the start of the season.  
+18.5 Billing of Seasonal Industries 
+Billing for all seasonal industries shall be done on a monthly basis and charged as 
+under:  
+18.5.1 For exclusive Seasonal industries  mentioned above, billing shall be as per the 
+tariff (comprising of fixed and energy charges) applicable in the respective schedule 
+of tariff for seasonal industry.  However, the Fixed Charges, as applicable  in the 
+respective schedule of tariff for seasonal period, shall be levied only for the period of 
+six months from the beginning of the seasonal period, in accordance with condition 
+9 above. Thereafter, only energy charges, as applicable in the respective schedule 
+of tariff, shall be levied on actual consumption recorded during the month. However, 
+demand surcharge shall be leviable for the excess demand, if any, as per the 
+relevant schedule of tariff. 
+18.5.2 For mixed Industries , comprising of seasonal Industry and general industry, billing 
+shall be done monthly as under: 
+a) Energy Charges shall be levied on actual consumption recorded during the 
+month, as applicable in the respective Schedule of Tariff for General 
+Industry, throughout the year. 
+b) Fixed Charges  in accordance with condition 9 above,  shall be levied on 
+sanctioned contract demand for general load, as applicable in the respective 
+Schedule of Tariff for General Industry throughout the year and on 
+sanctioned contract demand for the seasonal load for six months at seasonal 
+rates, as applicable in the respective Schedule of Tariff, from the beginning 
+of the seasonal period, irrespective of the actual period of the running of the 
+seasonal load. 
+===== PDF PAGE 7 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           249 
+ 
+19.  Agricultural Pumping Supply  
+19.1 All AP connections shall be released only after the installation of atleast a four star 
+labeled motor. The supply shall be metered. 
+19.2 Chaff cutters, threshers and cane crushers for self use shall be allowed to be 
+operated on agriculture pumping supply connections.  
+19.3 The water from the agriculture tube well shall be allowed to be used by the 
+consumers only to irrigate the land in their possession.  
+20.  Rounding-off Energy Bill 
+ The charges i.e. both Fixed and energy charges including surcharges, rebates, 
+octroi (if applicable), meter/MCB rentals, electricity duty as well as total energy bill 
+(net as well as gross) shall be rounded -off individually to the nearest rupee by 
+ignoring 1 to 49 paise and taking 50 to 99 paise as one rupee. Thus , the amount 
+mentioned in the bill shall be in whole rupee s. The net amount payable in all 
+electricity bills shall be rounded -off to the nearest Rs. 10/ - (Rupees ten) and 
+difference due to rounding-off shall be adjusted in subsequent bills. 
+21. Interest for delay in Payment 
+In the event of the energy bill or other charges relating to electricity not being paid in 
+full within the time specified in the bill, the consumers shall be levied  interest for 
+delay in payment as under: 
+“In the event of the energy bill or other charges relating to electricity not being paid in 
+full within the time specified in the bill, the consumers shall be levied simple interest 
+on delayed payment @ 1.5% per month, on the gross unpaid amount of the bill till 
+the deposit of outstanding amount. Part of the month shall be treated as full month 
+for this purpose.” 
+22.  Use of electricity exclusively during night hours 
+Reduced tariffs as may be decided by the Commission in the Tariff Order for the year 
+shall be applicable to Industrial consumers who opt to use electricity exclusively 
+during night hours from 10.00 PM to 06.00 AM next day. They shall also be entitled to 
+use electricity from 06:00 AM to 10:00 AM at normal tariff rate of energy charges 
+applicable to the respective category. Other conditions shall be as under:  
+i) ToD rebate shall not be allowed on the reduced tariff under this category, as 
+the tariff rate is already reduced. 
+ii) A maximum of 10% of total units consumed during night hours  (10:00 PM to 
+06:00 A.M. next day) in a billing period can be availed during the period of 
+10.00 AM to 10.00 PM.  
+iii) In case the consumer exceeds the %age specified in condition no. (ii) above 
+===== PDF PAGE 8 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           250 
+ 
+during any billing month, then the fixed charge and energy charges for the 
+entire energy consumption during the relevant billing month shall be billed as 
+per the normal tariff applicable to the respective category.  Besides, ToD 
+surcharge, as applicable, shall be chargeable for the consumption, if any, 
+during the peak hours.  
+iv) This tariff shall be applicable if the consumer opts to be so charged in place of 
+the normal tariff by using electricity exclusively during the night hours as 
+above. The option can be exercised to switch over from normal tariff to the 
+exclusive night time tariff by giving not less than one month’s notice in writing.  
+v) Other terms and conditions shall remain the same as applicable to the 
+respective categories as per the relevant Schedule of Tariffs. 
+23.  Load/Demand Surcharge  
+23.1   Load/Demand Surcharge for Consumers covered under Contract Demand 
+System 
+23.1.1 Load Surcharge 
+No load surcharge shall be levied for the extra load connected by the consumer 
+temporarily or otherwise , thereby exceeding sanctioned load. However, the 
+installation of extra load shall conform to the CEA (Measures relating to Safety and 
+Electric Supply) Regulations, 2010 and statutory clearances , wherever applicable, 
+shall be obtained by the consumer.  
+23.1.2  Demand Surcharge for exceeding the Contract Demand  
+If a consumer exceeds the sanctioned contract demand, demand surcharge shall be 
+charged at a rate of Rs. 750/ - per kVA per month on excess demand irrespective of 
+the number of defaults in a month.  
+However, for Open Access customers and CPPs demand surcharge shall be 
+charged on a daily basis at a rate of Rs. 50/ - per kVA per day on the excess 
+demand irrespective of the number of defaults in a day.  Provided that the demand 
+surcharge so levied in a month shall not exceed the demand surcharge applicable 
+on monthly basis.  
+This demand surcharge shall be without prejudice to the distribution licensee’s right 
+to take such other appropriate action as may be deemed necessary to restrain the 
+consumer from exceeding his contract demand. 
+In the event of MDI being defective, maximum demand for billing purpose shall be 
+computed as per clause 16 of the General Conditions of Tariff. However, no 
+surcharge for demand consequent to such computation shall be levied. 
+ 
+===== PDF PAGE 9 =====
+                                        PSERC – Tariff Order FY 2026-27 for PSPCL                                           251 
+ 
+23.2 Load Surcharge for Consumers not covered under the Contract Demand System 
+If the connected load of a consumer including temporary DS/NRS consumers (except 
+DS/NRS permanent supply consumers) exceeds the sanctioned load, the excess load 
+shall be subject to load surcharge at a rate of Rs. 1000/ - per kW or part thereof for 
+each default. This load surcharge shall be without prejudice to the distribution 
+licensee’s right to take such other appropriate action as may be deemed necessary to 
+restrain the consumer from exceeding his sanctioned connected load. The excess load 
+so detected shall be got removed. However, if the excess load is up to 10% of the 
+sanctioned load, the consumer shall be required to pay load surcharge and the 
+connection shall not be disconnected. The excess load up to 10% of the sanctioned 
+load so detected shall either be removed or got regularized by the consumer.  
+23.3     Compensation for damage 
+Any consumer who exceeds his sanctioned load/demand shall be liable to compensate 
+the distribution licensee for all damages caused to its equipments or machinery by 
+reason of this default. Without prejudice to this right, the distribution licensee may also 
+cause the service of the consumer to be  disconnected without any notice to the 
+consumer. 
+24.  Interpretation of Tariff 
+If a question arises as to the applicability of tariff to any class of consumer or as to 
+the interpretation of various clauses of tariff or General Conditions of Tariff, 
+decision of the Commission shall be final. 
+ 
+ 
+ 
+         -----------------------------------------------x-------------------------------------------------- 

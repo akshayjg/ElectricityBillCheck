@@ -1,0 +1,1066 @@
+
+===== PDF PAGE 1 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         225 
+ 
+Chapter 6 
+Determination of Tariff for FY 2026-27 
+6.1 Aggregate Revenue Requirement for FY 2026-27 
+The Commission, in Table 3.110 of Chapter 3 of this Tariff Order, has determined the 
+net Revenue Requirement for FY 2026-27 as Rs. 48996.28 Crore. The cumulative 
+revenue gap at existing tariff, ARR and the Average Cost of Supply for FY 2026-27 is 
+worked out as follows: 
+Table 6.1: Cumulative revenue gap up to FY 2026-27 at Existing Tariff 
+                           (Rs. Crore) 
+Sr. No.  Particulars  FY 2026-27 
+I II III 
+1. Net Revenue Requirement   48996.28 
+2. Revenue from existing tariff  52791.41 
+3. Gap: (Surplus)/Deficit during FY 2026-27 (3795.13) 
+4. Cumulative Gap: (Surplus)/Deficit upto FY 2024-25  (3873.80) 
+5. Impact of Petition No. 28 of 2025  (52.85) 
+6. 
+Impact of Revenue Gap and carrying cost  of FY 2024 -25 
+(PSTCL’s ARR for FY 2026-27)  
+(130.13) 
+7. Cumulative Gap: (Surplus)/ Deficit upto FY 2026-27 (7851.91) 
+8. ARR for the year required to be recovered through tariff 44939.50 
+9. Average Cost of Supply (for Energy Sales of 73065 MkWh)   
+615.06 
+paise/kWh 
+The Commission has notified the PSERC 4th MYT Regulations, 2025 (made applicable 
+for the 4th MYT Control Period starting from FY 202 6-27, wherein ACoS has been 
+defined as under:  
+“Average Cost of Supply means ratio of the Aggregate Revenue Requirement of the 
+Distribution Licensee for the year including unrecovered revenue gaps of previous 
+years along with carrying cost to the extent proposed to be recovered through retail 
+tariffs, to the total sales of the Distribution Licensee for the respective year”. 
+Accordingly, the ACoS for FY 202 6-27 works out t o 615.06 paise/kWh as 
+indicated above.    
+6.2 Determination of Tariff 
+In determining the tariff, the Commission is guided by the principles laid down in 
+Section 61 of the Act as well as its own Regulations, which provide the framework for 
+working out the ARR of the distribution licensee and tariff for different categories of 
+===== PDF PAGE 2 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         226 
+ 
+consumers. The Commission has also kept in view the relevant aspects of the National 
+Electricity Policy, Tariff Policy, the norms adopted by it in earlier Tariff Orders and 
+inputs received from various stakeholders in their objections/suggestions and durin g 
+the course of public hearings.   
+As worked out in para 6.1 above, the overall cumulative surplus at the current tariff is 
+Rs. 7851.91 Crore. While maintaining the financial viability of PSPCL, the Commission 
+has prioritised consumer interest by passing on the benefits of operational efficiencies 
+through a downward revision of the tariff schedule  for all consumer categories  with 
+overall relief of Rs. 7851.91 Crore and has also kept in mind the regulatory 
+requirements to keep cross subsidy levels within ±20% as per policy guidelines . 
+Further, as explained in Para 4. 5, the Commission, after detailed deliberation, has 
+decided to accept PSPCL’s proposal to increase the existing load limit of 20kVA to 50 
+kVA in respect of small power category . This regulatory intervention is aimed at 
+promoting the 'Ease of Doing Business' by allowing consumers to scale their 
+operational capacity within the existing infrastructure.  By optimizing the utilization of 
+existing distribution networks and reducing admin istrative hurdle s for load 
+enhancement, this shall help to balance consumer affordability with the operational 
+efficiency of PSPCL. Accordingly, the tariff for FY 202 6-27 determined by the 
+Commission is as follows: 
+Table 6.2: Existing Tariff and the new Tariff for FY 2026-27 
+    (Rs.) 
+Sr. 
+No. Category 
+Existing Tariff for FY 2025-26 New Tariff w.e.f. 01.04.2026 to 31.03.2027 
+Slabs 
+*Fixed 
+Charges 
+per Month 
+**Energy    
+Charges Slabs 
+*Fixed 
+Charges per 
+Month 
+**Energy 
+Charges 
+I II III IV V VI VII VIII 
+A PERMANENT SUPPLY 
+1. Domestic Supply 
+Upto 2 kW 
+0- 300 kWh 
+50/kW 
+5.40/kWh 0- 300 kWh 
+50/kW 
+3.85/kWh 
+Above 300 
+kWh 7.75/kWh 
+Above 300 
+kWh 7.05/kWh 
+Above 2 kW & upto 7 
+kW 
+0- 300 kWh 
+75/kW 
+5.72/kWh 0- 300 kWh 
+70/kW 
+4.25/kWh 
+Above 300 
+kWh 7.75 /kWh 
+Above 300 
+kWh 7.05 /kWh 
+Above 7 kW & upto 
+20 kW  
+0- 300 kWh 
+110/kW 
+6.44/kWh 0- 300 kWh 
+100/kW 
+5.00/kWh 
+Above 300 
+kWh 7.75/kWh 
+Above 300 
+kWh 7.05/kWh 
+Above 20 kW/kVA & 
+upto 100 kVA All Units 130/kVA 6.75/kVAh All Units 130/kVA 6.20/kVAh 
+Above 100 kVA All Units 140/kVA 6.96/kVAh All Units 140/kVA 6.40/kVAh 
+Bulk Supply 
+(Domestic) All Units 130 kVA 6.75/kVAh All Units 130 kVA 6.20/kVAh 
+Sri Harmandir Sahib 
+& Sri Durgiana Mandir 
+First 2000 
+kWh 
+NA 
+Free 
+First 2000 
+kWh 
+NA 
+Free 
+Above 2000 
+kWh 6.41/kWh 
+Above 2000 
+kWh 6.10kWh 
+2. 
+Non-
+Residenti
+al Supply 
+Upto 7 kW 
+0- 500 kWh 
+70/kW 
+6.89/kWh 0- 500 kWh 
+70/kW 
+6.10/kWh 
+Above 500 
+kWh 7.75/kWh 
+Above 500 
+kWh 7.10/kWh 
+===== PDF PAGE 3 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         227 
+ 
+Sr. 
+No. Category 
+Existing Tariff for FY 2025-26 New Tariff w.e.f. 01.04.2026 to 31.03.2027 
+Slabs 
+*Fixed 
+Charges 
+per Month 
+**Energy    
+Charges Slabs 
+*Fixed 
+Charges per 
+Month 
+**Energy 
+Charges 
+I II III IV V VI VII VIII 
+Above 7 kW & upto 
+20 kW 
+0- 500 kWh 
+110/kW 
+6.89/kWh 0- 500 kWh 
+100/kW 
+6.10/kWh 
+Above 500 
+kWh 7.75/kWh 
+Above 500 
+kWh 7.10/kWh 
+Above 20 kW/ kVA   
+& upto 100 kVA All Units 130/kVA 6.75/kVAh All Units 130/kVA 6.25/kVAh 
+Above 100 kVA All Units 140/kVA 6.96/kVAh All Units 140/kVA 6.45/kVAh 
+Electric Vehicle 
+Charging Stations All Units NA 6.28/kVAh All Units NA 5.00/kVAh 
+3. Industrial Power Supply 
+a. 
+Small 
+Power 
+Upto 50 kVA (upto 20 
+kVA in FY 2025-26) All Units 110/kVA 5.82/kVAh All Units 100/kVA 5.70/kVAh 
+b. 
+Medium 
+Supply  
+Above 50 kVA & upto 
+100 kVA (Above 20 
+kVA & upto 100 kVA 
+in FY 2025-26) All Units 145/kVA 6.25/kVAh All Units 130/kVA 5.83/kVAh 
+c. Large Supply  
+General 
+Industry 
+Above 100 kVA & 
+upto 1000 kVA All Units 210/kVA 6.60/kVAh All Units 210/kVA 5.90/kVAh 
+Above 1000 kVA All Units 280/kVA 6.70/kVAh All Units 280/kVA 6.00/kVAh 
+PIU 
+Industry 
+Above 100 kVA & 
+upto 1000 kVA All Units 225/kVA 6.64/kVAh All Units 225/kVA 5.90/kVAh 
+Above 1000 kVA & 
+upto 2500 kVA All Units 310/kVA 6.95/kVAh All Units 310/kVA 6.25/kVAh 
+Above 2500 kVA   All Units 350/kVA 7.04/kVAh All Units 350/kVA 6.34/kVAh 
+d 
+For use of electricity exclusively 
+during night hours applicable for 
+industrial consumers (Large 
+Supply/Medium Supply/Small 
+Power) 
+10 PM to 06 
+AM (next 
+day) 
+50% of 
+Fixed 
+Charges 
+specified 
+under 
+relevant 
+category 
+5.50/kVAh 
+10 PM to 06 
+AM (next 
+day) 
+50% of Fixed 
+Charges 
+specified 
+under 
+relevant 
+category 
+5.50/kVAh 
+06 AM to 10 
+AM  
+Normal 
+Energy 
+charges 
+(throughout 
+the year) 
+06 AM to 10 
+AM  
+Normal 
+Energy 
+charges 
+(throughout 
+the year) 
+4. Bulk Supply LT All Units 260/kVA 7.01/kVAh All Units 235/kVA 6.46/kVAh HT All Units 340/kVA 6.78/kVAh All Units 315/kVA 6.18/kVAh 
+5. Railway Traction All Units 360/kVA 7.17/kVAh All Units 330/kVA 6.57/kVAh 
+6. Public Lighting All Units 135/kW 7.79/kWh All Units 135/kW 6.79/kWh 
+7. Agricultural Pumpset (AP) All Units 6.70/kWh or All Units 5.38/kWh or    492/BHP/ month 395/BHP/ month 
+8. 
+AP High Technology/ High 
+Density Farming All Units NA 6.70/kWh All Units NA 5.38/kWh 
+9. 
+Compost/ Solid Waste 
+Management Plants for 
+Municipalities of Urban Local 
+Bodies & Water Supply Schemes 
+All Units 65/kVA 5.51/kVAh All Units 65/kVA 5.36/kVAh 
+10. Charitable Hospitals set-up under PwD Act All Units 100/kVA 6.00/kVAh All Units 100/kVA 5.90/kVAh 
+11. 
+Start up Power for Generators 
+and CPPs  All Units NA 7.81/kVAh All Units NA 7.40/kVAh 
+B SEASONAL INDUSTRY (as per Condition 18 of General Conditions of Tariff): 
+a) During Season 
+  
+Small Power All Units 220/kVA Same as 
+applicable 
+to 
+correspon
+ding 
+General 
+Industry 
+All Units 200/kVA Same as 
+applicable 
+to 
+correspondi
+ng General 
+Industry 
+Medium Supply All Units 290/kVA All Units 260/kVA 
+Large 
+Supply 
+101-1000 kVA All Units 420/kVA All Units 420/kVA 
+>1000 kVA All Units 560/kVA All Units 560/kVA 
+b) During Off Season (SP/MS/LS) All Units Nil All Units Nil 
+C ICE FACTORIES & CANDIES AND COLD STORAGES 
+a) During April to July    
+Small Power All Units 220/kVA All Units 200/kVA 
+===== PDF PAGE 4 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         228 
+ 
+Sr. 
+No. Category 
+Existing Tariff for FY 2025-26 New Tariff w.e.f. 01.04.2026 to 31.03.2027 
+Slabs 
+*Fixed 
+Charges 
+per Month 
+**Energy    
+Charges Slabs 
+*Fixed 
+Charges per 
+Month 
+**Energy 
+Charges 
+I II III IV V VI VII VIII 
+  Medium Supply All Units 290/kVA Same as applicable 
+to 
+correspon
+ding 
+General 
+Industry 
+All Units 260/kVA Same as 
+applicable 
+to 
+correspon
+ding 
+General 
+Industry 
+Large Supply All Units 420/kVA All Units 420/kVA 
+b) During August to March    
+  
+Small Power All Units 55/kVA All Units 50/kVA 
+Medium Supply All Units 73/kVA All Units 65/kVA 
+Large Supply All Units 105/kVA All Units 105/kVA 
+D TEMPORARY SUPPLY  (All Categories) All Units 
+1.25 times the charges 
+(highest slab in case of 
+slab rates) specified 
+under the relevant 
+schedule for permanent 
+supply corresponding to 
+the sanctioned load 
+/contract demand 
+All Units 
+1.25 times the charges 
+(highest slab in case of slab 
+rates) specified under the 
+relevant schedule for 
+permanent supply 
+corresponding to the 
+sanctioned load /contract 
+demand 
+ 
+*Fixed Charge (unless otherwise specified in Schedule of Tariff) shall be levied on 80% of the 
+sanctioned/contracted load (actual load recorded or detected, if higher)  or contract demand (actual 
+demand recorded, if higher, restricted to the sanctioned contract demand) as may be applicable.  
+**In addition to energy charges, FPPAS, Voltage Surcharge/Rebate and ToD Tariff shall be applicable in 
+accordance with conditions 8, 13 and 15 respectively of the General Conditions of Tariff (Annexure -I of 
+the Tariff Order) 
+Note:  
+i. The Schedules of Tariff with tariff rates and other details for various categories of consumers 
+as approved by the Commission are as per Annexure II  of this Tariff Order. These 
+Schedules shall be read with the updated provisions of the General Conditions of Tariff 
+approved by the Commission as per Annexure I of this Tariff Order;  
+ii. The single point supply including the rebate shall be governed by the provisions of the 
+Supply Code, 2024 read with the model agreement approved by the Commission.  
+ 
+6.3 Cross Subsidy 
+Regulation 48.1 of the PSERC 4th MYT Regulations, 2025 specifies that Cross-subsidy for 
+a consumer category means the difference between the average realization per unit from 
+that category and the average cost of supply per unit expressed in percentage terms as a 
+proportion of the average cost of supply.  
+To work out the average realization per unit for a category, category -wise revenue has 
+been assessed as per the applicable tariff rates. Impact of Surcharges/Rebates (Voltage 
+surcharge/ rebate, ToD Tariff and other charges) have also been appropriately considered.  
+Accordingly, the cross-subsidy levels for different categories of consumers worked out for 
+FY 2026-27, as per tariff rates depicted in Table 6.2, is as follows: - 
+ 
+ 
+===== PDF PAGE 5 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         229 
+ 
+Table 6.3: Cross Subsidy Levels for FY 2026-27 
+(Average Cost of Supply= 615.06 Paise/kWh) 
+ 
+Sr. No. Category of Consumers Sales 
+Revenue 
+Surcharge/ 
+Rebates 
+Total 
+Realization 
+Realisation 
+per kWh 
+Cross 
+Subsidy 
+levels 
+Fixed 
+Charges 
+Variable 
+Charges 
+MkWh (Rs. Crore) (Rs. Crore) (Rs. Crore) (Rs. Crore) Rs. / kWh %age 
+I II III IV V VII VIII IX X 
+1. Domestic Supply 22784 1293.25 10757.44 (1.72) 12048.97 5.29 -14.02% 
+2. 
+Non-Residential 
+Supply 
+5785 572.94 3693.94 (3.35) 4263.53 7.37 19.82% 
+3. Small Power 1674 209.21 1022.7 0 1231.91 7.36 19.65% 
+4. Medium Supply 1857 219.18 1127.74 18.59 1365.51 7.35 19.55% 
+5. Large Supply 22496 2006.61 13982.33 (228.69) 15760.25 7.01 13.90% 
+6. Public Lighting 179 7.69 121.54 0 129.23 7.22 17.38% 
+7. Bulk Supply 769 90.17 486.38 (9.53) 567.02 7.37 19.88% 
+8. Railway Traction 99 21.43 72.27 9.84 103.54 10.46  
+9. 
+Agriculture 
+Pumpsets 
+16323 - 8781.77 - 8781.77 5.38 -12.53% 
+10. 
+AP High 
+technology/ High 
+Density farming 
+0.01 - 0.01 - 0.01 - - 
+11. 
+Compost/ Solid 
+waste 
+Management 
+Plants for 
+Municipalities of 
+Urban Local 
+Bodies/ l Water 
+Supply schemes 
+487 16.6 300.04 20.64 337.28 6.93 12.60% 
+12. 
+Charitable 
+Hospitals set-up 
+under PwD Act 
+- - - - - - - 
+13. 
+Start-up Power for 
+generators/ CPPs 
+81 - 60.81 (1.67) 59.14 7.30 18.71% 
+14. 
+Golden Temple & 
+Durgiana Mandir, 
+Sri Amritsar Sahib 
+11 - 6.71 (0.23) 6.48 5.89 - 
+15. Temporary Supply 214 - 164.53 - 164.53 - - 
+16. Common Pool 306  120.33 - 120.33 - - 
+17. Grand Total 73065.01 4437.08 40698.54 (196.12) 44939.50 6.15 - 
+  
+ 
+ 
+The Commission has been consistently maintaining cross subsidy levels of various 
+categories of consumers within ± 20% of the Average Cost of Supply as guided by the 
+Tariff Policy and provisions of the PSERC Regulations.  
+Further, the Hon’ble APTEL vide its judgment dated 17.12.2014 in Appeal No. 142 of 
+2013 and 168 of 2013 has directed the Commission to show the cross-subsidy for each 
+===== PDF PAGE 6 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         230 
+ 
+category of consumer with respect to voltage wise Cost of Supply (CoS) in the Tariff 
+Orders. In compliance, the  cross-subsidy level for each category of consumer with 
+respect to voltage wise cost of supply is shown in Annexure-IV of this Tariff Order. 
+Since PSPCL is an integrated utility carrying out the businesses of a Generating 
+company as well as a distribution licensee, segregation of its accounts on actual basis 
+is required for the Generation and Distribution businesses, Retail and Supply businesses 
+and finally based on voltage parameters to enable determination of voltage -wise CoS. 
+So far, PSPCL has not been able to submit the segregated accounts on actual basis for 
+its Generation and Distribution businesses and is submitting the same on the basis of 
+allocation only. Thus, voltage -wise/category-wise CoS worked out on the basis of 
+estimated/allocated data supplied by PSPCL may not depict the actual cost of supply. 
+However, in order to move in the direction of tariff based on CoS, the Commission has 
+been allowing indicative rebates in the Tariff to various categories of consumers getting 
+supply at higher voltages as mentioned in Condition 13.2 of the General Conditions of 
+Tariff. 
+6.4 Subsidy Payable for FY 2025-26 
+ PSPCL vide petition no 61 of 2024 has claimed subsidy of Rs. 20432.82 Crore for 
+ FY 2025-26. GoP, Department of Power (Power Reforms Wing) vide its memo No. 
+ POWER-PR/28/2024-POWER REFORMS/213( E-816190) dated 11th March,2025 in 
+ its para-12 has conveyed its decision regarding the payment of subsidy to different 
+ categories of consumers. The Commission estimates the subsidy payable by the GoP 
+ during FY 2025-26 as under: 
+                Table 6.4: Subsidy payable by GoP for different Categories for FY 2025 -26  
+                                                (Rs. Crore) 
+Sr. 
+No. Category Allowed by the Commission 
+1 AP Consumption 10413.14 
+2 300 units free to all Domestic Consumers  and Concessional tariff of Rs.2.50 per unit for all Domestic Consumers having load upto 7 KW 6859.93  
+3 Small Power (concessional tariff @ Rs.5.835 per kVAh along-with full waiver of full fixed charges) 137.28 
+4 Medium Supply Consumers (concessional tariff @ Rs.5.835 per kVAh along-with and 50% waiver in fixed charges) 271.99 
+5 Large Supply Consumers (Concessional tariff @ Rs.5.835 per kVAh) 1975.02 
+6 Total 19657.36 
+   Note:  
+• In case of A.P. consumption, PSPCL records AP Consumption at the feeder level and 
+the Commission allows the same by considering normative line losses as per the 
+approved trajectory of losses for computing AP consumption at the consumer end. As 
+===== PDF PAGE 7 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         231 
+ 
+such, AP Consumption at sr.no. 1 works out as Rs.10413.14 (15542 MUs. *6.70) 
+Crore. 
+• Subsidy for Sr. No.2 has been taken as per the submission of PSPCL.  
+• Subsidy for Sr. No 3 has been taken as per the projected revenue of small power at 
+the existing tariff less concessional tariff i.e. Rs. ( -)1.36Crore (638.64-640.10(1097 
+MkVAh x 583.5 paise)), taken as NIL plus fixed charges Rs.137.28 Crore)). Thus, the 
+total subsidy comes to Rs.137.28 Crore. 
+• Subsidy for Sr. No 4 has been taken as per the projected revenue of medium power at 
+the existing tariff less concessional tariff i.e. Rs.110.57(1667.93 -
+1557.36(2669.00MkVAh x 583.5 paise)) Crore plus fixed charges Rs.161.42 Crore 
+(50% of Rs.322.84 Crore).  Total subsidy comes to Rs.271.99 Crore (110.57+176.26). 
+• Subsidy for Sr. No 5 has been taken as per the projected revenue of large power at 
+the existing tariff less concessional tariff i.e. Rs.1975.02 (14164.34 -12189.32 
+(20890.00 MkVAh x 583.5 paise)) Crore. 
+There was a shortfall of Rs.9,509.93 Crore in subsidy dues, including legacy dues as on 31st 
+March 2025. Based on projections submitted by PSPCL, the Government of Punjab had 
+released only two instalments of legacy dues out of the five instalments approved for clearing 
+such dues. The instalment due in FY 2025 –26 was the fourth instalment of legacy dues, 
+amounting to Rs.1,804.00 Crore. 
+The Punjab State Power Corporation Limited (PSPCL) has submitted the date-wise details of 
+subsidy released by the Government of Punjab (GoP) during FY 2025–26 vide its Memo No. 
+285/ARR/DY.CAO/237/Vol-3 dated 26.02.2026. The GoP released subsidy amounting to Rs. 
+18,877.00 Crore during FY 2025 –26 up to 26.02.2026. The Commission considers Rs. 
+18,877.00 Crore as the final subsidy released by the GoP for FY 2025 –26, which shall be 
+trued up in the respective year. 
+The Commission observes that, as per the details contained in the above memo, there was a 
+delay in the release of subsidy by the GoP during FY 2025 –26. Accordingly, with a view to 
+compensating PSPCL on this account, the Commission levies interest on the delayed payment 
+of subsidy at the rate of 8.857314% (the effective rate of interest on working capital loans as 
+approved in the true-up of FY 2024–25), which works out to Rs. 819.41 Crore which shall be 
+reviewed at the time of true up of the respective year(s). 
+Accordingly, the subsidy payable for FY 2025-26, inclusive of interest on delayed payment of 
+subsidy, has been determined by the Commission to be Rs.29986.70 
+(9509.93+19657.36+819.41) Crore against which GoP had paid subsidy of Rs.18877.00 
+Crore. As such t here is a short fall of payment of subsidy dues amounting to Rs.11109.70 
+(29986.70-18877.00) Crore at the close of FY 2025 -26(i.e. as on 31.03.2026). This will be 
+reviewed at the time of true up of the respective year(s). 
+===== PDF PAGE 8 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         232 
+ 
+Subsidy Payable for FY 2026-27 
+PSPCL, vide Petition No. 70 of 2025, has estimated a subsidy of Rs. 22,249.73 crore for FY 
+2026–27. The Government of Punjab (GoP), Department of Power (Energy Branch), 
+Chandigarh, vide Memo No. 13/01/2023 -EV2/442 dated 04 March 2026, in Para 2, has 
+conveyed its decision regarding the payment of subsidy to different categories of consumers 
+as under:  
+“The State Government shall continue to provide subsidy to the industrial, agriculture 
+and domestic category consumers in the State as detailed below: - 
+a)  Free power to all Agriculture consumers; 
+b)  Upto 600 units bi-monthly/300 units monthly of free electricity alongwith Fixed 
+charges, Meter rental and Government levies/taxes to all domestic consumers 
+(using electricity for residential purpose only) belonging to Scheduled Caste 
+(SC), Non-SC BPL, Backward Class (BC), Freedom Fighter category. In case 
+their consumption is more than 600 units bi -monthly/300 units monthly, then 
+they will pay only for the units consumed in excess of 600 units bi-monthly/300 
+units monthly alongwith full fixed charges an d meter rentals and Government 
+levies/taxes. The electricity consumption in excess of 300 units per month shall 
+be billed as per the applicable slabs of monthly tariff above 300 units; 
+c)  Upto 600 units bi-monthly/300 units monthly of free electricity alongwith Fixed 
+Charges, Meter rental and Government levies/taxes to all the domestic 
+consumers (other than those mention in (b) above) using electricity for 
+residential purpose only. In case their consumption is more than 600 units bi -
+monthly/300 units monthly, these consumers shall pay energy charges for their 
+entire consumption as per applicable slabs of monthly tariff alongwith fixed 
+charges, Meter rentals and Government levies; 
+d)  subsidized tariff @ Rs.5.835 per Kvah (Energy Charges) and no increase in 
+fixed charges to all Industrial manufacturing industries and IT & ITES industries 
+in approved industrial parks and Amusement Parks/Adventure Parks 
+developed on minimum area of 50 ac res duly registered with Department of 
+Tourism in the State with full waiver of fixed charges to Small Power (SP) and 
+50% waiver of fixed charges to Medium Supply (MS). 
+The difference in tariff decided by the regulator and subsidized tariff shall be borne by 
+the Government as subsidy. No subsidy is allowed to Central/State/PSU/PSPCL 
+/PSTCL/BBMB offices and Government water supply connections having electricity 
+connection under industrial category (SP/MS/LS) and they shall be charged under 
+relevant tariff.” 
+===== PDF PAGE 9 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         233 
+ 
+Based on the above communication from the Government of Punjab regarding the subsidy to 
+be borne by the Government for various categories of consumers, the Commission estimates 
+the subsidy payable by the Government of Punjab during FY 2026–27 as follows: 
+           Table 6.5: Subsidy payable by GoP for different Categories for FY 2026 -27   
+                                                              (Rs. Crore) 
+Sr. 
+No.                      Category Allowed by the Commission 
+1 AP Consumption          8781.77 
+2 600 units bi-monthly/300 units monthly free to all Domestic Consumers   5490.86 
+3 Small Power (concessional tariff @ Rs.5.835 per kVAh along-with full waiver of full fixed charges) 209.21 
+4 Medium Supply Consumers (concessional tariff @ Rs.5.835 per kVAh along-with and 50% waiver in fixed charges) 109.59 
+5 Large Supply Consumers (Concessional tariff @ Rs.5.835 per kVAh) 609.11 
+6                               Total 15200.55 
+Note:  
+• In the case of AP consumption, PSPCL records AP consumption at the feeder level, 
+and the Commission allows the same after considering normative line losses as per 
+the approved loss trajectory for computing AP consumption at the consumer end. 
+Accordingly, AP consumption at Sr. No. 1 works out to Rs 8,781.77 Crore (16,323 MUs 
+× 5.38). 
+• The subsidy for Sr. No. 2 has been considered as per the submission of PSPCL on a 
+proportionate basis. 
+• The subsidy for Sr. No. 3 has been considered based on the projected revenue from 
+Small Power at the proposed tariff, less the concessional tariff, i.e., Rs. Nil [Rs. 
+1,022.70 Crore – Rs. 1,046.91 Crore (1,794.21 MkVAh × 583.5 paise)], plus fixed 
+charges of Rs. 209.21 Crore. Thus, the total subsidy works out to Rs. 209.21 Crore. 
+• The subsidy for Sr. No. 4 has been considered based on the projected revenue from 
+Medium Power at the proposed tariff, less the concessional tariff, i.e., Rs. Nil [Rs. 
+1,127.74 Crore – Rs. 1,128.70 Crore (1,934.38 MkVAh × 583.5 paise)], plus fixed 
+charges of Rs. 109.59 Crore (50% of Rs. 219.18 crore). Thus, the total subsidy works 
+out to Rs. 109.59 Crore. 
+• The subsidy for Sr. No. 5 has been considered based on the projected revenue from 
+Large Power at the proposed tariff, less the concessional tariff, i.e., Rs. 609.11 Crore 
+[Rs. 13,982.23 Crore – Rs. 13,373.12 Crore (22,919 MkVAh × 583.5 paise)]. 
+As indicated in the earlier paragraphs, there is a shortfall of Rs. 11,109.70 Crore in subsidy, 
+which includes legacy subsidy dues, dues subject to true -up, and the interest thereon as of 
+31st March 2026.The Government of Punjab, based on projections submitted by PSPCL, has 
+released only two instalments (for FY 2022–23 and FY 2023–24) of the legacy dues amounting 
+to Rs. 3,608.00 Crore (Rs.1,804.00 Crore × 2) up to 31 March 2026, out of the five instalments 
+already approved. The instalments due for FY 2024 –25 and FY 2025 –26 have not been 
+released by the Government of Punjab. The instalment due in FY 2026–27 is the fifth and final 
+instalment. 
+===== PDF PAGE 10 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         234 
+ 
+The total projected subsidy for FY 2026–27, including pending dues and the current instalment 
+of legacy dues payable by the Government of Punjab (GoP), amounts to Rs 26,310.25 Crore 
+(Rs 15,200.55 Crore + Rs 11,109.70 Crore). This amount is payable quarterly in advance, as 
+per the SOP issued by the Government of India, Ministry of Power, New Delhi, vide Memo No. 
+F. No. 14/12/2022-URsSI-11-Part (1)-E(-263842) dated 1st July, 2022. 
+Accordingly, advance quarterly instalments of Rs 6,577.56 Crore (Rs 26,310.25/4) are payable 
+by the GoP during FY 2026 –27. The GoP may either release these quarterly instalments in 
+lump sum at the beginning of each quarter or release three equal monthly in stalments at the 
+beginning of each month of the relevant quarter. 
+This shall be reviewed at the time of true-up for the respective year(s). 
+6.5  Feed-in-Tariff: 
+a)  Methodology: 
+The PSERC (Grid Interactive Rooftop Solar Photo Voltaic Systems) Regulations 2021 
+provides that accounting of the solar energy fed in to the grid shall be based on the 
+feed-in tariff approved by the Commission. Accordingly, in Suo-Motu Petition No. 06 of 
+2022 after following the due process of public consultation, the Commission has 
+decided to adopt the methodology for approving the Feed -in-Tariff based on the 
+weighted average of the solar tariffs discovered through Competitive Biddings as 
+adopted/allowed by the Commission in the previous Financial Year.  
+b) PSPCL’s Submission:  
+PSPCL’s submission is that, in FY 2025 -26, the Commission has not yet adopted/ 
+approved any solar tariff discovered through Competitive Bidding. 
+c) Commission’s Analysis: 
+The Commission notes that it had approved the Feed -in-tariff of Rs. 2.97/kWh for FY 
+2025-26 based on the tariff discovered by PSPCL through Competitive Biddings for 
+procurement of power from grid -connected 400 MW Solar PV Projects located in 
+Punjab and adopted in Petition No. 67 of 2024. Considering that no such new tariff is 
+yet available for FY 2025 -26, the Commission deems it proper to continue with the 
+same Feed-in-tariff i.e. Rs. 2.97/kwh for FY 2026-27. 
+6.6 Green Energy Tariff: 
+a)   Methodology: 
+The Electricity (Promoting Renewable Energy through Green Energy Open Access) 
+Rules 2022 read with Amendment Rules 2023 provides an option to the consumers 
+to avail exclusive green energy (in place of normal mix energy) from the DISCOM, on 
+a voluntary basis, in steps of Twenty five per cent and going upto Hundred per cent 
+of its  consumption, at the green tariff determined separately by the Appropriate 
+===== PDF PAGE 11 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         235 
+ 
+Commission covering the prudent cost of the DISCOM for providing the same. 
+Accordingly, after following the due process of public consultation, vide Order dated 
+11.05.2023 (Annexure-VII to PSPCL Tariff Order for FY 2023 -24), the Commission 
+has decided as under: 
+“5. Tariff for the Green Energy: 
+a) The Commission has … observed that: 
+…………..  
+(iii) Since, the consumers who opt for green energy shall also be paying 
+the applicable retail tariff consisting of the average pooled power 
+purchase cost (including Fixed Cost) from various tied up sources, 
+applicable cross-subsidy charge and service char ges covering the 
+prudent cost of the distribution licensee, only the additional expenses 
+for sourcing of exclusive green energy is required to be determined. 
+However, no separate administrative cost for the same is to be 
+considered as power procurement and  billing to its consumer is the 
+normal activity of any distribution licensee which it has to undertake 
+irrespective of the consumer opting for green power or otherwise. 
+(iv)The Commission is of the view that such additional expenses for 
+supply of green power need to be recovered in full from such 
+consumers opting for the same, without burdening the other 
+consumers. However, in case, such consumer opts not to avail the 
+RPO benefits of the said green energy, he shall be levied only 50% 
+of the charge determined as Tariff for the Green Power, since the 
+distribution licensee would be able to use such power towards 
+compliance of its RPO targets. 
+b) ....The Commission observes that in order to supply the green energy 
+requisitioned by its consumers, the distribution licensee would need to 
+re-arrange its power procurement portfolio by procuring additional 
+requisitioned green energy and simultaneously surrendering/ backing -
+down corresponding power from its existing tied up conventional 
+(Coal/Gas) sources. ... 
+c)  Further, as the capital intensive Large Hydro Projects (LHPs) are 
+generally tied up under long term contracts, the demand of such 
+additional requisition of green energy is expected to be met from the RE 
+sources other than LHPs. ……” 
+b)  PSPCL’s Submission: 
+PSPCL has submitted the computation of Rs. 0.15/unit, as the difference in its 
+‘Average Pooled Power Purchase Cost of RE Power’ and ‘Average Variable Cost of 
+power from conventional sources”, based on its power purchase cost projections 
+submitted in the ARR Petition. In addition, PSPCL has sought to gross -up the same 
+with a uniform T&D Loss and the Administrative Cost @10%. 
+c)   Commission’s Analysis 
+The Commission observes that: 
+===== PDF PAGE 12 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         236 
+ 
+i) The green energy tariff is worked out by the Commission on the basis of data for 
+PSPCL’s power procurement cost at the State’s periphery. For levy of the same 
+at the consumer end, the methodology provides for grossing up of the same with 
+the applicable voltage wise T&D losses as specified in the Tariff Order depending 
+upon the supply voltage of the respective consumer. PSPCL’s suggestion to 
+consider a uniform T&D Loss for all consumers would be a retrograde step, 
+particularly so, when consumers are consiste ntly making out a case for moving 
+forward to the voltage wise retail tariffs. 
+ii) Further, PSPCL’s suggestion to charge an Administrative Cost on the green 
+energy tariff already stands dealt with while finalising the methodology of the 
+same, as under:  
+“5. a)(iii)……….. , no separate administrative cost for the same is to be 
+considered as power procurement and billing to its consumer is the normal 
+activity of any distribution licensee which it has to undertake irrespective of 
+the consumer opting for green power or otherwise.” 
+The administrative costs of the Discom, including for power procurement and 
+billing to its consumers, are already factored in its normative O&M Cost provided 
+for in the Tariff Order. 
+iii) Accordingly, the Commission determines the Tariff for requisition of Green Energy 
+for FY 2026 -27, under the Electricity (Promoting Renewable Energy through 
+Green Energy Open Access) Rules, based on the figures of PSPCL’s power 
+purchase projections considered for FY 2026-27, as under: 
+Table: 6.6 Green Energy Tariff for FY 2026-27 
+Average Pooled 
+Power Purchase Cost 
+of RE Power at the 
+State Periphery 
+Weighted Average 
+Variable Cost of Power  
+Purchase from 
+Conventional (Coal/Gas) 
+Sources 
+Green Energy Tariff  
+(Incremental cost 
+for supply of green 
+energy at the State 
+periphery)  
+Tariff applicable to 
+Consumers who 
+transfer their green 
+attributes to the 
+DISCOM for RPO 
+Compliance 
+MU Rs. Crore Rs/unit MU Rs. Crore Rs./unit Rs./unit Rs./unit 
+A B C D E F G=(C-F) H=50% of G 
+9330 3575 3.83 51900 19096 3.68 0.15 0.075 
+Note: 
+(i) The tariff for the Green Energy is purely optional which shall be applicable 
+only to the consumers exercising an option for the same as per the 
+provisions of the Rules; 
+(ii) The DISCOM shall indicate separately the quantum of green energy 
+supplied to such consumers, in their monthly bills. These monthly bills can 
+===== PDF PAGE 13 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         237 
+ 
+be submitted as a documentary proof of consuming green energy by such 
+consumers. 
+(iii) The Green Energy Tariff determined above shall be payable in addition to 
+the regular retail Tariff applicable for the respective consumers. Further, 
+since the additional tariff for green energy has been worked out on the 
+basis of data for power procurement  cost at the State periphery, levy of 
+the same at the consumer end shall be computed by grossing up with 
+applicable voltage wise T&D losses, specified in the Tariff Order for intra-
+State open access consumers, depending upon the supply voltage of the 
+respective consumer. 
+ 
+6.7       Separate Tariff for each Function 
+A summary of the ARR of Thermal Generating Stations, Hydel Generating Stations and 
+Distribution Business of PSPCL approved by the Commission for FY 20 26-27 has been 
+shown in Chapter 3 of this Tariff Order. Accordingly,  Aggregate Revenue Requirement 
+(ARR)/Annual Fixed Charges (AFC) of PSPCL’s Generating Stations, Wires Business and 
+Retail Supply Business required to be recovered through tariff has been compiled as 
+under:   
+Table 6.7: ARR/AFC of PSPCL’s Generating Stations (Project wise), Wires Business           
+and Retail Supply Business for FY 2026-27                             (Rs. Crore) 
+        
+6.8  Generation Tariff 
+ Regulation 14 of the PSERC 4th MYT Tariff Regulations, 2025, specifies that, the tariff for 
+sale of electricity from a generating plant shall comprise of two parts, namely;  
+ 
+ 
+S. 
+No 
+Particulars  GGSSTP  GHTP  Shanan UBDC  RSD  MHP  ASHP  Micro     BBMB Total 
+Generation  
+Wires 
+Business  
+Retail  
+Supply                                          
+Business 
+    Total 
+Distribution  
+Total  
+I  II  III  IV  V  VI  VII  VIII  IX  X  XI  XII  XIII  XIV  XV  XVI  
+         
+1  
+Net Revenue 
+Requirement  2224.33 2240.42 85.05 120.08 372.67 191.26 111.95 0.75 453.71 5800.22 5462.24 37733.82 43196.06 48996.28 
+         
+2  
+Cumulative 
+Gap:(Surplus)
+/Deficit upto 
+FY2024-25 
+(175.86) (177.13) (6.72) (9.49) (29.47) (15.12) (8.85) (0.06) (35.87) (458.58) (431.86) (2983.35) (3415.22) (3873.80) 
+         
+3  
+Impact of 
+Petition 28 of 
+2025 
+(2.40) (2.42) (0.09) (0.13) (0.40) (0.21) (0.12) 0.00 (0.49) (6.26) (5.89) (40.70) (46.59) (52.85) 
+         
+4  
+Impact of 
+Revenue Gap 
+and carrying 
+costof  FY 
+2024-25 
+(PSTCL’s 
+ARR for FY 
+2026-27) 
+(5.91) (5.95) (0.23) (0.32) (0.99) (0.51) (0.30) 0.00 (1.21) (15.40) (14.51) (100.22) (114.73) (130.13) 
+5 
+Aggregate 
+Revenue 
+Requirement 
+2040.16 2054.92 78.01 110.14 341.82 175.42 102.67 0.69 416.14 5319.98 5009.98 34609.55 39619.52 44939.50 
+6 Fuel Cost  
+1753.20 1783.13 0.00 0.00 0.00 0.00 0.00 0.00 0.00 3536.33 0.00 0.00 0.00 3536.33 
+7 
+Variable cost 
+of Power 
+Purchase  
+0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 31533.00 31533.00 31533.00 
+8 AFC (5-6-7)  286.96 271.79 78.01 110.14 341.82 175.42 102.67 0.69 416.14 1783.65 5009.98 3076.55 8086.52 9870.17 
+===== PDF PAGE 14 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         238 
+ 
+6.8.1 Annual Fixed Charges (Capacity Charges) 
+Regulation 36 of the PSERC 4th MYT Tariff Regulations, 20 25, specifies that, the fixed 
+cost of a generating station shall be computed on an annual basis, based on norms 
+specified under these regulations, and recovered on a monthly basis under its capacity 
+charge (inclusive of incentive and energy charge for Hydro station s), which shall be 
+payable by the beneficiaries in proportion to their respective share/allocation in the 
+saleable capacity of the generating station. Accordingly, based on the project wise 
+ARR/AFC determined for FY 202 6-27 as shown in Table 6.7, the Annual Fixed Charges 
+(Capacity Charges) for PSPCL’s Generating Stations are determined as under: 
+              Table 6.8: Annual Fixed Charges (AFC) of Generation Projects for FY 2026-27 
+Sr. No. Plant 
+Annual Fixed/ 
+Capacity Charges 
+(Rs. Crore) 
+Generation  
+(MkWh) 
+Indicative FC 
+(paise/kWh) 
+I II III IV V 
+A Thermal Plants 558.75  
+1. GGSSTP 286.96 *5723 **4501 *50.14 **63.76 
+2. GHTP 271.79 *6058 **4614 *44.86 **58.91 
+B Hydel Plants 
+404.38 
+(50% of AFC) 
+(Rs. Crore)  
+1. Shanan 39.00 490.00 79.60 
+2. UBDC 55.07 362.00 152.12 
+3. RSD 170.91 1509.00 113.26 
+4. Mukerian 87.71 1180.00 74.33 
+5. Anandpur Sahib 51.34 462.00 111.12 
+6. Micro Hydel 0.34 10.00 34.10 
+7. BBMB *** 
+     *   Worked out by taking Normative Annual Plant Availability Factor (NAPAF) of 85%. 
+    ** Worked out as per estimated schedule Generation. 
+   *** AFC is determined by CERC. 
+Accordingly, the total AFC (50% for Hydro Plants) recoverable in the case of thermal 
+and hydro plants are: 
+i) Thermal    -  Rs. 558.75 Crore 
+ii) Hydro (excluding BBMB) -  Rs. 404.38 Crore 
+ 
+Full AFC for both thermal and hydro plants will be payable on achievement of 
+normative plant availability as specified in the PSERC 4th MYT Tariff Regulations, 
+2025. 
+6.8.2 Energy Charges 
+ 
+Regulation 37.1 of the PSERC 4th MYT Tariff Regulations, 20 25, specifies that, the 
+Energy (Variable) Charges for a thermal generating plant shall cover the primary fuel 
+cost, secondary fuel cost, cost of limestone or any other reagent, as applicable and, 
+shall be payable by every beneficiary for the total energy scheduled to be supplied to 
+such beneficiary during the calendar month on ex -power plant basis, at the energy 
+charge rate of the month (with fuel price adjustment). Accordingly, based on the project 
+===== PDF PAGE 15 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         239 
+ 
+wise Fuel Cost/AFC for FY 202 6-27, as shown in Table 6.7, the Energy Charges for 
+PSPCL’s Generating Stations are determined as follows: 
+ 
+ 
+Table 6.9: Energy Charges for Thermal Generating Station FY 2026-27 
+Sr. No. Plant Fuel Cost 
+ (Rs. Crore) 
+Generation 
+(MkWh) 
+Energy Charges 
+(paise/kWh) 
+I II III IV V 
+1. GGSSTP 1753.20 4501 389.54 
+2. GHTP 1783.13 4614 386.49 
+ 
+Table 6.10: Energy Charges for Hydro Generating Station FY 2026-27 
+Sr. No. Plant 
+Variable Cost 
+(50% of AFC) 
+(Rs. Crore) 
+Generation 
+(MkWh) 
+Energy Charges 
+(paise/kWh) 
+I II III IV V 
+1. Shanan 39.00 490 79.60 
+2. UBDC 55.07 362 152.12 
+3. RSD 170.91 1509 113.26 
+4. Mukerian 87.71 1180 74.33 
+5. Anandpur Sahib 51.34 462 111.12 
+6. Micro Hydel 0.34 10 34.40 
+ 
+ 
+6.8.3 Total charges for Generating Stations (Thermal and Hydel) 
+The total charges (Capacity and Energy) for generating plants are summarized as 
+under: 
+Table 6.11: Total charges for PSPCL’s Generating Stations for FY 2026-27 
+  (Paise/kWh) 
+Sr. No. Plant Capacity Charges  Energy Charges  Total Charges 
+I II III IV V = (III+IV) 
+A Thermal Generating Stations 
+a) For generation as per NAPAF 
+1. GGSSTP 50.14 389.54 439.68 
+2. GHTP 44.86 386.49 431.35 
+b) For generation as per Scheduled energy 
+1. GGSSTP 63.76 389.54 453.30 
+2. GHTP 58.91 386.49 445.40 
+B Hydel Plants     
+1. Shanan 79.60 79.60 159.20 
+2. UBDC 152.12 152.12 304.24 
+3. RSD 113.26 113.26 226.52 
+4. Mukerian 74.33 74.33 148.66 
+5. Anandpur Sahib 111.12 111.12 222.24 
+6. Micro Hydel 34.40 34.40 68.80 
+         * The Charges for BBMB work out to be Rs. 1.03 per unit (Rs. 416.14 Crore for 4047 MkWh) 
+===== PDF PAGE 16 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         240 
+ 
+ 
+ 
+6.9 Wheeling Charges for using the distribution network of PSPCL 
+The Commission has worked out the total distribution capacity of PSPCL for                              
+FY 2026-27 as 16431 MW (net of transformation losses and auxiliary consumption). 
+Accordingly, wheeling charges for FY 2026-27 are determined as under: 
+Table 6.12: Wheeling Charges for FY 2026-27 
+Sr. No.  Details Units Wheeling 
+Charges 
+I II III IV 
+1. Input Energy at the distribution periphery (Table 3.11) MkWh 80843 
+2. Distribution capacity of PSPCL (Net)  MW 16431 
+3. Revenue requirement for wire business of distribution network  Rs. Crore 5009.98 
+4. Wheeling charges for using distribution network of PSPCL                                                              Rs./MWh 619.72 Rs. /MW /month 2,54,092 
+ 
+6.10 Open Access (OA) Charges 
+OA charges from 01.04.2026 onwards for FY 2026-27, are determined as under: 
+ 
+6.10.1 Wheeling Charges 
+Regulation 25 of the PSERC (Terms and Conditions for Intra -state Open Access) 
+Regulations, 2011 provides that, Wheeling Charges shall be payable by an Open 
+Access customer who utilises the distribution network for wheeling of electricity. 
+Accordingly, wheeling charges for the use of the distribution network of PSPCL are 
+determined as under: 
+ 
+a) For Long Term/Medium Term Open Access 
+Customers    
+=    Rs. 2,54,092/MW/Month 
+ 
+b) For Short Term Open Access Customers =    Rs. 619.72/MWh 
+However, in case of wheeling of power generated from NRSE project for consumption 
+within the State, transmission and wheeling charges shall be levied @ 2% of the 
+energy injected into the State Grid, irrespective of the distance i.e. additional 2% of 
+the total energ y shall be injected at injection point(s). Provided that open access 
+customers availing power from such NRSE projects shall be liable to pay additional 
+transmission and wheeling deviation charges for overutilizing the intra -state open 
+access capacity as per Regulation 23(2) (f) and Regulation 25(9). Provided further that 
+for open access injection where 132kV and above transmission system is involved, 
+25% of the average revenue realized by distribution licensee from such additional 
+injection shall be passed on to the STU/Transmission licensee for compensating on 
+account of transmission charges. In case of wheeling of power generated from NRSE 
+project outside the state, full transmission and wheeling charges alongwith 
+transmission deviation and wheeling deviation charges (if any) shall be leviable.  
+ 
+===== PDF PAGE 17 =====
+ 
+PSERC-Tariff Order FY 2026-27 for PSPCL                                         241 
+ 
+6.10.2 Transmission & Distribution losses 
+As per Regulation 30(2) of PSERC (Terms and Conditions for Intra -state Open 
+Access) Regulations, 2011, the Open Access customers shall bear Transmission & 
+Distribution losses as under: - 
+(i) OA customers at 132/220/400 kV 
+ 
+2.19% 
+(ii) OA customers at 66/33 kV 15% of distribution losses (10.00%), 
+which works out to 1.50%, in addition to 
+the Transmission Loss of 2.19%. 
+iii) OA customers at 11 kV 40% of distribution losses (10.00%),  
+which works out to 4.00%, in addition to 
+the Transmission Loss of 2.19%. 
+ 
+ 
+ 
+6.10.3 Cross subsidy surcharge  
+As per Regulation 26(2) of PSERC (Terms and Conditions for Intra-state Open Access) 
+Regulations, 2011, the cross-subsidy surcharge for various categories of consumers 
+is determined as under:- 
+Large Supply : 86 paise/kWh 
+Domestic Supply : 0 paise/kWh 
+Non-Residential supply  : 122 paise/kWh 
+Bulk Supply  : 122 paise/kWh 
+ 
+The cross-subsidy surcharge is not exceeding the 20% of the average cost of Supply 
+for any of the se categories in accordance with Rule 13 of the Electrcity Amendment 
+Rules, 2022. 
+6.11 Date of Effect 
+The Commission decides to make the new tariff/Charges applicable from                
+April 1st, 202 6 except where specified otherwise in this Order . The tariff 
+determined above shall remain operative till March 31st, 2027. 
+This Order is signed and issued by the Punjab State Electricity Regulatory 
+Commission on this day, the 06th March, 2026. 
+Date: 06.03.2026 
+Place: CHANDIGARH 
+ 
+ 
+ Sd/-          Sd/-              Sd/- 
+(Ravi Kumar) 
+MEMBER 
+(Ravinder Singh Saini) 
+MEMBER 
+(Viswajeet Khanna) 
+CHAIRPERSON 
+         
+      Certified 
+         Sd/- 
+      Secretary 
+                  Punjab State Electricity Regulatory Commission, Chandigarh 
