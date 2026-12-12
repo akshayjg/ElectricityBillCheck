@@ -188,6 +188,11 @@ describe("load-based fixed charges and rounding", () => {
     expect(run(t, 3000, 301).fixed).toBe(150);
     expect(run(t, 6000, 200).fixed).toBe(450);
   });
+  test("a minimum charge per kW of load (part of a kW counts as a whole kW)", () => {
+    const t = f({ minimum: { perKw: 200 } });
+    expect(run(t, 1500, 10).total).toBe(400); // 2 kW × 200; energy 30
+    expect(run(t, 1000, 100).total).toBe(300); // 1 kW × 200 = 200 < energy 300
+  });
   test("load rounded to the nearest quarter kW", () => {
     const t = f({ fixed: { perKw: [[null, 100]], kwRounding: "roundQuarter" } });
     expect(run(t, 2100).fixed).toBe(200); // 2.1 → 2.0
