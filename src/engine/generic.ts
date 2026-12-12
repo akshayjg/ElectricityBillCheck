@@ -48,7 +48,11 @@ export type DomesticTariff = {
 export type Scheme =
   | { kind: "zeroBillUpTo"; units: number; name: string } // whole bill free up to N units/month; above, all payable
   | { kind: "freeFirstUnits"; units: number; name: string } // energy charge of the first N units/month waived
-  | { kind: "cappedSubsidy"; freeUpTo: number; halfUpTo: number; cap: number; name: string }; // Delhi-style
+  // Whole bill free up to freeUpTo; up to bandUpTo, share × bill off, at most `cap` ₹/month; above, nothing (Delhi).
+  | { kind: "cappedSubsidy"; freeUpTo: number; bandUpTo: number; share: number; cap: number; name: string }
+  // Household-specific allowance (Karnataka): zero bill up to the household's own limit; above it, the allowance's
+  // energy is waived; above maxUnits, nothing. The allowance comes from the household (setup).
+  | { kind: "personalAllowance"; maxUnits: number; name: string };
 
 export type Source = { title: string; url: string; local?: string; pages?: string };
 
@@ -64,7 +68,7 @@ export type StateTariffFile = {
   notes: string[];
 };
 
-export type GenericInput = { billDate: string; units: number; months: BillMonths; connectedLoadW: number; scheme: boolean; phase?: "1" | "3" };
+export type GenericInput = { billDate: string; units: number; months: BillMonths; connectedLoadW: number; scheme: boolean; phase?: "1" | "3"; allowance?: number };
 export type GenericResult = {
   provisional: boolean;
   energy: number;
@@ -162,7 +166,11 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
   if (s?.kind === "freeFirstUnits") subsidy = energyPaise(t, b.units, m, s.units * m, loadKw);
   if (s?.kind === "cappedSubsidy") {
     if (b.units <= s.freeUpTo * m) subsidy = gross;
-    else if (b.units <= s.halfUpTo * m) subsidy = Math.min(Math.round(gross / 2), paise(s.cap) * m);
+    else if (b.units <= s.bandUpTo * m) subsidy = Math.min(Math.round(gross * s.share), paise(s.cap) * m);
+  }
+  if (s?.kind === "personalAllowance" && b.allowance && b.units <= s.maxUnits * m) {
+    const allow = b.allowance * m;
+    subsidy = b.units <= allow ? gross : energyPaise(t, b.units, m, allow, loadKw);
   }
 
   return {
@@ -182,6 +190,7 @@ export function linesForTariff(f: StateTariffFile, date: string, months: BillMon
   const { t } = periodFor(f, date);
   const lines = new Set(t.groups.map((g) => g.maxUnits).filter((x): x is number => x !== null));
   if (f.scheme?.kind === "zeroBillUpTo") lines.add(f.scheme.units);
-  if (f.scheme?.kind === "cappedSubsidy") [f.scheme.freeUpTo, f.scheme.halfUpTo].forEach((x) => lines.add(x));
+  if (f.scheme?.kind === "cappedSubsidy") [f.scheme.freeUpTo, f.scheme.bandUpTo].forEach((x) => lines.add(x));
+  if (f.scheme?.kind === "personalAllowance") lines.add(f.scheme.maxUnits);
   return [...lines].sort((a, b) => a - b).map((x) => x * months);
 }

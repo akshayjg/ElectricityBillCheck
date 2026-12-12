@@ -97,12 +97,24 @@ describe("other tariff shapes", () => {
     expect(run(simple({}, { kind: "zeroBillUpTo", units: 200, name: "A" }), 200, { scheme: true }).total).toBe(0);
     expect(run(simple({}, { kind: "zeroBillUpTo", units: 200, name: "A" }), 201, { scheme: true }).total).toBe(807);
     expect(run(simple({}, { kind: "freeFirstUnits", units: 100, name: "B" }), 150, { scheme: true }).total).toBe(250);
-    const delhi = simple({}, { kind: "cappedSubsidy", freeUpTo: 200, halfUpTo: 400, cap: 800, name: "C" });
+    const delhi = simple({}, { kind: "cappedSubsidy", freeUpTo: 200, bandUpTo: 400, share: 0.5, cap: 800, name: "C" });
     expect(run(delhi, 200, { scheme: true }).total).toBe(0);
     expect(run(delhi, 300, { scheme: true }).total).toBe(750); // bill 1500, 50% = 750 (under the ₹800 cap)
     expect(run(delhi, 400, { scheme: true }).total).toBe(1400); // bill 2200, 50% = 1100 → capped at 800
     expect(run(delhi, 401, { scheme: true }).total).toBe(2207); // above 400: no subsidy
     expect(run(delhi, 300, { scheme: false }).total).toBe(1500);
+  });
+  test("capped subsidy with a 100% share: up to the cap off the whole bill (Delhi's 201–400 band)", () => {
+    const d = simple({}, { kind: "cappedSubsidy", freeUpTo: 200, bandUpTo: 400, share: 1, cap: 800, name: "D" });
+    expect(run(d, 300, { scheme: true }).total).toBe(1500 - 800);
+    expect(run(d, 210, { scheme: true }).total).toBe(870 - 800);
+  });
+  test("personal allowance: zero bill up to the household's own limit; above it, pay all but the allowance's energy; above the cap, all", () => {
+    const k = simple({ fixed: { perConnection: [[null, 50]] } }, { kind: "personalAllowance", maxUnits: 200, name: "K" });
+    expect(run(k, 90, { scheme: true, allowance: 100 }).total).toBe(0);
+    expect(run(k, 120, { scheme: true, allowance: 100 }).total).toBe(150); // energy 100×3 + 20×5 = 400, fixed 50, minus the allowance's energy 300
+    expect(run(k, 201, { scheme: true, allowance: 100 }).subsidy).toBe(0);
+    expect(run(k, 90, { scheme: true }).subsidy).toBe(0); // no allowance entered: no relief
   });
   test("past the last period: latest rates, provisional; before the first: error", () => {
     expect(run(simple(), 100, { billDate: "2027-06-01" }).provisional).toBe(true);
