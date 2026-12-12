@@ -31,3 +31,11 @@ test("provisional after March 2027, unknown before April 2025", () => {
   expect(at(100, { billDate: "2027-05-01" }).provisional).toBe(true);
   expect(() => at(100, { billDate: "2025-03-31" })).toThrow(/no tariff/i);
 });
+
+test("Gruha Jyothi: zero bill within the household's own entitlement; above it, energy of the entitled units waived", () => {
+  const r = (units: number, allowance?: number) =>
+    computeGeneric(KA, { billDate: "2026-08-01", units, months: 1, connectedLoadW: 1000, scheme: true, allowance });
+  expect(r(90, 100).total).toBe(0);
+  expect(r(120, 100).total).toBe(Math.round(120 * 5.8 + 150 - 100 * 5.8)); // ₹266: 20 units × 5.80 + ₹150 fixed
+  expect(r(201, 100).subsidy).toBe(0);
+});
