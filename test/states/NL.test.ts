@@ -23,3 +23,8 @@ test("FY 2025-26 order only: bills from April 2026 are provisional", () => {
   expect(at(100, { billDate: "2026-12-11" })).toMatchObject({ provisional: true, total: 655 });
   expect(() => at(100, { billDate: "2025-03-15" })).toThrow(/no tariff/i);
 });
+
+test("monthly minimum: ₹200 per kW or part of a kW (urban, Table 8.3)", () => {
+  const r = computeGeneric(NL, { billDate: "2025-08-01", units: 10, months: 1, connectedLoadW: 1500, scheme: false });
+  expect(r.total).toBe(400); // 10 × 5.90 = 59 + ₹30 lighting/meter rent = 89 → minimum 2 kW × 200 = 400
+});

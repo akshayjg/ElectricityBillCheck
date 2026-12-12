@@ -12,6 +12,7 @@ export const NL: StateTariffFile = {
       effectiveTo: "2026-03-31", // FY 2025-26 tariff; "in force till the next Tariff Order"
       // Table 8.3 "under Telescopic billing": 0-30 / 31-100 / 101-250 / >250 kWh
       groups: [{ maxUnits: null, slabs: [[30, 5.9], [100, 6.4], [250, 7.15], [null, 7.8]] }],
+      minimum: { perKw: 200 }, // Table 8.3: urban ₹200/kW of contract demand or part thereof (rural ₹150)
       customer: [[null, 30]], // Table 8.3 note: public lighting ₹10/connection/month + Table 8.5 C(i): single-phase meter rent ₹20
     },
   ],
@@ -26,7 +27,7 @@ export const NL: StateTariffFile = {
   gaps: [
     "nerc.org.in was unreachable (connection refused/timed out); the order was retrieved from the Internet Archive copy of that official URL (snapshot 2026-02-11).",
     "A FY 2026-27 order is pending or unseen: DPN's petition 02/2026-27 proposed new tariffs w.e.f. 01.10.2026 (hearing 10.09.2026); no order could be retrieved, so bills from April 2026 are provisional.",
-    "Monthly minimum charge (Table 8.3): urban ₹200/kW of contract demand or part thereof (rural ₹150, rooftop ₹200); the engine cannot apply a minimum, so small bills may be understated.",
+    "Minimum charge modelled at the urban ₹200/kW (rural ₹150/kW, not modelled), on connected load in place of contract demand; whether public lighting and meter rent count towards the minimum is not stated (the engine counts them).",
     "Meter rent assumed ₹20 (single-phase LT). Three-phase ₹50 (whole current) / ₹100 (CT operated).",
     "Electricity duty: not in the order; not included.",
     "If the State subsidy is not received, Full Cost Tariff may be billed (Table 8.4: 14.10 / 14.50 / 14.65 / 14.85); not modelled.",
