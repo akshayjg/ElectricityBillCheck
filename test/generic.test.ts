@@ -137,6 +137,11 @@ describe("load-based fixed charges and rounding", () => {
     expect(run(t, 2100).fixed).toBe(25); // 2.5 kW
     expect(run(t, 3000).fixed).toBe(30);
   });
+  test("load rounded to the nearest kW", () => {
+    const t = f({ fixed: { perKw: [[null, 70]], kwRounding: "round" } });
+    expect(run(t, 1400).fixed).toBe(70);
+    expect(run(t, 1500).fixed).toBe(140);
+  });
   test("total rounded to the nearest rupee", () => {
     expect(run(f({ roundTotal: true }), 0, 101).total).toBe(303);
     expect(run(f({ roundTotal: true, groups: [{ maxUnits: null, slabs: [[null, 3.35]] }] }), 0, 101).total).toBe(338); // 338.35

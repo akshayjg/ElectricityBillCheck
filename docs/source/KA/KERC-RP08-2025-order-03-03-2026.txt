@@ -1,0 +1,915 @@
+
+===== PDF PAGE 1 =====
+Page 1 of 22 
+ 
+BEFORE THE KARNATAKA ELECTRICITY REGULATORY COMMISSION 
+BENGALURU 
+ 
+Review Petition No.8/2025 
+in 
+Petition No.38 of 2024 (BESCOM), 42 of 2024 (MESCOM), 40 of 2024 (CESC),  
+39 of 2024 (HESCOM) and 43 of 2024 (GESCOM)  
+[Tariff Order for FY2025-26 issued on 27.03.2025] 
+ 
+Present: 
+Shri P. Ravi Kumar          :        Chairman       
+Shri H.K.Jagadeesh       :    Member (Legal) 
+Shri Jawaid Akhtar      :         Member 
+ 
+Date of order: 03rd March, 2026 
+In the matter of: 
+ 
+Review Petition under Section 62(4), Section 64, Section 94 of the Electricity Act, 
+2003 and Regulation 8 of Karnataka Electricity Regulatory Commission 
+(General and Conduct of Proceedings) Regulations, 2000. 
+ 
+BETWEEN: 
+ 
+Bangalore Electricity Supply Company Limited (BESCOM) 
+K.R. Circle, Bengaluru – 560001.     . . . . . . . Petitioner No.1 
+ 
+Mangalore Electricity Supply Company Limited (MESCOM) 
+Corporate Office, Mangaluru– 575004.    . . . . . . . Petitioner No.2 
+ 
+Hubli Electricity Supply Company Limited (HESCOM) 
+Corporate Office, Hubbali 580025.    . . . . . . . Petitioner No.3 
+ 
+Chamundeshwari Electricity Supply Corporation Limited (CESC)  
+Corporate Office, Mysuru – 570017.    . . . . . . . Petitioner No.4 
+ 
+Gulbarga Electricity Supply Company Limited (GESCOM) 
+Corporate Office, Kalburagi- 585101.    . . . . . . . Petitioner No.5 
+ 
+(All the petitioners are represented  
+by Sri Shabaaz Hussain, Advocate for Precinct Legal) 
+ 
+AND 
+ 
+NIL          . . . . . . .Respondent 
+===== PDF PAGE 2 =====
+Page 2 of 22 
+ 
+1.0 Preamble: 
+Bangalore Electricity Supply Company Limited (BESCOM), Mangalore Electricity 
+Supply Company Limited (MESCOM), Hubli Electricity Supply Company Limited 
+(HESCOM), Chamundeshwari Electricity Supply Corporation Limited (CESC) and 
+Gulbarga Electricity Supply Company Limited (GESCOM) (hereinafter referred to 
+as ‘Review Petitioners / Petitioners / ESCOMs)  filed this Review Petition  under  
+Section 62(4), Section 64, Section 94 of the Electricity Act, 2003 read with 
+Regulation 8 of Karnataka Electricity Regulatory Commission (General and 
+Conduct of Proceedings) Regulations, 2000, seeking review of the combined 
+Tariff Order-2025 dated 27.03.2025 for FY2025-26 passed by this Commission in 
+Petition No.38 of 2024 (BESCOM), 42 of 2024 (MESCOM), 40 of 2024 (CESC), 39 of 
+2024 (HESCOM) and 43 of 2024 (GESCOM). 
+ 
+1.1 The Review Petitioners have made the following prayers in the Review 
+Petition: 
+a. Allow this Review Petition 
+b. Consequently, amend the Tariff Order dated 27.03.2025 to reduce the 
+tariff of the LT-4 (a) category in line with the amendment proposed to 
+various tariff categories at Para 9.11. 
+c. Pass such other and further orders as maybe deemed just and proper in 
+the facts and circumstances of the case. 
+ 
+1.2 The grounds urged by the petitioner in the Review Petition are as follows: 
+1.2.1 The agricultural consumers, particularly the consumers belonging to LT-
+4(a) category need to be subsidized, considering the agricultural 
+economy. Further, while providing subsidy to the agricultural 
+Consumers, the State Government has to consider the requirements of 
+other sectors of the State. 
+ 
+1.2.2 In the tariff proposals the petitioners had sufficiently explained in detail 
+its finances and other relevant material and factors for consideration 
+of this Commission including the subsidy element to be given by the 
+State Government. 
+ 
+===== PDF PAGE 3 =====
+Page 3 of 22 
+ 
+1.2.3 Every year as a policy, the GOK is announcing the subsidy it desires to 
+provide towards agriculture consumers. For FY 25-26, the GOK has 
+announced subsidy amount of Rs.16,021 Crores, while presenting the 
+State Budget. The State budget provisions are subsequently 
+incorporated initially in the Finance Bill and thereafter in the Act. While 
+determining the tariff and announcing the same, this Hon’ble 
+Commission appears to have not taken into account the State Budget 
+into consideration. As a consequence of not considering the 
+budgetary allocations to the agriculture consumers, the tariff for the 
+agricultural consumers has been fixed much above the proposals 
+made by the Petitioners. As per the tariff order the subsidy required will 
+come to Rs. 20,640 Crores as against allocation of Rs 16,021 Crores in 
+the budget. In other words, the tariff announced by this Hon’ble 
+Commission, leave the petitioners with a shortfall of Rs. 4,620 Crores 
+revenue in the LT- 4(a) Category as a policy the State Government is 
+supplying free electricity to this category. 
+ 
+1.2.4 The TO 2025 stipulates that in case if GoK does not release the subsidy 
+in advance, in the manner specified by the commission in clause 6.1 
+of the KERC (Manner of payment of subsidy) regulations 2008, CDT shall 
+be demanded and collected from LT4(a) consumers. However, the 
+ESCOMs cannot raise bills to LT4(a) consumers because of the 
+Government policy of 2008 which provides for free power supply to 
+LT4(a) upto 10HP. 
+ 
+1.2.5 This  Commission has the powers under the Electricity Act, 2003, to 
+harmonize the tariff of the LT-4 (a) with the subsidy proposed by the 
+Government of Karnataka by lowering the LT-4 (a) tariff and 
+accordingly providing for an increase in tariff in suitable categories of 
+consumers. It is the prerogative of this Hon’ble Commission under 
+Section 61 and Section 62 of the Act to suitably balance the tariffs. 
+ 
+1.2.6 The LT-4(a) tariff needs to be reduced in view of the drastic increase in 
+the tariff of the IP sets. The TO’ 25 provides for the following tariff for the 
+LT-4A category: 
+===== PDF PAGE 4 =====
+Page 4 of 22 
+ 
+ 
+ESCOMs TO-2024 TO-2025 Increase 
+BESCOM 565 paise/unit 830 paise/unit 265 paise/unit (47%) 
+MESCOM 690 paise/unit 830 paise/unit 140 paise/unit (20%) 
+CESC 740 paise/unit 830 paise/unit 90 paise/unit (12%) 
+HESCOM 740 paise/unit 830 paise/unit 90 paise/unit (12%) 
+GESCOM 745 paise/unit 830 paise/unit 85 paise/unit (11%) 
+ 
+1.2.7 From the above, it is unambiguous that the tariff for the LT-4(a) 
+category, has witnessed a quantum jump which have to be borne by 
+the Government (or Farmers - in the absence of sufficient subsidy from 
+the Government). The said drastic increase and the insufficient subsidy 
+calls for amendment of the TO 2025. If this Commissions tariff order is 
+implemented for LT-4(a) category, the ESCOMs cannot meet this 
+shortfall in revenue as the same is not provided in the budget. 
+Petitioners cannot recover the shortfall either from the Government or 
+from the Consumers. 
+ 
+1.2.8 Further, the recent Tariff Order has introduced changes to various 
+categories of installations. Notably, certain government installations 
+tariff rates have not been altered, while others have been affected. 
+The following categories have been retained at the old tariff rates: 
+LT6: Water supply 
+LT6: Street light 
+LT6: EV installations 
+HT1: Water supply installations 
+HT3: Private Lift irrigation 
+HT6: Irrigational and Agricultural farms 
+HT7: Government Lift irrigation 
+ 
+These categories, being government installations, have been retained 
+with the existing tariff of TO 2024. Though both LT4a and the above 
+government installations are cross subsidised by commercial and 
+industrial category of consumers, only LT4a tariff has been increased 
+drastically to reduce the cross subsidisation. However, a significant 
+change has been introduced for LT-4a IP set tariff, which has been 
+===== PDF PAGE 5 =====
+Page 5 of 22 
+ 
+increased by Rs.1.50 per unit. Although the Government reimburses the 
+tariff for this category, the increase is substantial, representing a 22% 
+hike. This revision may have implications for the consumers and the 
+Government's reimbursement obligations. Similar to the Government 
+Installations listed above, the LT4(a) tariff may also be retained at the 
+existing tariff of TO 2024. 
+ 
+1.2.9 If Commissions tariff order is implemented for LT-4(a) category, 
+ESCOMs cannot meet this shortfall in revenue as the same is not 
+provided in the budget. Petitioners can neither recover the shortfall 
+from the Government nor from the Consumers. Therefore, the present 
+petition is filed for modification/amendment of the Tariff Order. 
+ 
+1.3 The sum and substance of the amended Review Petition read as follows. 
+ 
+1.3.1 The Petitioners are distribution licensees under the Electricity Act, 
+2003, operating within the State of Karnataka and supplying 
+electricity to their consumers at the tariffs determined by this 
+Commission. This Commission has issued a Tariff Order-2025 on 
+27.03.2025, whereby, the annual revenue requirement and retail 
+supply tariff of the petitioners was determined for FY2025-26, FY2026-
+27 and FY2027-28. The annual performance review for FY 24 was also 
+carried out. 
+ 
+1.3.2 BESCOM, MESCOM, CESC, HESCOM, GESCOM had filed the 
+following petitions for consideration and orders of this Hon’ble 
+Commission of the following: 
+a. Annual Performance Review (Truing up) of FY2023-24. 
+b. Approval of Annual Revenue Requirement and Retail Supply 
+c. Tariff for the Control period for FY2025-26 to FY2027-28; 
+d. Consequently, to allow the following unmet revenue deficit / 
+surplus revenue and allow them the proposed hike in tariff, across 
+all the categories of consumers. 
+===== PDF PAGE 6 =====
+Page 6 of 22 
+ 
+ 
+ 
+1.3.3 The proposed tariff hike includes the P&G surcharge (Government 
+portion). The Commission, in the Order dated 18.03.2025 has 
+approved 36 paise/unit, 35 paise/unit, 34 paise/unit for FY-26, FY-27 
+and FY-28 respectively towards P&G surcharge (Government 
+portion): 
+ 
+1.3.4 While filing the above petition, the petitioners have duly followed 
+Karnataka Electricity Regulatory Commission (Multi Year 
+Transmission, Distribution and Retail Supply Tariff) Regulations, 2024. 
+ 
+1.3.5 The Government of Karnataka, in its Budget for FY 2025-26 which was 
+announced on 07.03.2025, has allocated Rs.16,021 Crores towards IP 
+Set subsidies. This Commission passed the Tariff Order 2025 and as per 
+the tariff order subsidy requirement for the IP Set category has been  
+increased to Rs.20,640 Crores. This has resulted in a shortfall of subsidy 
+to an extent of Rs.4,620 Crores. This is on account of the Commission 
+increasing the tariff for the IP sets more than the one proposed by 
+the ESCOMs, thus making it unviable to State government to provide 
+electricity to IP sets in line with the fiscal policy of the Government. 
+ 
+1.3.6 The agricultural consumers, particularly the consumers belonging to 
+LT-4a category need to be subsidized, considering the agricultural 
+
+===== PDF PAGE 7 =====
+Page 7 of 22 
+ 
+economy. Under Section 62 of the Electricity Act, 2003 (EA, 2003), this 
+Commission is empowered to determine the tariff for various 
+categories of consumers. Section 61(g) of the Electricity Act, 2003 
+requires the State Electricity Regulatory Commissions (SERCs) to 
+progressively reduce cross subsidies, thereby acknowledging that 
+the subsidies are permissible and necessary. The Act enables this 
+Hon’ble Commission to charge agricultural consumers concessional 
+tariffs, cross subsidized by higher tariffs from industrial and 
+commercial users. In support of their contentions the Review 
+Petitioners have relied upon the following judgments. 
+ 
+The recent judgment of the Hon’ble Supreme Court dated 
+29.04.2025 in the case of JVVNL v/s Rajasthan Textile mills (Civil 
+Appeal No. 8862 of 2022). 
+ 
+1.3.7 This Commission has proposed to eliminate cross subsidy in the Tariff 
+Order’ 25, which is the mandate of the Electricity Act, 2003. The Tariff 
+Order’ 24 provided for a cross subsidisation of LT-4A category at 
+24.67% with reference to Average cost of supply. However, the Tariff 
+Order’ 25 provides for cross subsidization at 6.53%, 3.82% for FY2025-
+26 and FY2026-27 respectively. For FY 2027-28, this Commission has 
+proposed to eliminate cross subsidization of the LT-4A category 
+completely. Such drastic decrease in cross subsidization of the 
+agricultural consumers is against the objectives of the Act. 
+ 
+1.3.8 The legislative intent is always to reduce cross subsidies progressively 
+and never to eliminate altogether in view of the socio- economy 
+scenario of the Country. The Electricity (Amendment) Act, 2007, 
+significantly modified the language of Section 61(g) of the principal 
+Act to reflect this intention. When Section 61 (g) of the EA, 2003 was 
+enacted, the provision contemplated that cross-subsidies would be 
+progressively reduced and thereafter eliminated. However, post the 
+amendment by Act 26 of 2007, the word “eliminated” was deleted, 
+which fact indicates that the provision pertaining to cross-subsidies 
+was not contemplated to be a temporary measure but a permanent 
+===== PDF PAGE 8 =====
+Page 8 of 22 
+ 
+one. Section 61 (g) prior to the amendment and post the 2007 
+amendment reads as under: 
+ 
+PRE-AMENDMENT 
+Section 61 
+The Appropriate Commission shall, subject to the 
+provisions of this Act, specify the terms and conditions 
+for the determination of tariff, and in doing so, shall be 
+guided by the following, namely: 
+ 
+(g) that the tariff progressively reflects the cost of 
+supply of electricity and also reduces and eliminates 
+cross-subsidies within the period to be specified by the 
+Appropriate Commission; 
+ 
+ 
+POST-AMENDMENT 
+Section 61 
+The Appropriate Commission shall, subject to the 
+provisions of 
+this Act, specify the terms and conditions for the 
+determination of tariff, and in doing so, shall be guided 
+by the following, namely: 
+ 
+(g) that the tariff progressively reflects the cost of 
+supply of electricity and also reduces cross-subsidies; 
+ 
+1.3.9 The intention of the legislature to amend Section 61 (g) was based 
+on the report of Law Committee on Energy, which stipulated that the 
+economic imbalance in the society is a reality, and that the 
+elimination of CSS would make it difficult for weaker sections of 
+society to afford electricity. The intention of the legislature is 
+captured in the notes on clauses to the amendment as under:  
+ 
+“The Committee note that the proposed amendments 
+to Sections 38 (2), 39 (2), 42 (2), 61, 178 (2) and 181 (2) 
+refer to the subject of cross-subsidies in distribution tariff 
+and the treatment thereof. The stated objective 
+behind these amendments is to provide for a statutory 
+direction for bringing down the cross-subsidy but not to 
+eliminate it altogether, whereas in the statement of 
+Objects and Reasons appended to the Electricity Bill, 
+2001 it was clearly stated that the Bill proposed to 
+gradually phase out the current level of subsidy. The 
+Committee note that due to imbalances in the 
+===== PDF PAGE 9 =====
+Page 9 of 22 
+ 
+regional economic development in the country, a 
+large number of consumers have a low payment 
+capacity in a number of States. In order to provide 
+them power at an affordable tariff, a minimum support 
+through an initial subsidy in respect of the power tariff 
+is necessary. Most of the State Governments are 
+unable to provide this subsidy from their exchequer - 
+while this may be provisioned through a higher tariff 
+levied on customers with a higher payment capacity, 
+especially the consumers in the urbanized and 
+industrial sector.” 
+ 
+1.3.10 In support of the above contention, the Review Petitioners have 
+relied upon judgment of the Hon’ble Apex Court in PSERC v. PSPCL, 
+reported in (2015) 7 SCC. 
+ 
+1.3.11 They further relied upon the judgment of the Hon’ble High Court of 
+Karnataka Order dated 20.12.2024 in WP No.4344/2024, held that the 
+cross subsidies and cross subsidy surcharge are both permanent 
+features of the Act. 
+ 
+1.3.12 The Hon’ble High Court also noted that under Section 42, this  
+Commission ought to progressively reduce cross subsidies and set a 
+roadmap by framing necessary regulations. The Hon’ble Court has 
+clarified that while there must be progressive reduction, such 
+reduction ought not to be rapid.  
+ 
+ 
+1.3.13 As per the directions of the Hon’ble High Court, Regulations 
+specifying the roadmap for reduction of cross subsidy and CSS 
+should be notified by this Commission.   In the absence of such 
+Regulations, the proposed sharp decline in the cross-subsidy levels 
+for the LT-4A category in the Tariff Order 2025 is premature and 
+contrary to the legislative framework under the Electricity Act, 2003, 
+as amended. Without a clear and transparent roadmap duly 
+notified under Section 42 and Section 61 of the Act, any unilateral 
+decision to eliminate or drastically curtail cross-subsidies will be 
+violative of the Electricity Act, 2003. 
+ 
+===== PDF PAGE 10 =====
+Page 10 of 22 
+ 
+1.3.14 The above submissions on the relevant provisions of the EA, 2003, and 
+the judgments of the Hon’ble Apex Courts and High Court makes it 
+indisputable that the drastic reduction in cross subsidies especially in 
+reference to LT-4A category and imminent elimination thereof is 
+ultra-vires of Section 61 (g) of the EA, 2003 and is also in the teeth of 
+the objective of the Parliament and ratio of the judgments 
+highlighted above. Therefore, it becomes necessary that the Order 
+under review is modified to bring it in conformity with Section 61 of 
+the Act. 
+ 
+1.3.15 In this context, as highlighted above, the Government of Karnataka 
+(GoK) announced the subsidy it intended to provide to agricultural 
+consumers through budgetary allocation. For the Financial Year 
+2025–26, the GoK has allocated an IP subsidy of ₹16,021 Crores for 
+the LT-4(a) agricultural category. This is as against the requirement of 
+Rs. 20,640 crores as per Tariff Order. It is submitted that while issuing 
+the Tariff Order 2025, this Hon’ble Commission has not taken into 
+account the budget allocation made by the State Government 
+while determining the tariffs applicable to LT-4(a) consumers. 
+ 
+1.3.16 The Petitioners propose to fill up the financial gap arising out of 
+reduction in LT- 4A tariff through the following measures: 
+ 
+(i) The Petitioners are seeking the following reduction to LT 4A 
+tariff with respect to their area of supply so that the state 
+may provide additional subsidy without undue strain on 
+the other revenue requirements of the state. The reduction 
+in LT-4(a) tariff per unit will result in a shortfall of Rs.2362.47 
+crores as against the tariffs considered in the order under 
+review. 
+ 
+ SL 
+NO. 
+ESCOM PROPOSED REVISED LT 4A 
+TARIFF FOR TO’25 
+1 BESCOM Rs.6.57/- 
+2 CESC Rs.7.70/- 
+3 MESCOM Rs.7.40/- 
+4 GESCOM Rs.7.79/- 
+5 HESCOM Rs.7.73/- 
+6 STATE Rs.7.35/- 
+===== PDF PAGE 11 =====
+Page 11 of 22 
+ 
+ 
+(ii) Increase the tariff of commercial and industrial installations 
+proportionally, which will increase the revenue to the 
+extent of 1254 crores. The modification is proposed is as 
+hereunder:  
+ 
+Categories T.O.2024 T.O.2025 Tariff to be 
+revised for 
+FY2025-26 
+Increase/decrea
+se in Revenue if 
+considered 
+against TO 2025 
+FC in Rs EC in 
+Rs./unit 
+FC in 
+Rs 
+EC in 
+Rs./unit 
+FC in 
+Rs 
+EC in 
+Rs./unit  
+Amt in Crores 
+LT-3(a) 
+Commercial 
+210/220 8.00 215 7.00 235.00 7.10 210.48 
+LT-5 Industry 140/190 6.10 150 4.50 165.00 5.20 316.98 
+HT-2(a): 
+Industry 
+340 6.90 345 6.60 365.00 6.70 281.08 
+HT-2(b) 
+Commercial 
+365 8.00 370 5.95 390.00 6.90 446.34 
+Total of C&I       1,254.88 
+ 
+(iii) Consider the additional revenue from miscellaneous 
+sources in comparison to previous year as per the Tariff 
+Order, viz interest on arrears, cross subsidy surcharge, 
+FPPCA, wheeling charges, etc. as under: 
+ 
+(iv) The financial implication across all categories is produced 
+at Annexure P2, for BESCOM, for MESCOM as Annexure P3, 
+for HESCOM as Annexure P4, for CESC as Annexure P5, for 
+GESCOM as Annexure P6. 
+ 
+1.3.17 It is critical note that, despite the above revisions, the tariff of 
+industrial and commercial customers substantially stands reduced 
+from TO24. 
+ 
+1.3.18 The Petitioners had requested the Government of Karnataka to 
+allocate additional budgetary support towards subsidizing the LT-4A 
+agricultural installations. During the meeting at the government level, 
+it was observed that the retail tariff rates of commercial and industrial 
+installations have been decreased and the rates of IP sets have been 
+increased in the Tariff Order’25. Further, it was also observed that 
+===== PDF PAGE 12 =====
+Page 12 of 22 
+ 
+there is a drastic decrease in the cross subsidization of the 
+agricultural consumer and also elimination of cross subsidization in 
+FY28. In order to achieve revenue neutrality, the tariff of industrial and 
+commercial categories is sought to be enhanced. To retain high 
+revenue consumers with ESCOMs, the government of Karnataka has 
+announced an additional grant of Rs.2362.47 crores to provide 
+subsidized power to irrigation pumps sets with a capacity below 
+10HP. Wherefore, the Government of Karnataka stated that it would 
+additionally grant Rs.2,362.47 crores towards providing subsidized 
+power to LT-4A consumers. Accordingly, the aforementioned 
+proposal at Para 9.11 was arrived at by the Government and the 
+other stake holders. 
+ 
+2.0 Admission of the petition: 
+2.1 The Review Petitioners had originally filed the Miscellaneous Petition on 
+22.04.2025 (M.P 2/2025). The Commission had scheduled a hearing on 
+23.04.2025 to consider the maintainability and admission of the petition. 
+During the hearing, the counsel for the Petitioners sought an adjournment, 
+citing the engagement of the Learned Advocate General to argue on the 
+maintainability and admission of the Review Petition. The Commission, 
+acceding to the request, has adjourned the hearing on maintainability and 
+admission to 28.04.2025. 
+ 
+2.2 During the hearing held on 28.04.2025, the Petitioners were represented by 
+the Learned Advocate General, Sri K. Shashikiran Shetty, who presented 
+arguments in support of the Petition, seeking 
+revision/modification/amendment of the Tariff Order dated 27.03.2025 
+passed by the Commission. The Learned Advocate General relied upon 
+Sections 62(4), 94(2) and 94(1)(f) read with Regulation 8 of the KERC 
+(General and Conduct of Proceedings) Regulations, 2000, to contend that 
+the Tariff determined for the LT-4(a) category ought to be reduced. The 
+Advocate General prayed for the admission of the petition, submitting that 
+the tariff for LT-4(a) category be reduced, while proposing an increase in 
+tariff for other categories, such as industries and commercial entities. 
+ 
+===== PDF PAGE 13 =====
+Page 13 of 22 
+ 
+The Commission, having heard the Learned Advocate General,  examined 
+the petition and reliefs sought and observed that the petition lacked a 
+comprehensive proposal with sufficient grounds. Notably, the main prayer 
+sought reduction in tariff for LT-4(a) category alone, whereas the interim 
+relief sought a stay on the entire Tariff Order. The Learned Advocate 
+General accepted that the interim relief sought could not exceed the 
+scope of the main relief and sought time until 02.05.2025 to file an 
+appropriate amendment application to bring more clarity. The Commission 
+granted time, pending decision on the maintainability and admission of the 
+petition, and adjourned the hearing to 06.05.2025. 
+ 
+2.3 During the hearing held on 06.05.2025, the counsel for the petitioners 
+submitted that an application for amendment of the petition was filed with 
+the registry on 05.05.2025, seeking to treat the petition as a Review Petition, 
+and prayed that both be taken on record and necessary orders be passed. 
+The Commission heard the counsel, examined the contents of the IA and 
+memo, and noted that neither the original petition nor the amendment 
+application indicated the avenues available to the petitioners to address 
+the revenue gap that would arise if the tariff for LT-4(a) category were 
+reduced as prayed. The counsel for the petitioners sought time to formulate 
+a comprehensive proposal for reducing the tariff for LT-4(a) category and 
+requested that the amendment application be kept pending until the next 
+hearing date. The Commission noted the submissions and directed the 
+registry to register the petition as a Review Petition, assign a separate 
+number, and list the matter after compliance. 
+ 
+2.4 Upon the Commission's directive, issued on 06.05.2025, the petition has 
+been registered as RP 08/2025 and scheduled for hearing on 08.07.2025.  
+During the hearing, counsel for the petitioners submitted that an IA for 
+amendment, accompanied by a memo dated 07.07.2025 was filed in the 
+registry, and moved for its placement on record.   Following due 
+consideration of counsel's submissions, the Commission was pleased to 
+grant the application for amendment and, thereupon, admitted the 
+Review Petition. It was further directed that the Petitioner’s counsel shall 
+===== PDF PAGE 14 =====
+Page 14 of 22 
+ 
+effectuate the amendment in the Review Petition and arrange for the 
+publication of a summary of the said Review Petition in daily newspapers 
+and on the office website, in accordance with applicable regulations. This 
+publication shall invite objections from stakeholders, to be submitted to the 
+Commission through an affidavit within 30 days of the date of publication. 
+ 
+2.5 ESCOMs have published the gist of Review Petition in the newspapers.  The 
+dates and newspapers are as indicated below; 
+ 
+ESCOMs Date of  Newspapers 
+  Notification 
+BESCOM 08.09.2025  Deccan Herald 
+     Times of India 
+     Vijayavani 
+     Kannada Prabha 
+ 
+MESCOM 09.09.2025  Deccan Herald 
+     Times of India 
+     Vijayavani 
+     Udayavani 
+Vijaya Karnataka 
+ 
+CESC  08.09.2025  The Hindu 
+     The New Indian Express
+     Udayavani 
+        Kannada Prabha 
+ 
+HESCOM 11.09.2025  Times of India 
+     The New Indian Express
+     Vijayavani 
+        Vijaya Karnataka  
+ 
+GESCOM 08.09.2025  Deccan Herald 
+     The Hindu  
+     Vijayavani 
+        Vijaya Karnataka  
+ 
+2.6 In response to the newspaper publication by the Review Petitioners, the 
+Commission has received objections from the various stake holders as 
+follows: 
+ 
+ 
+ 
+ 
+ 
+===== PDF PAGE 15 =====
+Page 15 of 22 
+ 
+Sl. 
+No. Objectors Remarks 
+1 Bellary Dist. Ind. Association  (Sri Vasudev G. Sachar) 
+Objections received for all 
+ESCOMs.   
+ 
+Replies furnished by 
+concerned ESCOMs to the 
+objectors. 
+2 Bellary Dist. Chamber of Com. & Ind. (Sri Yashwanth Raj Nagireddy) 
+3 Vijayanagara Dist. Chamber of Com. & Ind. (Sri Gurusiddesh H. Kotambri) 
+4 Yadagiri Dist. Chamber of Com. & Ind. (Sri Channamallikarjun Akki) 
+5 Raichur Dist. Chamber of Com. & Ind. (Sri S.Kamal Kumar) 
+6 Bidar Dist. Chamber of Com. & Ind. (Sri B.G.Shetkar) 
+7 Kalyana Karnataka Chamber of Com. & Ind. (Sri Sharanabasappa M. Pappa) 
+8 Kirana Bazaar Merchants Association (Sri Ravindra S.Madamshetty) 
+9 FKCCI (M.Lokaraj) 
+10 KASSIA (Sri S.M.Hussain) 
+11 Balekadarara Hitarakshak Sangha (Sri G.G.Hegde Kadakodi) 
+12 Syed Sami Haider Zaidi  
+13 Deepak G. Gala  
+14 Karnataka Chamber of Com. & Ind. (Sri S.P.Saushimath) Objections received for MESCOM and HESCOM.   
+Replies furnished by 
+concerned ESCOMs to the 
+objectors. 
+15 Karavali Ice & Cold Storage Association (Sri Rajendra Suvarna) 
+16 Gokak Textiles Ltd. (Sri Gautam Vasanth Kumtakar) 
+Objections received for 
+BESCOM, MESCOM and 
+CESC.   
+Replies furnished by 
+concerned ESCOMs to the 
+objectors. 
+17 Kanara Chamber of Com. & Ind. (Sri P.B.Ahmed Mudassa) 
+Objections received for 
+MESCOM. 
+Replies furnished by 
+MESCOM. 
+18 Peenya Ind. Association (Sri Beerappa B.) 
+Objections received for 
+BESCOM. 
+Replies furnished by 
+BESCOM. 
+19 Mysore Ind. Association (Sri P.Vishwanath) Objections received for CESC. Replies furnished by CESC. 
+20 Tool Comp Systems (Sri M.Harsha Bhat) 
+Objections received for 
+BESCOM. 
+Replies furnished by 
+BESCOM. 
+ 
+===== PDF PAGE 16 =====
+Page 16 of 22 
+ 
+2.7 Thereafter, the Commission scheduled a Public Hearing on 12.11.2025. At 
+the commencement of the said Public Hearing, counsel for the Petitioners 
+requested for allowing time to effectuate the amendment in the Review 
+Petition. The Commission, having considered the request of the petitioner 
+counsel, granted time to the petitioner. 
+ 
+2.8 The matter was subsequently called for hearing on 06.01.2026.  Counsel for 
+the Petitioners submitted that, in accordance with the prayer made during 
+the Public Hearing held on 12.11.2025, amendment applications for 
+BESCOM, HESCOM, GESCOM, and MESCOM were filed on 23.12.2025, and 
+for CESC on 05.01.2026, providing a detailed explanation for the reasons 
+therefor, and the counsel prayed for the allowing the present amendment 
+applications. In consideration of the submissions made by counsel for the 
+petitioners, the Commission allowed the amendment applications and 
+directed counsel to file a consolidated amendment application, 
+accompanied by all requisite documents. 
+ 
+2.9 The matter was called for hearing on 20.01.2026. Counsel for the Review 
+Petitioners submitted that, in compliance with the directions issued during 
+the hearing held on 06.01.2026, the consolidated amendment application 
+had been filed. The Commission thereupon directed the petitioners to host 
+the said consolidated amendment petition on the websites of the  
+respective ESCOMs. 
+ 
+3.0 Public Consultation – Objections and Replies thereon: 
+The written objections submitted by the objectors and the subsequent responses 
+filed by the Review Petitioners, in brief, are as follows. 
+ 
+A review or amendment can be entertained if there is an error, apparent on the 
+face of record. However, in the instant Review Petition, the Petitioners have 
+brought in the facts and figures which were available to them at the time of filing 
+the petitions seeking tariff fixation itself. The Objector submits that the doors are 
+not shut to the Petitioners since Section 111 of the Electricity Act, 2003 provides 
+for an appeal against this Hon’ble Commission’s tariff order. 
+ 
+===== PDF PAGE 17 =====
+Page 17 of 22 
+ 
+In support of the arguments, the objectors have relied upon the judicial 
+pronouncements by the Hon’ble Supreme Court of India and APTEL; 
+ 
+(i) Judgment of the Hon’ble Supreme Court reported in 2025 SCC onLine SC 
+1927 (Malleeswari v. K. Suguna): 
+(ii) Judgment of the Hon’ble Supreme Court reported in (1995) 1 SCC 170 
+(Meera Bhanja v. Nirmala Kumari Choudhury); 
+(iii) Judgment of the Hon’ble APTEL in Review Petition No. 12 of 2025, in Appeal 
+459/2024 between Tamil Nadu Power Distribution Corporation Limited v. 
+TNERC & Another: 
+ 
+4.0 Response of the Review Petitioners: 
+In response, the Review Petitioners reiterated their contentions in the petition and 
+requested this Commission to allow the Review Petition as prayed by them. 
+ 
+5.0 Public Hearing: 
+The Review Petition was notified in the newspapers and in response to that 
+several objectors had submitted their objections, the Commission held a Public 
+Hearing on 25.02.2026, in due compliance of regulations of the Commission in 
+this regard and to give sufficient opportunity to all the stake holders to express 
+their views on the issue. 
+ 
+List of the persons, who made oral submissions during the Public Hearing: 
+Sl. No. Name  Company Name 
+Sri./Smt./Ms. 
+Participated at Court Hall of the Commission 
+1. Managing Director, BESCOM 
+2. Shahbaaz Hussain, Counsel for BESCOM 
+3. M.S.Raghavendra Prasad Counsel for FKCCI 
+Participated through Virtual mode 
+4. Gopalakrishna V. Individual 
+5. Deepak G. Gala Individual 
+6. Ashu Gupta Cleanmax 
+7. Suresh Kumar Jain General Secretary, MSME, Mysore 
+8. Sanjay Hootagally Industrial Association 
+9. Sandeep Hegde Honavara Foundation 
+ 
+The following is the gist of points, relevant to the Review Petition, advanced by 
+the participants during the public hearing: 
+===== PDF PAGE 18 =====
+Page 18 of 22 
+ 
+ 
+1. The Managing Director, BESCOM made a presentation on the implications of 
+the Review Petition. BESCOM requested the Commission to allow the Review 
+Petition, reiterating the grounds already set out in the Review Petition. 
+ 
+2. Learned Counsel for FKCCI and Sri Deepak G. Gala made submissions 
+opposing the Review Petition, reiterating the written submissions that they 
+had already submitted to the Commission. 
+ 
+3. Sri Ashu Gupta, one of the participants,  stated that he does not dispute that 
+agricultural consumers, low-end domestic users, and public utilities should be 
+supported through cross-subsidization, mainly through industrial and 
+commercial category of consumers. 
+ 
+4. Sri Suresh Kumar Jain, General Secretary of MSME Mysore, and Sri Sanjay, 
+Hootagally Industrial Association, opposed the Review Petition. They argued 
+that  it is the Government's responsibility to provide any additional subsidy 
+required as per the tariff fixed by the Commission. It is further submitted by 
+them that the industrial and commercial consumers should not be made to 
+bear the cost, simply because the Government is unable to meet its 
+commitments to supply free power to IP set consumers. 
+ 
+5. Sri Sandeep Hegde stated that instead of focusing on improving their own 
+efficiency, the ESCOMs are pushing for a tariff hike for industrial and 
+commercial consumers through this Review Petition. 
+ 
+6.0 This Commission has carefully examined the grounds urged by the Review 
+Petitioners in support of their prayers and also the responses and views of the 
+objectors.  The points that would arise for consideration by this Commission are 
+as follows; 
+ 
+(i) Whether the Review Petition filed by the Petitioners for review of the Tariff 
+Order dated 27.03.2025 for the year FY2025-26 deserves to be allowed? 
+(ii) If so, what order? 
+===== PDF PAGE 19 =====
+Page 19 of 22 
+ 
+7.0 Commission’s Analysis and Decision: 
+Point No. (i): 
+The objectors in their written objections and also during their oral submissions 
+before this Commission have seriously contented that the present Review 
+Petition is not maintainable as the scope of the review is very limited.  They further 
+seriously argued that there are no errors apparent on the face of the record in 
+the Tariff Order dated 27.03.2025 and as such, the Review Petition is not 
+maintainable.  Further, they argued that the Review Petition has to be 
+considered as specified under Order XLVII Rule 1 of the Code of Civil Procedure, 
+1908.  It is also submitted by the objectors that the case of the Review Petitioners 
+does not fall within the ambit of Order XLVII Rule 1 of the Code of Civil Procedure, 
+1908 and as such the Review Petition deserves to be dismissed.  In support of 
+their arguments, they have relied upon judgments of the Hon’ble Supreme Court 
+and Hon’ble APTEL referred to in their objections. 
+ 
+Per contra, Learned counsel appearing for the Review Petitioners argued that 
+there are errors apparent on the face of the record in the Tariff Order dated 
+27.03.2025 as the element of balance cross-subsidization is not taken into 
+consideration as per Section 61(g) of the Electricity Act, 2003 and as such, the 
+Review Petition is maintainable. 
+ 
+This Commission has carefully examined the provisions of Order XLVII Rule 1 of 
+the Code of Civil Procedure, 1908, and also the judgments of the Hon’ble 
+Supreme Court as well as Hon’ble APTEL with regard to interpretation of the 
+scope of the Review Petition. 
+ 
+On careful perusal of the principles laid down by the Hon’ble Supreme Court 
+and Hon’ble APTEL in judgments referred to by the objectors, it is clear that the 
+law relating to the scope of Review Petitions is settled.  It is further clear from the 
+above referred judgments of the Hon’ble Supreme Court and Hon’ble APTEL, 
+that a Review Petition could be entertained only on three grounds, namely; 
+  
+(i) Discovery of new and important matter or evidence which, after the 
+exercise of due diligence, was not within the applicant’s knowledge or 
+could not be produced by the Review Petitioners at the time when the 
+order was passed. 
+===== PDF PAGE 20 =====
+Page 20 of 22 
+ 
+(ii) Mistake or error apparent on the face of the record, or 
+(iii) Any other sufficient reason. 
+ 
+Now, let us examine whether the Review Petitioners are able to convince this 
+Commission, that their case falls within the ambit of the above settled law. The 
+Review Petitioners have contended that this Commission, while passing the Tariff 
+Order date 27-03-2025, has not taken into consideration amount which was 
+earmarked towards subsidy to IP sets in its budget 2025-26 and as such the tariff 
+fixed to LT(4)a category has resulted in huge difference between the amount 
+allocated by the Government for the subsidy and the tariff that has been fixed by 
+this Commission. In contending so, the Review Petitioners have made an attempt 
+to convince this Commission that there are errors apparent on the face of the 
+record and as such the Review Petition needs to be allowed.  
+ 
+The Commission notes that in the Tariff Petition the Review Petitioners had not 
+indicated the quantum of subsidy need to be considered by this Commission 
+while passing the Tariff Order for the year 2025-26 towards free power supply to IP 
+sets. That apart, on a careful perusal of the provisions of Section 61 and Section 
+62 of the Electricity, Act, 2003, it is clear that the Law is silent about considering 
+the element of subsidy to be allocated by the State Government while 
+determining the tariff by this Commission. On the other hand, the above said two 
+provisions clearly provide all other elements that the Commission is required to 
+take into consideration while determining the tariff on the basis of Annual 
+Revenue Requirement of the Distribution Licensees. That being the mandate of 
+the Law, the arguments advanced by the Review Petitioners that the element of 
+consideration of the subsidy amount has not been considered by this Commission 
+while determining the tariff for the year 2025-26 is not tenable.  Further Section 65 
+of the Electricity Act 2003, abundantly makes it clear that the State Government 
+shall compensate the person affected by the grant of subsidy in the manner the 
+State Commission may direct. So, the theory put forward by the Review Petitioners 
+that there are errors apparent on record in the Tariff Order dated 27-03-205 for the 
+year 2025-2026, is not legally acceptable. Considering all these aspects this 
+Commission is of the considered view that the case of the Review Petitioner does 
+not fall within the purview of the first two grounds provided under Order XLVII Rule1 
+of the Code of Civil Procedure, 1908. 
+ 
+===== PDF PAGE 21 =====
+Page 21 of 22 
+ 
+In the previous paragraphs, this Commission has clearly opined that the case of 
+the Review Petitioners does not fall within the ambit of first two grounds under 
+Order XLVII Rule 1 of the Code of Civil Procedure, 1908. Now, the next question 
+before this Commission is whether the case of the Review Petitioners could be 
+considered under ground number three of Order XLVII Rule 1 of the Code of Civil 
+Procedure, 1908. 
+ 
+Section 61(d) of the Electricity Act, 2003, mandates that while determining the 
+tariff, the Commission shall ensure to safeguard consumer interests and at the 
+same time ensure recovery of the cost of electricity supplied in a reasonable 
+manner. In the Tariff Order dated 27.03.2025, this Commission has determined the 
+tariff for LT-4a category at Rs.8.30 per unit uniformly across all the ESCOMs.  
+Admittedly, LT-4a category consumers in the entire State are provided with free 
+power supply.  In turn the State Government is providing subsidy to meet the cost 
+of free supply of electricity to LT-4a category consumers.  The information placed 
+before this Commission by the Review Petitioners would indicate that in spite of 
+allocation of subsidy amount to the tune of Rs.16021 Crores by the State 
+Government to meet the cost of free power supply to LT-4a consumers, the 
+ESCOMs will not be able to recover the full cost of electricity that would be 
+supplied to LT-4a consumers. That being the situation, the ESCOMs will have no 
+other option to demand LT-4a consumers to make payment towards the balance 
+amount not paid by the State Government.  Under such circumstances, LT-4a 
+consumers who are really the backbone of the agricultural production in the State 
+will be put to unexpected and undue hardships.   In order to safeguard the interest 
+of consumers of LT-4a category i.e., the farmers community of the State and at 
+the same time to ensure that the ESCOMs are able to recover cost of electricity in 
+a reasonable manner, this Commission is of the view  that the prayer of the Review 
+Petitioners could be considered under ground number three of Order XLVII Rule 1 
+of the Code of Civil Procedure, 1908. 
+ 
+The Review Petitioners have also brought to the notice of this Commission that an 
+additional budget of Rs.2362.47 Crores by GOK, which supplements the existing 
+budgetary provision of Rs. 16,021 Crores has been allocated. This indicates the 
+Government’s recognition that consumer interests must be weighed by not 
+transferring the entire burden to consumers but to partially meet it by the 
+Government, thereby necessitating the announcement of additional budget.  It 
+===== PDF PAGE 22 =====
+Page 22 of 22 
+ 
+is also submitted by the Review Petitioners that they will mobilize Rs.1107.60 Crores 
+through miscellaneous revenue.  The balance amount of shortfall to be made 
+good by increasing the tariff to the industrial and commercial consumers, so as to 
+recover the shortfall of subsidy being given by Government, works out to be 
+Rs.1254.88 Crores, which seems to be reasonable and justifiable.  Hence, point 
+number (i) is answered in affirmative. 
+ 
+Point No.(ii) 
+As point number (i) is answered affirmatively, the tariff which was fixed for LT-4a, 
+LT-3a, LT-5, HT-2a and HT-2b vide order dated 27.03.2025 needs to be reviewed for 
+FY2025-26.  Hence, this point is answered as per the following: 
+ 
+O R D E R 
+ 
+The Review Petition is allowed.  Consequently, the tariff for FY2025-26, in respect 
+of LT-4a, LT-3a, LT-5, HT-2a and HT-2b consumer categories, stands reviewed and 
+redetermined as follows. 
+ 
+      Energy Charges 
+LT-4a : BESCOM Rs.6.57 / unit 
+  MESCOM Rs.7.40 / unit 
+   CESC  Rs.7.70 / unit 
+   HESCOM  Rs.7.73 / unit 
+   GESCOM  Rs.7.79 / unit 
+      
+          Fixed / 
+Demand Charges Energy Charges 
+LT-3a : Rs.235/ KW  Rs.7.10 / unit 
+   LT-5 : Rs.165/HP  Rs.5.20 / unit 
+   HT-2a : Rs.365/KVA  Rs.6.70 / unit 
+   HT-2b : Rs.390/KVA  Rs.6.90 / unit 
+ 
+ 
+This Order is signed, and issued by Karnataka Electricity Regulatory Commission 
+at Bengaluru this day 03rd March, 2026. 
+ 
+ 
+-Sd- -Sd- -Sd- 
+(P. Ravi Kumar) 
+Chairman 
+(H.K. Jagadeesh) 
+Member (Legal) 
+(Jawaid Akhtar) 
+Member 
+ 

@@ -20,7 +20,7 @@ export type DomesticTariff = {
     perConnection?: Step<number>; // ₹/month by monthly units
     perKw?: Step<number>; // ₹/kW/month by monthly units
     perKwByLoad?: [upToKw: number | null, rupees: number][]; // ₹/kW/month, rate chosen by the (rounded) sanctioned load
-    kwRounding?: "exact" | "ceil" | "ceilHalf"; // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW
+    kwRounding?: "exact" | "ceil" | "ceilHalf" | "round"; // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW; round = nearest kW
     minKw?: number;
   };
   customer?: Step<number>; // ₹/month (customer charge, meter rent…) by monthly units
@@ -94,6 +94,7 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
   let kw = b.connectedLoadW / 1000;
   if (t.fixed?.kwRounding === "ceil") kw = Math.ceil(kw);
   if (t.fixed?.kwRounding === "ceilHalf") kw = Math.ceil(kw * 2) / 2;
+  if (t.fixed?.kwRounding === "round") kw = Math.round(kw);
   kw = Math.max(kw, t.fixed?.minKw ?? 0);
   const fixed =
     (t.fixed?.perConnection ? paise(pick(t.fixed.perConnection, b.units, m)) * m : 0) +
