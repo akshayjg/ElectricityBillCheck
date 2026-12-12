@@ -137,6 +137,29 @@ describe("load-based fixed charges and rounding", () => {
     expect(run(t, 2100).fixed).toBe(25); // 2.5 kW
     expect(run(t, 3000).fixed).toBe(30);
   });
+  test("fixed per connection chosen by sanctioned load", () => {
+    const t = f({ fixed: { perConnectionByLoad: [[2, 15], [4, 25], [6, 45], [null, 70]] } });
+    expect(run(t, 2000).fixed).toBe(15);
+    expect(run(t, 3000).fixed).toBe(25);
+    expect(run(t, 7000).fixed).toBe(70);
+  });
+  test("fixed per connection by phase", () => {
+    const t = f({ fixed: { perConnectionByPhase: { single: 130, three: 430 } } });
+    expect(computeGeneric(t, { billDate: "2025-06-01", units: 100, months: 1, connectedLoadW: 3000, scheme: false, phase: "3" }).fixed).toBe(430);
+    expect(run(t, 3000).fixed).toBe(130); // phase defaults to single
+  });
+  test("surcharge kept separate from duty: % of energy + fixed, or per unit by usage", () => {
+    const pct = run(f({ fixed: { perConnection: [[null, 50]] }, surcharge: { pctEnergyFixed: 10 } }), 0, 100);
+    expect(pct).toMatchObject({ energy: 300, fixed: 50, surcharge: 35, total: 385 });
+    const perUnit = f({ surcharge: { perUnit: [[100, 0.7], [null, 1.0]] } });
+    expect(run(perUnit, 0, 100).surcharge).toBe(70);
+    expect(run(perUnit, 0, 101).surcharge).toBe(101);
+  });
+  test("load rounded to the nearest quarter kW", () => {
+    const t = f({ fixed: { perKw: [[null, 100]], kwRounding: "roundQuarter" } });
+    expect(run(t, 2100).fixed).toBe(200); // 2.1 → 2.0
+    expect(run(t, 2200).fixed).toBe(225); // 2.2 → 2.25
+  });
   test("load rounded to the nearest kW", () => {
     const t = f({ fixed: { perKw: [[null, 70]], kwRounding: "round" } });
     expect(run(t, 1400).fixed).toBe(70);

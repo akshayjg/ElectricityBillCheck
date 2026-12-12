@@ -5,9 +5,8 @@ import type { DomesticTariff, StateTariffFile } from "../../engine/generic";
 const rates: Omit<DomesticTariff, "effectiveFrom" | "effectiveTo"> = {
   groups: [{ maxUnits: null, slabs: [[100, 2.9], [200, 4.2], [300, 6.2], [400, 7.7], [null, 7.9]] }], // ₹/kWh, monthly slabs
   fixed: { perKw: [[null, 35]], kwRounding: "ceil" }, // "Rs. 35.00/kW or part thereof per month"
-  // Not electricity duty: the 10% Regulatory Surcharge on energy + demand charges (order §6.2.5), which the engine
-  // computes the same way. Electricity duty itself is not in the order.
-  duty: { kind: "pctEnergyFixed", value: 10 },
+  // 10% Regulatory Surcharge on energy + demand charges (order §6.2.5)
+  surcharge: { pctEnergyFixed: 10 },
 };
 
 export const PY: StateTariffFile = {
@@ -25,7 +24,6 @@ export const PY: StateTariffFile = {
     { title: "CGRF Puducherry, C.C. No.155/2022 (18-10-2022): consumer complaint about PED's bi-monthly bills", url: "https://electricity.py.gov.in/sites/default/files/CC%20155%20of%202022.pdf", local: "docs/source/PY/CGRF-PED-CC155-2022-bimonthly-billing.pdf" },
   ],
   gaps: [
-    "Regulatory Surcharge (10% of energy + demand charges, order §6.2.5) is carried in the engine's `duty` field; electricity duty is not in the order and is not included.",
     "Regulatory Surcharge is set for FY 2025-26 and FY 2026-27 'or till further Orders'; assumed to apply through 31-03-2027.",
     "LTDS-II fixed charge is demand based: billing demand = max(recorded maximum demand, 85% of contract demand) (LT terms §1). Modelled on connected load with part of a kW counted as a whole kW.",
     "Bi-monthly billing: the order allows for it (LT terms §1 doubles slabs and demand charges) and a 2022 CGRF case shows PED issues two-month bills, but no current document confirming the cycle for all domestic consumers was found.",

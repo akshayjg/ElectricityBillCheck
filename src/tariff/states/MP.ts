@@ -22,6 +22,7 @@ export const MP: StateTariffFile = {
       // LV 1.2(i) p.200: "Energy Charge with telescopic benefit", urban/rural same, paise/unit 471 / 567 / 705 / 724.
       groups: [{ maxUnits: null, slabs: [[50, 4.71], [150, 5.67], [300, 7.05], [null, 7.24]] }],
       fixed: { perConnection },
+      roundTotal: true, // LT general terms 3
     },
   ],
   sources: [
@@ -39,7 +40,6 @@ export const MP: StateTariffFile = {
     "Prepaid consumers get 25 paise/unit off energy charges (LV-1 term b); not modelled.",
     "Electricity duty (MP Upkar Adhiniyam) is not in the order: not included.",
     "State government subsidy for small domestic users (reported as a 100-unit scheme) not confirmed from an official document read: no scheme modelled.",
-    "Bills are rounded to the nearest rupee (LT general terms 3); the engine does not round.",
   ],
   notes: [
     "Urban LV 1.2 tariff. Rural fixed charges are lower (₹67 / ₹111 per connection, ₹28 per 0.1 kW); energy rates are the same.",

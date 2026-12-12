@@ -9,7 +9,7 @@ const at = (units: number, more: { billDate?: string; connectedLoadW?: number } 
 
 test("100 / 101 units: same 5.50 rate either side of the 100-unit line", () => {
   expect(at(100)).toMatchObject({ energy: 550, fixed: 110, total: 660 });
-  expect(at(101)).toMatchObject({ energy: 555.5, total: 665.5 });
+  expect(at(101)).toMatchObject({ energy: 555.5, total: 666 }); // 665.50 rounded to the rupee (GP 9)
 });
 test("150 / 151 units", () => {
   // 150×5.50 = 825; 151: 825 + 6 = 831
@@ -19,7 +19,7 @@ test("150 / 151 units", () => {
 test("300 / 301 units", () => {
   // 300: 825 + 150×6 = 1725; 301: 1725 + 6.50 = 1731.50
   expect(at(300)).toMatchObject({ energy: 1725, total: 1835 });
-  expect(at(301)).toMatchObject({ energy: 1731.5, total: 1841.5 });
+  expect(at(301)).toMatchObject({ energy: 1731.5, total: 1842 });
 });
 test("fractional contracted load counts as the next kW (General Provision 1)", () => {
   expect(at(200, { connectedLoadW: 2500 }).fixed).toBe(330); // 3 kW × 110

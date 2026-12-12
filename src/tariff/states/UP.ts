@@ -6,6 +6,7 @@ const rates: Omit<DomesticTariff, "effectiveFrom" | "effectiveTo"> = {
   groups: [{ maxUnits: null, slabs: [[100, 5.5], [150, 5.5], [300, 6.0], [null, 6.5]] }],
   // General provision 1: a fractional contracted load counts as the next higher kW.
   fixed: { perKw: [[null, 110]], kwRounding: "ceil" },
+  roundTotal: true, // GP 9
 };
 
 export const UP: StateTariffFile = {
@@ -37,7 +38,6 @@ export const UP: StateTariffFile = {
     "Fixed charge is on contracted load; for TVM/demand meters the billable load is the higher of recorded maximum demand and 75% of contracted load (General Provision 6). The engine uses the connected load given.",
     "Rebates not modelled: 1% on 'RATE' for paying by the due date (GP 14), 2% for prepaid meters (GP 11).",
     "Electricity duty (UP Electricity Duty Act) is not in the order: not included.",
-    "Bills are rounded to the nearest rupee (GP 9); the engine does not round.",
   ],
   notes: [
     "Urban tariff. Rural Schedule 'Others' pay ₹90/kW and 3.35 / 3.85 / 5.00 / 5.50 per unit after GoUP subsidy (LMV-1 3(a)(2)).",

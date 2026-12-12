@@ -45,7 +45,7 @@ export function board(id: BoardId): Board {
     id,
     live: VERIFIED_STATES.has(id),
     estimate: (units, s, date) =>
-      computeGeneric(f, { billDate: date, units: Math.round(units), months: s.months, connectedLoadW: s.connectedLoadW, scheme: !!s.scheme }),
+      computeGeneric(f, { billDate: date, units: Math.round(units), months: s.months, connectedLoadW: s.connectedLoadW, scheme: !!s.scheme, phase: s.phase }),
     lines: (months) => linesForTariff(f, today(), months),
   };
 }

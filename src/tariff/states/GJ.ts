@@ -12,7 +12,7 @@ export const GJ: StateTariffFile = {
       effectiveFrom: "2026-04-01",
       effectiveTo: "2027-03-31",
       groups: [{ maxUnits: null, slabs: [[50, 3.05], [100, 3.5], [250, 4.15], [null, 5.2]] }], // §1.2 post-paid, telescopic
-      fixed: { perConnection: [[null, 15]] }, // §1.1 load up to 2 kW (see gaps)
+      fixed: { perConnectionByLoad: [[2, 15], [4, 25], [6, 45], [null, 70]] }, // §1.1: ₹15 ≤2 kW, ₹25 2–4, ₹45 4–6, ₹70 above 6 kW
     },
   ],
   sources: [
@@ -24,7 +24,6 @@ export const GJ: StateTariffFile = {
     },
   ],
   gaps: [
-    "Fixed charge depends on connected load (§1.1): ₹15 up to 2 kW, ₹25 above 2–4 kW, ₹45 above 4–6 kW, ₹70 above 6 kW per month. The engine only steps fixed charges by units, so ₹15 is used for every load (₹10–₹55 per month low for loads above 2 kW).",
     "Electricity duty is extra (schedule General ¶2) but its rate is not in the order: not included.",
     "Billing period is set by the licensee (General ¶4); two-month billing for RGP is assumed, not confirmed from an official document.",
     "Smart-meter ToU discount of 60 paise/unit for 11:00–17:00 (§1.4) not modelled.",

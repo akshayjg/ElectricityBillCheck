@@ -13,14 +13,14 @@ export const MH: StateTariffFile = {
       effectiveFrom: "2025-07-01",
       effectiveTo: "2026-03-31",
       groups: [{ maxUnits: null, slabs: [[100, 5.75], [300, 12.57], [500, 16.85], [null, 19.15]] }],
-      fixed: { perConnection: [[null, 130]] }, // single phase, ₹/connection/month
+      fixed: { perConnectionByPhase: { single: 130, three: 430 } }, // ₹/connection/month
     },
     {
       // Review order Annexure II p. 95: FY 2026-27 effective 1 April 2026 (EC + 1.60 wheeling).
       effectiveFrom: "2026-04-01",
       effectiveTo: "2027-03-31",
       groups: [{ maxUnits: null, slabs: [[100, 5.56], [300, 12.4], [500, 16.63], [null, 19.13]] }],
-      fixed: { perConnection: [[null, 130]] },
+      fixed: { perConnectionByPhase: { single: 130, three: 435 } },
     },
   ],
   sources: [
@@ -38,7 +38,6 @@ export const MH: StateTariffFile = {
     },
   ],
   gaps: [
-    "Three-phase connections pay ₹430 (FY26) / ₹435 (FY27) per month instead of ₹130; the engine cannot pick by phase, so ₹130 is used.",
     "Rounding in the tables: FY26 0–100 prints a total of 5.74 but EC 4.28 + wheeling 1.47 = 5.75; FY27 301–500 prints 16.64 but 15.03 + 1.60 = 16.63. The sum of the two billed components is used.",
     "Electricity duty and tax on sale of electricity (Maharashtra state levies) are not in the orders: not included.",
     "Smart-meter ToD rebate for residential solar hours 09:00–17:00 (₹0.80/unit FY26, ₹0.85/unit FY27; review order Table 8) not modelled.",

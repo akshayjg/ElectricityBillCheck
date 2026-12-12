@@ -20,12 +20,17 @@ export type DomesticTariff = {
     perConnection?: Step<number>; // ₹/month by monthly units
     perKw?: Step<number>; // ₹/kW/month by monthly units
     perKwByLoad?: [upToKw: number | null, rupees: number][]; // ₹/kW/month, rate chosen by the (rounded) sanctioned load
-    kwRounding?: "exact" | "ceil" | "ceilHalf" | "round"; // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW; round = nearest kW
+    perConnectionByLoad?: [upToKw: number | null, rupees: number][]; // ₹/month, chosen by the (rounded) sanctioned load
+    perConnectionByPhase?: { single: number; three: number }; // ₹/month
+    // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW; round = nearest kW; roundQuarter = nearest 0.25 kW
+    kwRounding?: "exact" | "ceil" | "ceilHalf" | "round" | "roundQuarter";
     minKw?: number;
   };
   customer?: Step<number>; // ₹/month (customer charge, meter rent…) by monthly units
   duty?: { kind: "pctEnergy" | "pctEnergyFixed" | "perUnit"; value: number }; // % or ₹/unit
   roundTotal?: boolean; // the bill is rounded to the nearest rupee
+  /** Regulatory or other surcharges that aren't electricity duty. */
+  surcharge?: { pctEnergyFixed?: number; perUnit?: Step<number> };
 };
 
 export type Scheme =
@@ -47,13 +52,14 @@ export type StateTariffFile = {
   notes: string[];
 };
 
-export type GenericInput = { billDate: string; units: number; months: 1 | 2; connectedLoadW: number; scheme: boolean };
+export type GenericInput = { billDate: string; units: number; months: 1 | 2; connectedLoadW: number; scheme: boolean; phase?: "1" | "3" };
 export type GenericResult = {
   provisional: boolean;
   energy: number;
   fixed: number;
   customer: number;
   duty: number;
+  surcharge: number;
   subsidy: number; // scheme relief already taken off the total
   total: number; // fuel/power-purchase surcharges are extra
 };
@@ -95,17 +101,23 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
   if (t.fixed?.kwRounding === "ceil") kw = Math.ceil(kw);
   if (t.fixed?.kwRounding === "ceilHalf") kw = Math.ceil(kw * 2) / 2;
   if (t.fixed?.kwRounding === "round") kw = Math.round(kw);
+  if (t.fixed?.kwRounding === "roundQuarter") kw = Math.round(kw * 4) / 4;
   kw = Math.max(kw, t.fixed?.minKw ?? 0);
   const fixed =
     (t.fixed?.perConnection ? paise(pick(t.fixed.perConnection, b.units, m)) * m : 0) +
     (t.fixed?.perKw ? Math.round(paise(pick(t.fixed.perKw, b.units, m)) * kw) * m : 0) +
-    (t.fixed?.perKwByLoad ? Math.round(paise(t.fixed.perKwByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * kw) * m : 0);
+    (t.fixed?.perKwByLoad ? Math.round(paise(t.fixed.perKwByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * kw) * m : 0) +
+    (t.fixed?.perConnectionByLoad ? paise(t.fixed.perConnectionByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * m : 0) +
+    (t.fixed?.perConnectionByPhase ? paise(b.phase === "3" ? t.fixed.perConnectionByPhase.three : t.fixed.perConnectionByPhase.single) * m : 0);
   const customer = t.customer ? paise(pick(t.customer, b.units, m)) * m : 0;
   const duty =
     !t.duty ? 0
     : t.duty.kind === "perUnit" ? b.units * paise(t.duty.value)
     : Math.round(((t.duty.kind === "pctEnergy" ? energy : energy + fixed) * t.duty.value) / 100);
-  const gross = energy + fixed + customer + duty;
+  const surcharge =
+    (t.surcharge?.pctEnergyFixed ? Math.round(((energy + fixed) * t.surcharge.pctEnergyFixed) / 100) : 0) +
+    (t.surcharge?.perUnit ? b.units * paise(pick(t.surcharge.perUnit, b.units, m)) : 0);
+  const gross = energy + fixed + customer + duty + surcharge;
 
   let subsidy = 0;
   const s = b.scheme ? f.scheme : undefined;
@@ -122,6 +134,7 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
     fixed: rupees(fixed),
     customer: rupees(customer),
     duty: rupees(duty),
+    surcharge: rupees(surcharge),
     subsidy: rupees(subsidy),
     total: t.roundTotal ? Math.round(rupees(gross - subsidy)) : rupees(gross - subsidy),
   };

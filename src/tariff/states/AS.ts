@@ -13,7 +13,7 @@ export const AS: StateTariffFile = {
       // Order Table 114 (p.210) / APDCL notice: rates after GoA targeted + tariff subsidy, which APDCL levies (Ch.10).
       // Telescopic: "First 120 kWh", "From 121–240", "Balance" (Ch.10 p.238).
       groups: [{ maxUnits: null, slabs: [[120, 4.25], [240, 6.3], [300, 7.2], [500, 7.4], [null, 8.19]] }],
-      fixed: { perKw: [[null, 70]] }, // Ch.10 p.238: Rs 70/kW/month
+      fixed: { perKw: [[null, 70]], kwRounding: "round" }, // Ch.10 p.238: Rs 70/kW/month, load to the nearest kW
     },
   ],
   sources: [
@@ -22,7 +22,6 @@ export const AS: StateTariffFile = {
   ],
   gaps: [
     "Rates are the effective tariff after Govt. of Assam subsidy (letter PEL.590525/606, 20.12.2025). Without the subsidy the full-cost tariff applies: 5.99 (0–120), 7.29 (121–240), 8.19 (balance).",
-    "Fixed-charge load rounding: order rounds connected load to the nearest kW (>0.5 up, <0.5 down); engine uses the exact load. Exactly x.5 kW not settled by the order.",
     "Electricity duty: order says tariff excludes taxes/duties (Ch.10 (c)); rate not in a document read, not included.",
     "Optional ToD for Domestic A (solar hours 09–17 at 80%, peak 17–22 at 120%) not modelled.",
     "Load ≥5 kW is Domestic B (6.75/6.95/7.74 effective) and ≤0.5 kW is Jeevan Dhara (3.35 effective, Rs 40/connection); not modelled.",

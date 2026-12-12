@@ -9,19 +9,19 @@ const at = (units: number, more: { billDate?: string; connectedLoadW?: number; m
 
 test("200 units / 2 months, 2 kW: all at 2.90", () => {
   // energy 200 × 2.90 = 580; fixed 35 × 2 kW × 2 = 140; surcharge 10% × 720 = 72
-  expect(at(200)).toMatchObject({ energy: 580, fixed: 140, duty: 72, total: 792 });
+  expect(at(200)).toMatchObject({ energy: 580, fixed: 140, surcharge: 72, total: 792 });
 });
 
 test("201 units: first unit at 4.20", () => {
   // energy 580 + 4.20 = 584.20; surcharge 10% × 724.20 = 72.42
-  expect(at(201)).toMatchObject({ energy: 584.2, duty: 72.42, total: 796.62 });
+  expect(at(201)).toMatchObject({ energy: 584.2, surcharge: 72.42, total: 796.62 });
 });
 
 test("800 / 801 units: top slab 7.90 starts above 800", () => {
   // 580 + 200 × 4.20 + 200 × 6.20 + 200 × 7.70 = 580 + 840 + 1240 + 1540 = 4200; (4200 + 140) × 1.1
   expect(at(800)).toMatchObject({ energy: 4200, total: 4774 });
   // 4200 + 7.90 = 4207.90; surcharge 434.79
-  expect(at(801)).toMatchObject({ energy: 4207.9, duty: 434.79, total: 4782.69 });
+  expect(at(801)).toMatchObject({ energy: 4207.9, surcharge: 434.79, total: 4782.69 });
 });
 
 test("1000 units: every slab", () => {

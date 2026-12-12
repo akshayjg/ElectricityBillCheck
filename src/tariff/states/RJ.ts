@@ -11,6 +11,7 @@ const rates: Omit<DomesticTariff, "effectiveFrom" | "effectiveTo"> = {
     { maxUnits: null, slabs: [[50, 4.75], [150, 6.0], [500, 7.0], [null, 7.5]] },
   ],
   fixed: { perConnection: [[150, 150], [300, 300], [500, 500], [null, 800]] }, // ₹/connection/month
+  surcharge: { perUnit: [[100, 0.7], [null, 1.0]] }, // Regulatory Surcharge (FY 2026-27 order p.339); includes FPPAS
 };
 
 export const RJ: StateTariffFile = {
@@ -37,7 +38,6 @@ export const RJ: StateTariffFile = {
     },
   ],
   gaps: [
-    "Regulatory Surcharge (FY 2026-27 order p.339): ₹0.70/unit for homes using ≤100 units/month, ₹1.00/unit otherwise, and it includes FPPAS. The engine can't express a per-unit rate that depends on units, so it is left out.",
     "Electricity duty and urban cess are not in the orders: not included.",
     "Mukhyamantri Nishulk Bijli Yojana (free units for registered homes) is mentioned in the orders only as a DISCOM submission; its rules are not in an official document read, so no scheme is modelled.",
     "Some consumers are billed every two months (FY 2026-27 order §3.256) but the orders don't say which; monthly assumed, two-month bills double the limits.",
