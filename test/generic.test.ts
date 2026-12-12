@@ -168,6 +168,20 @@ describe("load-based fixed charges and rounding", () => {
     expect(computeGeneric(t, { billDate: "2025-06-01", units: 50, months: 1, connectedLoadW: 0, scheme: false, phase: "3" }).total).toBe(200);
     expect(computeGeneric(t, { billDate: "2025-06-01", units: 10, months: 2, connectedLoadW: 0, scheme: false }).total).toBe(200); // 2 months
   });
+  test("energy groups chosen by sanctioned load (load bands), else the default groups", () => {
+    const t = f({
+      groups: [{ maxUnits: null, slabs: [[300, 4.25], [null, 7.05]] }],
+      groupsByLoad: [
+        [2, [{ maxUnits: null, slabs: [[300, 3.85], [null, 7.05]] }]],
+        [7, [{ maxUnits: null, slabs: [[300, 4.25], [null, 7.05]] }]],
+        [20, [{ maxUnits: null, slabs: [[300, 5.0], [null, 7.05]] }]],
+      ],
+    });
+    expect(run(t, 2000, 100).energy).toBe(385);
+    expect(run(t, 2100, 100).energy).toBe(425);
+    expect(run(t, 7500, 301).energy).toBe(1507.05);
+    expect(run(t, 25000, 100).energy).toBe(425); // no band matches above 20 kW: default groups
+  });
   test("load rounded to the nearest quarter kW", () => {
     const t = f({ fixed: { perKw: [[null, 100]], kwRounding: "roundQuarter" } });
     expect(run(t, 2100).fixed).toBe(200); // 2.1 → 2.0

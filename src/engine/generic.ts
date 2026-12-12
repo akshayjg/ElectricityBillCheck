@@ -16,6 +16,8 @@ export type DomesticTariff = {
   effectiveFrom: string; // ISO date, inclusive
   effectiveTo: string; // ISO date, inclusive
   groups: Group[];
+  /** Energy groups that depend on sanctioned load: the first band whose upToKw ≥ the load replaces `groups`. */
+  groupsByLoad?: [upToKw: number | null, groups: Group[]][];
   fixed?: {
     perConnection?: Step<number>; // ₹/month by monthly units
     perKw?: Step<number>; // ₹/kW/month by monthly units
@@ -80,9 +82,14 @@ export function periodFor(f: StateTariffFile, date: string): { t: DomesticTariff
   return { t, provisional: false };
 }
 
+/** The energy groups for this load: a matching load band, else the default groups. */
+function groupsFor(t: DomesticTariff, kw: number): Group[] {
+  return t.groupsByLoad?.find(([upTo]) => upTo === null || kw <= upTo)?.[1] ?? t.groups;
+}
+
 /** Energy charge in paise for `units` (monthly limits × months), using the group the total falls in. */
-function energyPaise(t: DomesticTariff, units: number, months: number, cap = units): number {
-  const g = t.groups.find((x) => x.maxUnits === null || units <= x.maxUnits * months)!;
+function energyPaise(t: DomesticTariff, units: number, months: number, cap = units, kw = 0): number {
+  const g = groupsFor(t, kw).find((x) => x.maxUnits === null || units <= x.maxUnits * months)!;
   let left = Math.min(units, cap), prev = 0, sum = 0;
   for (const [upTo, rate] of g.slabs) {
     if (left <= 0) break;
@@ -110,7 +117,8 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
   const { t, provisional } = periodFor(f, b.billDate);
   const m = b.months;
 
-  const energy = energyPaise(t, b.units, m);
+  const loadKw = b.connectedLoadW / 1000;
+  const energy = energyPaise(t, b.units, m, b.units, loadKw);
   let kw = b.connectedLoadW / 1000;
   if (t.fixed?.kwRounding === "ceil") kw = Math.ceil(kw);
   if (t.fixed?.kwRounding === "ceilHalf") kw = Math.ceil(kw * 2) / 2;
@@ -142,7 +150,7 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
   let subsidy = 0;
   const s = b.scheme ? f.scheme : undefined;
   if (s?.kind === "zeroBillUpTo" && b.units <= s.units * m) subsidy = gross;
-  if (s?.kind === "freeFirstUnits") subsidy = energyPaise(t, b.units, m, s.units * m);
+  if (s?.kind === "freeFirstUnits") subsidy = energyPaise(t, b.units, m, s.units * m, loadKw);
   if (s?.kind === "cappedSubsidy") {
     if (b.units <= s.freeUpTo * m) subsidy = gross;
     else if (b.units <= s.halfUpTo * m) subsidy = Math.min(Math.round(gross / 2), paise(s.cap) * m);
