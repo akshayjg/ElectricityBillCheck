@@ -34,3 +34,11 @@ test("tariff confirmed to 31.12.2025; later bills provisional; before Oct 2021 u
   expect(at(200, { billDate: "2026-12-11" })).toMatchObject({ provisional: true, total: 713 });
   expect(() => at(200, { billDate: "2021-09-01" })).toThrow(/no tariff/i);
 });
+
+test("Delhi subsidy: whole bill free up to 200 units; up to ₹800 off for 201–400; nothing above 400", () => {
+  const r = (units: number, scheme: boolean) =>
+    computeGeneric(DL, { billDate: "2025-08-01", units, months: 1, connectedLoadW: 2000, scheme });
+  expect(r(200, true).total).toBe(0);
+  expect(r(300, true).total).toBe(Math.max(0, r(300, false).total - 800));
+  expect(r(401, true).total).toBe(r(401, false).total);
+});

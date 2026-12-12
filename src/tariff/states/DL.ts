@@ -21,7 +21,14 @@ export const DL: StateTariffFile = {
       surcharge: { pctEnergyFixed: 15 },
     },
   ],
+  // GNCTD subsidy as applied by the discoms (BSES FAQ, Billing item 15): entire bill free up to 200 units/month;
+  // up to ₹800/month off the total bill for 201–400 units; nothing above 400. Limits are pro-rated by days billed.
+  scheme: { kind: "cappedSubsidy", freeUpTo: 200, bandUpTo: 400, share: 1, cap: 800, name: "Delhi power subsidy" },
   sources: [
+    {
+      title: "BSES Rajdhani FAQ, Billing item 15: GNCTD subsidy (order F.11(111)/2012/Power/Vol-III/1417-1427 dated 20.04.2020, extended yearly)",
+      url: "https://www.bsesdelhi.com/web/brpl/faq",
+    },
     {
       title: "DERC Tariff Order FY 2021-22, BSES Rajdhani Power Ltd (Tariff Schedule common to BRPL/BYPL/TPDDL)",
       url: "https://www.derc.gov.in/sites/default/files/BRPL%20%20FY%202021-22.pdf",
@@ -36,7 +43,8 @@ export const DL: StateTariffFile = {
   ],
   gaps: [
     "No DERC tariff order after FY 2021-22: tariffs confirmed unchanged only up to 31.12.2025 (true-up preface); later dates are provisional.",
-    "GNCTD free-power subsidy (0–200 units free; 201–400 units 50% up to ₹800/month, opt-in) is reported but was not confirmed from an official document read: not included.",
+    "Delhi subsidy: the discom FAQ quotes the 2020 order; the yearly extension orders for FY 2025-26 and 2026-27 were not read (the subsidy was extended for 2025-26 by the Cabinet; from 2026 Aadhaar linking is required). Households must not have opted out.",
+    "Delhi subsidy limits are pro-rated by the days in the billing period (6.67 units/day in a 30-day month); the app scales them by whole months.",
     "Effective date of the FY 2021-22 schedule not found in the extracted text; 01.10.2021 assumed (order dated 30.09.2021). Rates were not hiked from FY 2020-21 (§2.438).",
     "Fixed charge assumed on exact sanctioned kW (no rounding rule stated).",
     "The 8% and 7% surcharges are as stated in the FY 2021-22 schedule; any later DERC change to them was not checked.",
