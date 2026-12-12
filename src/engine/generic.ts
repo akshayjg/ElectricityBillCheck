@@ -30,6 +30,8 @@ export type DomesticTariff = {
   customer?: Step<number>; // ₹/month (customer charge, meter rent…) by monthly units
   duty?: { kind: "pctEnergy" | "pctEnergyFixed" | "perUnit"; value: number }; // % or ₹/unit
   roundTotal?: boolean; // the bill is rounded to the nearest rupee
+  /** Monthly minimum for energy + fixed + customer charges, by phase (duty and surcharges come on top). */
+  minimum?: { single: number; three: number };
   /** Regulatory or other surcharges that aren't electricity duty. */
   surcharge?: { pctEnergyFixed?: number; perUnit?: Step<number> };
 };
@@ -122,7 +124,12 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
     (t.fixed?.perKwTiered ? tieredKwPaise(t.fixed.perKwTiered, kw) * m : 0) +
     (t.fixed?.perConnectionByLoad ? paise(t.fixed.perConnectionByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * m : 0) +
     (t.fixed?.perConnectionByPhase ? paise(b.phase === "3" ? t.fixed.perConnectionByPhase.three : t.fixed.perConnectionByPhase.single) * m : 0);
-  const customer = t.customer ? paise(pick(t.customer, b.units, m)) * m : 0;
+  let customer = t.customer ? paise(pick(t.customer, b.units, m)) * m : 0;
+  if (t.minimum) {
+    const floor = paise(b.phase === "3" ? t.minimum.three : t.minimum.single) * m;
+    // shortcut: the shortfall is added to the customer line; bills may print it as "minimum charge"
+    if (energy + fixed + customer < floor) customer += floor - (energy + fixed + customer);
+  }
   const duty =
     !t.duty ? 0
     : t.duty.kind === "perUnit" ? b.units * paise(t.duty.value)

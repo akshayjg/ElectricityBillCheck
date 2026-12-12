@@ -161,6 +161,13 @@ describe("load-based fixed charges and rounding", () => {
     expect(run(t, 7000).fixed).toBe(160); // 5 × 20 + 2 × 30
     expect(run(t, 12000).fixed).toBe(350); // 100 + 150 + 2 × 50
   });
+  test("a monthly minimum charge lifts small bills (by phase)", () => {
+    const t = f({ minimum: { single: 100, three: 200 } });
+    expect(run(t, 0, 10).total).toBe(100); // energy 30 < 100
+    expect(run(t, 0, 50).total).toBe(150); // above the minimum: unchanged
+    expect(computeGeneric(t, { billDate: "2025-06-01", units: 50, months: 1, connectedLoadW: 0, scheme: false, phase: "3" }).total).toBe(200);
+    expect(computeGeneric(t, { billDate: "2025-06-01", units: 10, months: 2, connectedLoadW: 0, scheme: false }).total).toBe(200); // 2 months
+  });
   test("load rounded to the nearest quarter kW", () => {
     const t = f({ fixed: { perKw: [[null, 100]], kwRounding: "roundQuarter" } });
     expect(run(t, 2100).fixed).toBe(200); // 2.1 → 2.0
