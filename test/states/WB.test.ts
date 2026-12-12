@@ -32,3 +32,9 @@ test("no 2026-27 order: later bills provisional on 2025-26 rates", () => {
   expect(at(100, { billDate: "2026-12-11" })).toMatchObject({ provisional: true, total: 650.74 });
   expect(() => at(100, { billDate: "2025-03-31" })).toThrow(/no tariff/i);
 });
+
+test("WBSEDCL bills quarterly: the order's quarterly slabs (102 / 78 / 120 / 300 / 300 kWh) apply to a 3-month bill", () => {
+  const r = computeGeneric(WB, { billDate: "2025-08-01", units: 180, months: 3, connectedLoadW: 1000, scheme: false });
+  expect(r.energy).toBe(102 * 5.04 + 78 * 6.33); // first two quarterly slabs
+  expect(r.fixed).toBe(90); // ₹30/kVA/month × 3 months
+});

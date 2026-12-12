@@ -7,7 +7,7 @@ export const WB: StateTariffFile = {
   state: "WB",
   discom: "WBSEDCL",
   regulator: "WBERC",
-  billingMonths: 1,
+  billingMonths: 3, // WBSEDCL bills domestic consumers quarterly; the engine multiplies the monthly limits by 3
   periods: [
     {
       effectiveFrom: "2025-04-01", // §3.3.6: from 1st April 2025 "till further order"
@@ -27,7 +27,6 @@ export const WB: StateTariffFile = {
   ],
   gaps: [
     "No WBERC tariff order for WBSEDCL for 2026-27 was found on wberc.gov.in (checked 12.12.2026); the 2025-26 tariff continues 'till further order' (§3.3.6), so later bills show as provisional.",
-    "WBSEDCL normally bills domestic consumers quarterly on quarterly slabs (three times the monthly limits here). The calculator handles only 1- or 2-month bills, so a quarterly bill cannot be computed directly; the monthly figures equal one third of a quarterly bill with the same per-month use.",
     "Fixed charge is per kVA of contract demand; the calculator uses the connected load in kW as kVA, with no rounding. How part-kVA is billed is not stated in the order.",
     "Electricity duty is extra (§3.3.11) and its rate is not in the order: not included.",
     "Rebates and other conditions carry over from the 2024-25 tariff order (§3.3.5), which was not read: not modelled.",
