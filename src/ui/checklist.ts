@@ -1,5 +1,5 @@
 import { activeBoard, linesFor } from "../boards";
-import { DRAINS, orderDrains, type DrainCard } from "../content/drains";
+import { DRAINS, cardText, orderDrains, type DrainCard } from "../content/drains";
 import { ALWAYS_ON_HIGH_W } from "../engine/blink";
 import { project } from "../engine/projection";
 import { formatRupees } from "../i18n/index";
@@ -30,9 +30,9 @@ function card(ctx: AppContext, d: DrainCard) {
   const { t, store, lang } = ctx;
   const mark = store.checklist[d.id];
   const el = h("section", { class: mark === "problem" ? "card warn" : "card", "data-card": d.id },
-    h("h3", {}, d.name[lang], " ", d.needsElectrician ? h("span", { class: "badge" }, t("check.electrician")) : null),
-    h("p", {}, d.why[lang]),
-    h("p", {}, h("strong", {}, t("check.how")), " ", d.check[lang]),
+    h("h3", {}, cardText(d, "name", lang), " ", d.needsElectrician ? h("span", { class: "badge" }, t("check.electrician")) : null),
+    h("p", {}, cardText(d, "why", lang)),
+    h("p", {}, h("strong", {}, t("check.how")), " ", cardText(d, "check", lang)),
   );
   if (d.unitsPerDay[1] > 0) {
     el.append(h("p", { class: "muted" }, t("check.typical", { min: d.unitsPerDay[0], max: d.unitsPerDay[1] }), d.reviewed ? "" : ` ${t("check.beingChecked")}`));
@@ -44,7 +44,7 @@ function card(ctx: AppContext, d: DrainCard) {
     if (impact?.underLine) el.append(h("p", { class: "label" }, t("check.underLine", { n: impact.underLine })));
   }
   el.append(
-    h("p", {}, h("strong", {}, t("check.fix")), " ", d.fix[lang]),
+    h("p", {}, h("strong", {}, t("check.fix")), " ", cardText(d, "fix", lang)),
     h("div", { class: "row" }, ...MARKS.map((m) =>
       h("button", {
         class: m === mark ? "small-btn on" : "small-btn",

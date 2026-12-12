@@ -1,4 +1,4 @@
-import type { T } from "../i18n/index";
+import type { Lang, T } from "../i18n/index";
 import type { Store } from "../store";
 
 export type AppContext = {
@@ -6,7 +6,7 @@ export type AppContext = {
   /** Persists and re-renders; false (with a message shown) if the phone's storage is full. */
   save(next: Store): boolean;
   t: T;
-  lang: "ml" | "en";
+  lang: Lang;
   go(route: string): void;
   storage: Storage;
 };

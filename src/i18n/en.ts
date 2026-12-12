@@ -1,7 +1,7 @@
 // English strings (default language). Keep keys identical to ml.ts.
 export const en: Record<string, string> = {
   "app.title": "Electricity Detective",
-  "lang.toggle": "മലയാളം",
+  "lang.label": "Language",
   "nav.home": "Home",
   "nav.blink": "Measure",
   "nav.checklist": "Checks",

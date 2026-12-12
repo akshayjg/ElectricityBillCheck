@@ -27,7 +27,7 @@ test("English by default; the toggle switches to Malayalam and is remembered aft
   const root = document.createElement("div");
   mount(root, st);
   expect(root.querySelector("h1")!.textContent).toBe("Electricity Detective");
-  click(root, "[data-action=lang]");
+  fill(root, { lang: "ml" });
   expect(root.querySelector("h1")!.textContent).toBe("വൈദ്യുതി ഡിറ്റക്ടീവ്");
   fill(root, { reading: "10000", date: "2026-10-01" });
   click(root, "[data-action=save-setup]");
@@ -100,4 +100,17 @@ test("West Bengal defaults to three-monthly bills", () => {
   mount(root, fakeStorage());
   fill(root, { state: "WB" });
   expect(root.querySelector<HTMLSelectElement>("[name=months]")!.value).toBe("3");
+});
+
+test("the language picker lists all languages and switches the app, right-to-left for Urdu", () => {
+  const root = document.createElement("div");
+  mount(root, fakeStorage());
+  const picker = root.querySelector<HTMLSelectElement>("select[data-action=lang]")!;
+  expect(picker.options).toHaveLength(23);
+  fill(root, { lang: "ml" });
+  expect(root.querySelector("h1")!.textContent).toBe("വൈദ്യുതി ഡിറ്റക്ടീവ്");
+  fill(root, { lang: "ur" });
+  expect(document.documentElement.dir).toBe("rtl");
+  fill(root, { lang: "en" });
+  expect(document.documentElement.dir).toBe("ltr");
 });

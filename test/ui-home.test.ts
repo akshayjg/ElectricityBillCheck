@@ -137,7 +137,7 @@ test("the chart keeps visible bars with 60 readings in one bill", () => {
 test("switching language keeps what you've typed", () => {
   const { root } = renderHome(storeWith([["2026-10-21", 10200]]));
   fill(root, { kwh: "10333" });
-  click(root, "[data-action=lang]");
+  fill(root, { lang: "ml" });
   expect(root.querySelector<HTMLInputElement>("[name=kwh]")!.value).toBe("10333");
 });
 

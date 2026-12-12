@@ -1,5 +1,5 @@
 import { activeBoard } from "../boards";
-import { APPLIANCE_DEFAULTS } from "../content/drains";
+import { APPLIANCE_DEFAULTS, applianceName } from "../content/drains";
 import { alwaysOnEstimate, applianceWatts, slowLoadCeiling, wattsFromTaps } from "../engine/blink";
 import { today } from "../engine/dates";
 import { project } from "../engine/projection";
@@ -185,7 +185,7 @@ function nameForm(ctx: AppContext, off: number, on: number) {
   const watts = applianceWatts(off, on);
   const pick = h("select", { name: "appliance" },
     h("option", { value: "" }, t("blink.pick")),
-    ...APPLIANCE_DEFAULTS.map((a) => h("option", { value: a.name[ctx.lang] }, `${a.name[ctx.lang]} (~${a.watts} W)`)));
+    ...APPLIANCE_DEFAULTS.map((a) => h("option", { value: applianceName(a, ctx.lang) }, `${applianceName(a, ctx.lang)} (~${a.watts} W)`)));
   const custom = h("input", { name: "customName", autocomplete: "off" });
   const hours = h("input", { name: "hours", type: "number", inputmode: "decimal", min: "0", max: "24", step: "0.5" });
   const alert = h("p", { role: "alert", class: "alert" });

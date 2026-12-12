@@ -2,6 +2,7 @@
 // ranges are placeholders awaiting an electrician's review (`reviewed: false` shows "being checked").
 // Checks may only ask people to switch appliances, plugs and the main switch.
 import type { BoardId } from "../boards";
+import type { Lang } from "../i18n/languages";
 
 export type Text = { ml: string; en: string };
 export type DrainCard = {
@@ -226,6 +227,28 @@ export const APPLIANCE_DEFAULTS: { id: string; name: Text; watts: number }[] = [
   { id: "tube", name: { en: "Old tube light", ml: "പഴയ ട്യൂബ് ലൈറ്റ്" }, watts: 50 },
   { id: "led", name: { en: "LED bulb", ml: "LED ബൾബ്" }, watts: 9 },
 ];
+
+type CardText = Partial<Record<"name" | "why" | "check" | "fix", string>>;
+type ContentTranslation = { cards: Record<string, CardText>; appliances: Record<string, string> };
+// Every src/content/i18n/<code>.ts file (default export) adds that language's card and appliance text.
+const CONTENT = Object.fromEntries(
+  Object.entries(import.meta.glob<{ default: ContentTranslation }>("./i18n/*.ts", { eager: true })).map(([p, m]) => [
+    p.slice("./i18n/".length, -3),
+    m.default,
+  ]),
+) as Partial<Record<Lang, ContentTranslation>>;
+
+/** A card's text in this language, else English. */
+export function cardText(card: DrainCard, field: "name" | "why" | "check" | "fix", lang: Lang): string {
+  if (lang === "en" || lang === "ml") return card[field][lang];
+  return CONTENT[lang]?.cards[card.id]?.[field] ?? card[field].en;
+}
+
+/** An appliance's name in this language, else English. */
+export function applianceName(a: { id: string; name: Text }, lang: Lang): string {
+  if (lang === "en" || lang === "ml") return a.name[lang];
+  return CONTENT[lang]?.appliances[a.id] ?? a.name.en;
+}
 
 /** Always-on causes first when the always-on test was high; within a group, biggest possible waste first. */
 export function orderDrains(cards: DrainCard[], alwaysOnHigh: boolean): DrainCard[] {

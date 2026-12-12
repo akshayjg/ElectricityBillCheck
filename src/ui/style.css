@@ -24,8 +24,8 @@ body { margin: 0; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   padding: 0.75rem 1rem; background: var(--green); color: #fff; position: sticky; top: 0; z-index: 2; }
 .top h1 { font-size: 1.15rem; margin: 0; }
-.lang { background: #fff; color: var(--green); border: 0; border-radius: 999px; padding: 0.35rem 0.9rem;
-  font: inherit; font-size: 0.9rem; font-weight: 600; min-height: 2.5rem; }
+.lang { background: #fff; color: var(--green); border: 0; border-radius: 999px; padding: 0.35rem 0.6rem;
+  font: inherit; font-size: 0.9rem; font-weight: 600; min-height: 2.5rem; width: auto; max-width: 45%; }
 
 main { padding: 0.75rem; display: grid; gap: 0.75rem; }
 
@@ -34,8 +34,8 @@ main { padding: 0.75rem; display: grid; gap: 0.75rem; }
 .card h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
 .card h3 { font-size: 1rem; margin: 0.75rem 0 0.25rem; }
 .card p { margin: 0.4rem 0; }
-.card.warn { background: var(--warn-soft); border-left: 5px solid var(--warn); }
-.card.good { background: var(--green-soft); border-left: 5px solid var(--green); }
+.card.warn { background: var(--warn-soft); border-inline-start: 5px solid var(--warn); }
+.card.good { background: var(--green-soft); border-inline-start: 5px solid var(--green); }
 .muted, small { color: var(--muted); }
 .big-number { font-size: 2rem; font-weight: 700; line-height: 1.2; }
 .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
@@ -77,10 +77,10 @@ button { font: inherit; cursor: pointer; }
 /* lists */
 ul.plain { list-style: none; padding: 0; margin: 0; }
 ul.plain li { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
-ol.steps { padding-left: 1.25rem; }
+ol.steps { padding-inline-start: 1.25rem; }
 ol.steps li { margin: 0.4rem 0; }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-td, th { text-align: left; padding: 0.35rem 0.25rem; border-bottom: 1px solid var(--line); }
+td, th { text-align: start; padding: 0.35rem 0.25rem; border-bottom: 1px solid var(--line); }
 
 /* bottom nav */
 nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center;

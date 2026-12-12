@@ -1,5 +1,6 @@
 // Everything tariff-specific hangs off a board. A board without `estimate` runs units-only (no rupees, no line).
 import { today } from "./engine/dates";
+import type { Lang } from "./i18n/languages";
 import { computeBill } from "./engine/compute";
 import { computeGeneric, linesForTariff, type BillMonths, type Scheme } from "./engine/generic";
 import { STATE_TARIFFS, VERIFIED_STATES } from "./tariff/states/index";
@@ -13,7 +14,7 @@ export type Setup = {
   connectedLoadW: number;
   bpl: boolean;
   impPerKwh?: number;
-  lang: "ml" | "en";
+  lang: Lang;
   state?: string; // STATES code; absent in data saved before states were added
   lineMonthly?: number; // the household's own limit (e.g. a free-units scheme), used where the board has no lines
   scheme?: boolean; // registered for the state's free-power scheme

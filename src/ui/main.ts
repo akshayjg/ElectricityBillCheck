@@ -1,6 +1,6 @@
 import "@fontsource/noto-sans-malayalam";
 import "./style.css";
-import { makeT, type Lang } from "../i18n/index";
+import { LANGUAGES, dirOf, isLang, makeT, type Lang } from "../i18n/index";
 import { load, save, type Store } from "../store";
 import type { AppContext, Screen } from "./context";
 import { h } from "./dom";
@@ -65,18 +65,19 @@ export function mount(root: HTMLElement, storage: Storage): void {
 
     root.replaceChildren();
     document.documentElement.lang = lang;
-    const toggle = () => {
+    document.documentElement.dir = dirOf(lang);
+    const choose = (next: Lang) => {
       const typed = keepTyped(root);
-      lang = lang === "en" ? "ml" : "en";
+      lang = next;
       if (store.setup) ctx.save({ ...store, setup: { ...store.setup, lang } });
       else render();
       typed();
     };
-    root.append(
-      h("header", { class: "top" },
-        h("h1", {}, t("app.title")),
-        h("button", { class: "lang", "data-action": "lang", lang: lang === "en" ? "ml" : "en", onclick: toggle }, t("lang.toggle"))),
-    );
+    const picker = h("select", { class: "lang", name: "lang", "data-action": "lang", "aria-label": t("lang.label") },
+      ...LANGUAGES.map((l) => h("option", { value: l.code, lang: l.code, selected: l.code === lang }, l.name)));
+    picker.value = lang;
+    picker.addEventListener("change", () => isLang(picker.value) && choose(picker.value));
+    root.append(h("header", { class: "top" }, h("h1", {}, t("app.title")), picker));
     if (notice) root.append(h("p", { role: "alert", class: "alert banner" }, notice));
     const main = h("main", {});
     root.append(main);

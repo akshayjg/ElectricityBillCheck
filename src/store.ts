@@ -1,5 +1,6 @@
 // Everything the app remembers, kept in localStorage on this phone only.
 import { isKnownBoard, type Setup } from "./boards";
+import { isLang } from "./i18n/languages-check";
 import { addDays, daysBetween } from "./engine/dates";
 import type { Cycle, Reading } from "./engine/projection";
 
@@ -28,7 +29,7 @@ function isSetup(x: unknown): boolean {
   const s = x as Setup;
   return !!s && typeof s === "object" && isKnownBoard(s.board) &&
     (s.months === 1 || s.months === 2 || s.months === 3) && (s.phase === "1" || s.phase === "3") &&
-    isNum(s.connectedLoadW) && typeof s.bpl === "boolean" && (s.lang === "en" || s.lang === "ml");
+    isNum(s.connectedLoadW) && typeof s.bpl === "boolean" && isLang(s.lang);
 }
 
 function isCycle(x: unknown): boolean {

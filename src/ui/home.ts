@@ -1,5 +1,5 @@
 import { activeBoard, linesFor } from "../boards";
-import { APPLIANCE_DEFAULTS } from "../content/drains";
+import { APPLIANCE_DEFAULTS, applianceName } from "../content/drains";
 import { daysBetween, today } from "../engine/dates";
 import { detectJump, hoursLess, lineFor, project, type Cycle } from "../engine/projection";
 import { formatRupees } from "../i18n/index";
@@ -10,7 +10,7 @@ import { field, h } from "./dom";
 import { needsBackup } from "./history";
 
 const fmtDate = (d: string, lang: string) =>
-  new Date(`${d}T00:00:00`).toLocaleDateString(lang === "ml" ? "ml-IN" : "en-IN", { day: "numeric", month: "short" });
+  new Date(`${d}T00:00:00`).toLocaleDateString(`${lang}-IN`, { day: "numeric", month: "short" });
 
 export const renderHome: Screen = (root, ctx) => {
   const { t, store } = ctx;
@@ -134,7 +134,7 @@ function hoursAppliance(ctx: AppContext, savePerDay: number): { name: string; wa
   const measured = [...ctx.store.appliances].sort((x, y) => y.watts - x.watts).find((a) => fits(a.watts));
   if (measured) return measured;
   const ac = APPLIANCE_DEFAULTS.find((a) => a.id === "ac15")!;
-  return fits(ac.watts) ? { name: ac.name[ctx.lang], watts: ac.watts } : undefined;
+  return fits(ac.watts) ? { name: applianceName(ac, ctx.lang), watts: ac.watts } : undefined;
 }
 
 /** Start the next bill from a new bill's reading, or from a replaced meter's reading. */
