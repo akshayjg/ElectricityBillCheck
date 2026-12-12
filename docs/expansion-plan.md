@@ -95,11 +95,6 @@ Start with **Stage A** (all states, units only, with a "set your own line" optio
 - **One engine for every state:** `src/engine/generic.ts`, driven by data files in `src/tariff/states/<CODE>.ts`. It reproduces Kerala's 1,050-row ready reckoner and Telangana's calculator exactly.
 - **35 tariff files from official regulator orders** (all states and UTs except Kerala, which keeps its own tested calculator). Each file has hand-worked tests citing the order, a `sources` list (official URLs; PDF text extracts in `docs/source/<CODE>/`), and a `gaps` list of what the order didn't settle (usually electricity duty and fuel surcharge).
 - **Live:** Kerala only. Every other state runs **units-only** until real bills confirm its figures. `VERIFIED_STATES` in `src/tariff/states/index.ts` lists the states that are switched on; see `docs/verifying-a-state.md`. Open the app with `?preview` to see unverified figures for checking.
-- **Free-power schemes modelled** (where an official document confirmed them): Telangana Gruha Jyothi (200), Punjab (300/month), Bihar (125). Others (Delhi, Karnataka, Jharkhand, Andhra Pradesh SC/ST, Chhattisgarh) are listed as gaps.
-- **Known limits:**
-  - quarterly bills (West Bengal);
-  - energy rates that depend on load (Punjab);
-  - per-kW minimum charges (Nagaland);
-  - category limits by load (Haryana Category I);
-  - Delhi's last tariff order is 2021, still in force;
-  - Nagaland and West Bengal have no 2026-27 order found, so their figures show as provisional.
+- **Free-power schemes modelled** (official sources): Telangana Gruha Jyothi (200), Punjab (300/month), Bihar (125), Delhi (free to 200, up to ₹800 off to 400), Karnataka Gruha Jyothi (each household's own allowance). Jharkhand's 200 units, Andhra Pradesh SC/ST and Chhattisgarh remain unconfirmed (gaps).
+- **Fixed (12 Dec 2026):** quarterly bills (West Bengal), energy rates and fixed charges by load band (Punjab, Haryana Categories I–III), per-kW minimum charge (Nagaland).
+- **Still not modelled:** rebates (prompt payment, prepaid, digital), time-of-day pricing for large homes, kVAh billing above 20 kW, BPL/lifeline categories. Delhi's last tariff order is 2021 (still in force). Nagaland and West Bengal have no 2026-27 order found, so their figures show as provisional.
