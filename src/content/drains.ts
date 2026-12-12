@@ -231,7 +231,7 @@ export const APPLIANCE_DEFAULTS: { id: string; name: Text; watts: number }[] = [
 type CardText = Partial<Record<"name" | "why" | "check" | "fix", string>>;
 type ContentTranslation = { cards: Record<string, CardText>; appliances: Record<string, string> };
 // Every src/content/i18n/<code>.ts file (default export) adds that language's card and appliance text.
-const CONTENT = Object.fromEntries(
+export const CONTENT_TRANSLATIONS = Object.fromEntries(
   Object.entries(import.meta.glob<{ default: ContentTranslation }>("./i18n/*.ts", { eager: true })).map(([p, m]) => [
     p.slice("./i18n/".length, -3),
     m.default,
@@ -241,13 +241,13 @@ const CONTENT = Object.fromEntries(
 /** A card's text in this language, else English. */
 export function cardText(card: DrainCard, field: "name" | "why" | "check" | "fix", lang: Lang): string {
   if (lang === "en" || lang === "ml") return card[field][lang];
-  return CONTENT[lang]?.cards[card.id]?.[field] ?? card[field].en;
+  return CONTENT_TRANSLATIONS[lang]?.cards[card.id]?.[field] ?? card[field].en;
 }
 
 /** An appliance's name in this language, else English. */
 export function applianceName(a: { id: string; name: Text }, lang: Lang): string {
   if (lang === "en" || lang === "ml") return a.name[lang];
-  return CONTENT[lang]?.appliances[a.id] ?? a.name.en;
+  return CONTENT_TRANSLATIONS[lang]?.appliances[a.id] ?? a.name.en;
 }
 
 /** Always-on causes first when the always-on test was high; within a group, biggest possible waste first. */

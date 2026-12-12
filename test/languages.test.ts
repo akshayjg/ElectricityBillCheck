@@ -37,3 +37,15 @@ test("drain cards and appliance names fall back to English when a language has n
   expect(cardText(card, "name", "ml")).toBe(card.name.ml);
   expect(applianceName(APPLIANCE_DEFAULTS[0], "en")).toBe("AC (1.5 ton)");
 });
+
+import { CONTENT_TRANSLATIONS } from "../src/content/drains";
+
+test("every content translation covers all drain cards (all four fields) and all appliances", () => {
+  for (const [code, c] of Object.entries(CONTENT_TRANSLATIONS)) {
+    expect(isLang(code), code).toBe(true);
+    for (const d of DRAINS) for (const f of ["name", "why", "check", "fix"] as const) {
+      expect(c!.cards[d.id]?.[f], `${code}: ${d.id}.${f}`).toBeTruthy();
+    }
+    for (const a of APPLIANCE_DEFAULTS) expect(c!.appliances[a.id], `${code}: appliance ${a.id}`).toBeTruthy();
+  }
+});
