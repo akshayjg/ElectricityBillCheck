@@ -1,6 +1,7 @@
 import { billingMonthsFor, boardFor, schemeFor, type Setup } from "../boards";
 import { STATES } from "../content/states";
 import { addDays, daysBetween, today } from "../engine/dates";
+import type { BillMonths } from "../engine/generic";
 import { parseReading, startCycle } from "../store";
 import type { Screen } from "./context";
 import { field, h, select } from "./dom";
@@ -23,7 +24,7 @@ export const renderSetup: Screen = (root, ctx) => {
   const limit = h("input", { name: "limit", type: "number", inputmode: "numeric", min: "1", value: s?.lineMonthly ? String(s.lineMonthly) : "" });
   const limitField = field(t("setup.limit"), limit, t("setup.limit.hint"));
   limitField.setAttribute("data-field", "limit");
-  const months = select("months", String(s?.months ?? 2), [["2", t("setup.months.2")], ["1", t("setup.months.1")]]);
+  const months = select("months", String(s?.months ?? 2), [["2", t("setup.months.2")], ["1", t("setup.months.1")], ["3", t("setup.months.3")]]);
   const scheme = h("input", { name: "scheme", type: "checkbox", checked: s?.scheme ?? false });
   const schemeText = h("span", {});
   const schemeField = h("label", { class: "check", "data-field": "scheme" }, scheme, schemeText);
@@ -53,7 +54,7 @@ export const renderSetup: Screen = (root, ctx) => {
       board: boardFor(state.value),
       state: state.value,
       ...(lineMonthly ? { lineMonthly } : {}),
-      months: Number(f("months")) as 1 | 2,
+      months: Number(f("months")) as BillMonths,
       phase: f("phase") as "1" | "3",
       connectedLoadW: loadW,
       bpl: bpl.checked,

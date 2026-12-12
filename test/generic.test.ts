@@ -193,6 +193,10 @@ describe("load-based fixed charges and rounding", () => {
     expect(run(t, 1500, 10).total).toBe(400); // 2 kW × 200; energy 30
     expect(run(t, 1000, 100).total).toBe(300); // 1 kW × 200 = 200 < energy 300
   });
+  test("three-month bills triple the slab limits and monthly charges", () => {
+    const t = f({ groups: [{ maxUnits: null, slabs: [[100, 3], [null, 5]] }], fixed: { perConnection: [[null, 30]] } });
+    expect(computeGeneric(t, { billDate: "2025-06-01", units: 320, months: 3, connectedLoadW: 0, scheme: false })).toMatchObject({ energy: 300 * 3 + 20 * 5, fixed: 90 });
+  });
   test("load rounded to the nearest quarter kW", () => {
     const t = f({ fixed: { perKw: [[null, 100]], kwRounding: "roundQuarter" } });
     expect(run(t, 2100).fixed).toBe(200); // 2.1 → 2.0

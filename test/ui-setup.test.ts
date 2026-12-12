@@ -94,3 +94,10 @@ test("changing two-month to monthly billing moves the current bill's expected en
   click(again, "[data-action=save-setup]");
   expect(load(st).cycles[0].expectedEndDate).toBe("2026-12-01");
 });
+
+test("West Bengal defaults to three-monthly bills", () => {
+  const root = document.createElement("div");
+  mount(root, fakeStorage());
+  fill(root, { state: "WB" });
+  expect(root.querySelector<HTMLSelectElement>("[name=months]")!.value).toBe("3");
+});

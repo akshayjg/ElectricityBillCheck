@@ -102,7 +102,7 @@ test("import rejects a backup whose inside is broken", () => {
   expect(importStore(bad((s) => { delete s.cycles[0].readings; })).ok).toBe(false);
   expect(importStore(bad((s) => { s.cycles[0].readings = [{ date: "2026-10-05", kwh: "x" }]; })).ok).toBe(false);
   expect(importStore(bad((s) => { s.setup.board = "mars"; })).ok).toBe(false);
-  expect(importStore(bad((s) => { s.setup.months = 3; })).ok).toBe(false);
+  expect(importStore(bad((s) => { s.setup.months = 4; })).ok).toBe(false);
   expect(importStore(JSON.stringify(good)).ok).toBe(true);
 });
 
@@ -110,4 +110,10 @@ test("unreadable saved data is kept aside before the app starts fresh", () => {
   const st = fakeStorage({ "detective.v1": "{broken" });
   expect(load(st)).toEqual(emptyStore());
   expect(st.getItem("detective.v1.unreadable")).toBe("{broken");
+});
+
+test("a three-month billing setup is valid and its cycle runs 90 days", () => {
+  const s3 = startCycle({ ...emptyStore(), setup: { board: "other", months: 3, phase: "1", connectedLoadW: 3000, bpl: false, lang: "en" } }, "2026-10-01", 5000);
+  expect(s3.cycles[0].expectedEndDate).toBe("2026-12-30");
+  expect(importStore(exportStore(s3)).ok).toBe(true);
 });

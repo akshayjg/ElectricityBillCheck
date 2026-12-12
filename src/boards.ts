@@ -1,14 +1,14 @@
 // Everything tariff-specific hangs off a board. A board without `estimate` runs units-only (no rupees, no line).
 import { today } from "./engine/dates";
 import { computeBill } from "./engine/compute";
-import { computeGeneric, linesForTariff, type Scheme } from "./engine/generic";
+import { computeGeneric, linesForTariff, type BillMonths, type Scheme } from "./engine/generic";
 import { STATE_TARIFFS, VERIFIED_STATES } from "./tariff/states/index";
 
 /** "kseb" (Kerala, its own tested calculator), "other" (units only), or a state code with a tariff file, e.g. "TG". */
 export type BoardId = string;
 export type Setup = {
   board: BoardId;
-  months: 1 | 2;
+  months: BillMonths;
   phase: "1" | "3";
   connectedLoadW: number;
   bpl: boolean;
@@ -24,7 +24,7 @@ export type Board = {
   id: BoardId;
   live: boolean; // false = figures not yet matched against real bills (shown only in preview mode)
   estimate?: (units: number, setup: Setup, date: string) => Estimate;
-  lines?: (months: 1 | 2) => number[];
+  lines?: (months: BillMonths) => number[];
 };
 
 const KSEB: Board = {
@@ -68,7 +68,7 @@ export function boardFor(state: string, preview = isPreview()): BoardId {
 }
 
 export const schemeFor = (state: string): Scheme | undefined => STATE_TARIFFS[state]?.scheme;
-export const billingMonthsFor = (state: string): 1 | 2 | undefined => (state === "KL" ? 2 : STATE_TARIFFS[state]?.billingMonths);
+export const billingMonthsFor = (state: string): BillMonths | undefined => (state === "KL" ? 2 : STATE_TARIFFS[state]?.billingMonths);
 
 /** The board the screens should use: unverified state tariffs act as units-only unless preview mode is on. */
 export function activeBoard(s: Setup): Board {

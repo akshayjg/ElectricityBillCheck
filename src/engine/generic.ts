@@ -1,6 +1,9 @@
 // One calculator for every state's domestic tariff, driven by data files in src/tariff/states/.
 // All unit limits in the data are MONTHLY; a two-month bill doubles limits and monthly charges.
 
+/** Bill period in months: monthly, two-monthly or quarterly. */
+export type BillMonths = 1 | 2 | 3;
+
 /** [upTo monthly units (null = no limit), value] — the first row whose upTo ≥ units applies. */
 export type Step<T> = [upTo: number | null, value: T][];
 export type Slab = [upTo: number | null, rate: number]; // ₹/unit, telescopic within its group
@@ -53,7 +56,7 @@ export type StateTariffFile = {
   state: string; // STATES code
   discom: string; // whose tariff this is (other discoms in the state may differ)
   regulator: string;
-  billingMonths: 1 | 2;
+  billingMonths: BillMonths;
   periods: DomesticTariff[];
   scheme?: Scheme;
   sources: Source[];
@@ -61,7 +64,7 @@ export type StateTariffFile = {
   notes: string[];
 };
 
-export type GenericInput = { billDate: string; units: number; months: 1 | 2; connectedLoadW: number; scheme: boolean; phase?: "1" | "3" };
+export type GenericInput = { billDate: string; units: number; months: BillMonths; connectedLoadW: number; scheme: boolean; phase?: "1" | "3" };
 export type GenericResult = {
   provisional: boolean;
   energy: number;
@@ -175,7 +178,7 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
 }
 
 /** Units where the bill jumps: each group boundary, plus the scheme's limit, scaled to the bill. */
-export function linesForTariff(f: StateTariffFile, date: string, months: 1 | 2): number[] {
+export function linesForTariff(f: StateTariffFile, date: string, months: BillMonths): number[] {
   const { t } = periodFor(f, date);
   const lines = new Set(t.groups.map((g) => g.maxUnits).filter((x): x is number => x !== null));
   if (f.scheme?.kind === "zeroBillUpTo") lines.add(f.scheme.units);

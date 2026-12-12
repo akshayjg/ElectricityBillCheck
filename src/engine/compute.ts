@@ -1,10 +1,11 @@
 import { LT1_DOMESTIC, type Tariff } from "../tariff/lt1-domestic";
+import type { BillMonths } from "./generic";
 
 export type Phase = "1" | "3";
 
 export type BillInput = {
   billDate: string; // ISO date; picks the tariff
-  months: 1 | 2; // monthly or two-month bill
+  months: BillMonths; // monthly, two-month (KSEB) or three-month bill
   units: number;
   phase: Phase;
   connectedLoadW: number;

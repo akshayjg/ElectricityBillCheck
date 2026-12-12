@@ -189,4 +189,5 @@ export const en: Record<string, string> = {
   "about.state.jump": "Going from {n} to {m} units adds about {jump}.",
   "about.state.gaps": "Not yet confirmed (checked against real bills before these figures are switched on for everyone)",
   "about.state.sources": "Official sources",
+  "setup.months.3": "Every 3 months",
 };
