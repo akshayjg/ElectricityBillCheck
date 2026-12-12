@@ -21,6 +21,7 @@ export type DomesticTariff = {
     perKw?: Step<number>; // ₹/kW/month by monthly units
     perKwByLoad?: [upToKw: number | null, rupees: number][]; // ₹/kW/month, rate chosen by the (rounded) sanctioned load
     perConnectionByLoad?: [upToKw: number | null, rupees: number][]; // ₹/month, chosen by the (rounded) sanctioned load
+    perKwTiered?: [upToKw: number | null, rupees: number][]; // ₹/kW/month in load bands, each band at its own rate
     perConnectionByPhase?: { single: number; three: number }; // ₹/month
     // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW; round = nearest kW; roundQuarter = nearest 0.25 kW
     kwRounding?: "exact" | "ceil" | "ceilHalf" | "round" | "roundQuarter";
@@ -91,6 +92,17 @@ function energyPaise(t: DomesticTariff, units: number, months: number, cap = uni
   return sum;
 }
 
+function tieredKwPaise(tiers: [number | null, number][], kw: number): number {
+  let prev = 0, sum = 0;
+  for (const [upTo, rate] of tiers) {
+    const take = Math.max(0, (upTo === null ? kw : Math.min(kw, upTo)) - prev);
+    sum += Math.round(take * paise(rate));
+    if (upTo === null || kw <= upTo) break;
+    prev = upTo;
+  }
+  return sum;
+}
+
 export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResult {
   if (!Number.isInteger(b.units) || b.units < 0) throw new Error("units must be a whole number ≥ 0");
   const { t, provisional } = periodFor(f, b.billDate);
@@ -107,6 +119,7 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
     (t.fixed?.perConnection ? paise(pick(t.fixed.perConnection, b.units, m)) * m : 0) +
     (t.fixed?.perKw ? Math.round(paise(pick(t.fixed.perKw, b.units, m)) * kw) * m : 0) +
     (t.fixed?.perKwByLoad ? Math.round(paise(t.fixed.perKwByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * kw) * m : 0) +
+    (t.fixed?.perKwTiered ? tieredKwPaise(t.fixed.perKwTiered, kw) * m : 0) +
     (t.fixed?.perConnectionByLoad ? paise(t.fixed.perConnectionByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * m : 0) +
     (t.fixed?.perConnectionByPhase ? paise(b.phase === "3" ? t.fixed.perConnectionByPhase.three : t.fixed.perConnectionByPhase.single) * m : 0);
   const customer = t.customer ? paise(pick(t.customer, b.units, m)) * m : 0;

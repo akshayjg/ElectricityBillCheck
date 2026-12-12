@@ -155,6 +155,12 @@ describe("load-based fixed charges and rounding", () => {
     expect(run(perUnit, 0, 100).surcharge).toBe(70);
     expect(run(perUnit, 0, 101).surcharge).toBe(101);
   });
+  test("fixed per kW charged in load bands (first 5 kW at one rate, next 5 at another…)", () => {
+    const t = f({ fixed: { perKwTiered: [[5, 20], [10, 30], [null, 50]], kwRounding: "ceil" } });
+    expect(run(t, 3000).fixed).toBe(60); // 3 × 20
+    expect(run(t, 7000).fixed).toBe(160); // 5 × 20 + 2 × 30
+    expect(run(t, 12000).fixed).toBe(350); // 100 + 150 + 2 × 50
+  });
   test("load rounded to the nearest quarter kW", () => {
     const t = f({ fixed: { perKw: [[null, 100]], kwRounding: "roundQuarter" } });
     expect(run(t, 2100).fixed).toBe(200); // 2.1 → 2.0
