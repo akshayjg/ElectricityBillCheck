@@ -10,8 +10,13 @@ export const PB: StateTariffFile = {
     {
       effectiveFrom: "2026-04-01", // Ch. 6 §6.11: applicable from 1 April 2026, operative till 31 March 2027
       effectiveTo: "2027-03-31",
-      // Annexure II SVI.3.2 (p.262), load >2 kW & ≤7 kW: 0–300 kWh 4.25, above 300 kWh 7.05 (telescopic)
-      groups: [{ maxUnits: null, slabs: [[300, 4.25], [null, 7.05]] }],
+      // Annexure II SVI.3.1–3.3 (p.262): the first 300 kWh rate depends on sanctioned load; above 300 kWh ₹7.05 for all.
+      groups: [{ maxUnits: null, slabs: [[300, 4.25], [null, 7.05]] }], // >2–7 kW (also used above 20 kW, see gaps)
+      groupsByLoad: [
+        [2, [{ maxUnits: null, slabs: [[300, 3.85], [null, 7.05]] }]], // SVI.3.1 load up to 2 kW
+        [7, [{ maxUnits: null, slabs: [[300, 4.25], [null, 7.05]] }]], // SVI.3.2 load >2 kW up to 7 kW
+        [20, [{ maxUnits: null, slabs: [[300, 5.0], [null, 7.05]] }]], // SVI.3.3 load >7 kW up to 20 kW
+      ],
       // SVI.3.1–3.3: ₹50 / 70 / 100 per kW; GC 9(b) (p.244): levied on 80% of sanctioned load → 40 / 56 / 80
       // >20 kW is ₹130/kVA (SVI.3.4) → 104 on 80%, treating kW ≈ kVA
       fixed: { perKwByLoad: [[2, 40], [7, 56], [20, 80], [null, 104]] },
@@ -27,7 +32,7 @@ export const PB: StateTariffFile = {
     { title: "PSERC Tariff Order FY 2026-27 for PSPCL — Chapter 6 (signed 06.03.2026)", url: "https://pserc.punjab.gov.in/pages/Chapter%206%20TO-2026-27.pdf", local: "docs/source/PB/Chapter-6-TO-2026-27.pdf", pages: "Table 6.2 p.226; GoP subsidy memo p.232; §6.11" },
   ],
   gaps: [
-    "Energy rate depends on sanctioned load: only the >2–7 kW band (₹4.25 up to 300 kWh) is modelled. ≤2 kW pays ₹3.85 and >7–20 kW pays ₹5.00 on the first 300 kWh (above 300 kWh all pay ₹7.05). Loads above 20 kW are billed on kVAh at ₹6.20 (all units) and are not modelled.",
+    "Loads above 20 kW are billed on kVAh at ₹6.20 (all units, SVI.3.4); not modelled — the >2–7 kW rates are used.",
     "Fixed charge above 20 kW is ₹130/kVA of contract demand; modelled as ₹104/kW (80%) assuming kW ≈ kVA.",
     "Slabs assumed telescopic (first 300 kWh at the low rate); the schedule lists '0–300 kWh' and 'Above 300 kWh' without saying so explicitly.",
     "Electricity duty, infrastructure development cess and other government levies are excluded from the tariff (GC 2) and their rates were not in the documents read: not included.",

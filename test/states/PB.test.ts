@@ -34,3 +34,12 @@ test("period: FY 2026-27 only; later dates provisional, earlier unknown", () => 
   expect(at(600, { billDate: "2027-05-01" }).provisional).toBe(true);
   expect(() => at(600, { billDate: "2026-03-15" })).toThrow(/no tariff/i);
 });
+
+test("first-300 rate depends on load: ₹3.85 up to 2 kW, ₹4.25 to 7 kW, ₹5.00 to 20 kW (SVI.3.1–3.3)", () => {
+  const e = (units: number, connectedLoadW: number) =>
+    computeGeneric(PB, { billDate: "2026-08-01", units, months: 1, connectedLoadW, scheme: false }).energy;
+  expect(e(100, 1500)).toBe(385);
+  expect(e(100, 5000)).toBe(425);
+  expect(e(100, 10000)).toBe(500);
+  expect(e(301, 10000)).toBe(300 * 5 + 7.05); // telescopic: above 300 at ₹7.05
+});
