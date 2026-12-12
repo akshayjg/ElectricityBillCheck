@@ -182,6 +182,12 @@ describe("load-based fixed charges and rounding", () => {
     expect(run(t, 7500, 301).energy).toBe(1507.05);
     expect(run(t, 25000, 100).energy).toBe(425); // no band matches above 20 kW: default groups
   });
+  test("fixed-charge rules chosen by sanctioned load band, else the default rule", () => {
+    const t = f({ fixed: { perKw: [[300, 0], [null, 50]] }, fixedByLoad: [[5, { perKw: [[300, 0], [null, 50]] }], [null, { perKw: [[null, 75]] }]] });
+    expect(run(t, 3000, 200).fixed).toBe(0);
+    expect(run(t, 3000, 301).fixed).toBe(150);
+    expect(run(t, 6000, 200).fixed).toBe(450);
+  });
   test("load rounded to the nearest quarter kW", () => {
     const t = f({ fixed: { perKw: [[null, 100]], kwRounding: "roundQuarter" } });
     expect(run(t, 2100).fixed).toBe(200); // 2.1 → 2.0

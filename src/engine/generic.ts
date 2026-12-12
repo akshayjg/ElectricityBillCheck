@@ -12,23 +12,27 @@ export type Slab = [upTo: number | null, rate: number]; // ₹/unit, telescopic 
  */
 export type Group = { maxUnits: number | null; slabs: Slab[] };
 
+export type Fixed = {
+  perConnection?: Step<number>; // ₹/month by monthly units
+  perKw?: Step<number>; // ₹/kW/month by monthly units
+  perKwByLoad?: [upToKw: number | null, rupees: number][]; // ₹/kW/month, rate chosen by the (rounded) sanctioned load
+  perConnectionByLoad?: [upToKw: number | null, rupees: number][]; // ₹/month, chosen by the (rounded) sanctioned load
+  perKwTiered?: [upToKw: number | null, rupees: number][]; // ₹/kW/month in load bands, each band at its own rate
+  perConnectionByPhase?: { single: number; three: number }; // ₹/month
+  // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW; round = nearest kW; roundQuarter = nearest 0.25 kW
+  kwRounding?: "exact" | "ceil" | "ceilHalf" | "round" | "roundQuarter";
+  minKw?: number;
+};
+
 export type DomesticTariff = {
   effectiveFrom: string; // ISO date, inclusive
   effectiveTo: string; // ISO date, inclusive
   groups: Group[];
   /** Energy groups that depend on sanctioned load: the first band whose upToKw ≥ the load replaces `groups`. */
   groupsByLoad?: [upToKw: number | null, groups: Group[]][];
-  fixed?: {
-    perConnection?: Step<number>; // ₹/month by monthly units
-    perKw?: Step<number>; // ₹/kW/month by monthly units
-    perKwByLoad?: [upToKw: number | null, rupees: number][]; // ₹/kW/month, rate chosen by the (rounded) sanctioned load
-    perConnectionByLoad?: [upToKw: number | null, rupees: number][]; // ₹/month, chosen by the (rounded) sanctioned load
-    perKwTiered?: [upToKw: number | null, rupees: number][]; // ₹/kW/month in load bands, each band at its own rate
-    perConnectionByPhase?: { single: number; three: number }; // ₹/month
-    // ceil = part of a kW counts as a whole kW; ceilHalf = up to the next 0.5 kW; round = nearest kW; roundQuarter = nearest 0.25 kW
-    kwRounding?: "exact" | "ceil" | "ceilHalf" | "round" | "roundQuarter";
-    minKw?: number;
-  };
+  fixed?: Fixed;
+  /** Fixed-charge rules that depend on sanctioned load: the first band whose upToKw ≥ the load replaces `fixed`. */
+  fixedByLoad?: [upToKw: number | null, fixed: Fixed][];
   customer?: Step<number>; // ₹/month (customer charge, meter rent…) by monthly units
   duty?: { kind: "pctEnergy" | "pctEnergyFixed" | "perUnit"; value: number }; // % or ₹/unit
   roundTotal?: boolean; // the bill is rounded to the nearest rupee
@@ -119,19 +123,20 @@ export function computeGeneric(f: StateTariffFile, b: GenericInput): GenericResu
 
   const loadKw = b.connectedLoadW / 1000;
   const energy = energyPaise(t, b.units, m, b.units, loadKw);
+  const fx = t.fixedByLoad?.find(([upTo]) => upTo === null || loadKw <= upTo)?.[1] ?? t.fixed;
   let kw = b.connectedLoadW / 1000;
-  if (t.fixed?.kwRounding === "ceil") kw = Math.ceil(kw);
-  if (t.fixed?.kwRounding === "ceilHalf") kw = Math.ceil(kw * 2) / 2;
-  if (t.fixed?.kwRounding === "round") kw = Math.round(kw);
-  if (t.fixed?.kwRounding === "roundQuarter") kw = Math.round(kw * 4) / 4;
-  kw = Math.max(kw, t.fixed?.minKw ?? 0);
+  if (fx?.kwRounding === "ceil") kw = Math.ceil(kw);
+  if (fx?.kwRounding === "ceilHalf") kw = Math.ceil(kw * 2) / 2;
+  if (fx?.kwRounding === "round") kw = Math.round(kw);
+  if (fx?.kwRounding === "roundQuarter") kw = Math.round(kw * 4) / 4;
+  kw = Math.max(kw, fx?.minKw ?? 0);
   const fixed =
-    (t.fixed?.perConnection ? paise(pick(t.fixed.perConnection, b.units, m)) * m : 0) +
-    (t.fixed?.perKw ? Math.round(paise(pick(t.fixed.perKw, b.units, m)) * kw) * m : 0) +
-    (t.fixed?.perKwByLoad ? Math.round(paise(t.fixed.perKwByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * kw) * m : 0) +
-    (t.fixed?.perKwTiered ? tieredKwPaise(t.fixed.perKwTiered, kw) * m : 0) +
-    (t.fixed?.perConnectionByLoad ? paise(t.fixed.perConnectionByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * m : 0) +
-    (t.fixed?.perConnectionByPhase ? paise(b.phase === "3" ? t.fixed.perConnectionByPhase.three : t.fixed.perConnectionByPhase.single) * m : 0);
+    (fx?.perConnection ? paise(pick(fx.perConnection, b.units, m)) * m : 0) +
+    (fx?.perKw ? Math.round(paise(pick(fx.perKw, b.units, m)) * kw) * m : 0) +
+    (fx?.perKwByLoad ? Math.round(paise(fx.perKwByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * kw) * m : 0) +
+    (fx?.perKwTiered ? tieredKwPaise(fx.perKwTiered, kw) * m : 0) +
+    (fx?.perConnectionByLoad ? paise(fx.perConnectionByLoad.find(([upTo]) => upTo === null || kw <= upTo)![1]) * m : 0) +
+    (fx?.perConnectionByPhase ? paise(b.phase === "3" ? fx.perConnectionByPhase.three : fx.perConnectionByPhase.single) * m : 0);
   let customer = t.customer ? paise(pick(t.customer, b.units, m)) * m : 0;
   if (t.minimum) {
     const floor = paise(b.phase === "3" ? t.minimum.three : t.minimum.single) * m;
