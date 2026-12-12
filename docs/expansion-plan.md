@@ -89,3 +89,17 @@ Start with **Stage A** (all states, units only, with a "set your own line" optio
   3. How fuel surcharge (FSA) appears on the bill.
   4. ~~The FY 2026-27 order~~: read. Domestic rates are unchanged, valid 01.04.2026–31.03.2027 (`docs/source/telangana/TGERC-RST-order-FY2026-27.pdf`), so current figures are no longer provisional.
 - **Needed from you:** photos of 5 recent Telangana bills, ideally including one around 100 units, one just over 200, and one with Gruha Jyothi.
+
+## Status update (12 Dec 2026): every state and UT has a tariff file
+
+- **One engine for every state:** `src/engine/generic.ts`, driven by data files in `src/tariff/states/<CODE>.ts`. It reproduces Kerala's 1,050-row ready reckoner and Telangana's calculator exactly.
+- **35 tariff files from official regulator orders** (all states and UTs except Kerala, which keeps its own tested calculator). Each file has hand-worked tests citing the order, a `sources` list (official URLs; PDF text extracts in `docs/source/<CODE>/`), and a `gaps` list of what the order didn't settle (usually electricity duty and fuel surcharge).
+- **Live:** Kerala only. Every other state runs **units-only** until real bills confirm its figures. `VERIFIED_STATES` in `src/tariff/states/index.ts` lists the states that are switched on; see `docs/verifying-a-state.md`. Open the app with `?preview` to see unverified figures for checking.
+- **Free-power schemes modelled** (where an official document confirmed them): Telangana Gruha Jyothi (200), Punjab (300/month), Bihar (125). Others (Delhi, Karnataka, Jharkhand, Andhra Pradesh SC/ST, Chhattisgarh) are listed as gaps.
+- **Known limits:**
+  - quarterly bills (West Bengal);
+  - energy rates that depend on load (Punjab);
+  - per-kW minimum charges (Nagaland);
+  - category limits by load (Haryana Category I);
+  - Delhi's last tariff order is 2021, still in force;
+  - Nagaland and West Bengal have no 2026-27 order found, so their figures show as provisional.
