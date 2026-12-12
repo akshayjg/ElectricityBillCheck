@@ -1,3 +1,5 @@
 node_modules/
 dist/
 .superpowers/
+# Official source PDFs stay on disk only (large); their .txt extracts + URLs in each state file are versioned.
+docs/source/**/*.pdf
