@@ -49,3 +49,10 @@ test("every content translation covers all drain cards (all four fields) and all
     for (const a of APPLIANCE_DEFAULTS) expect(c!.appliances[a.id], `${code}: appliance ${a.id}`).toBeTruthy();
   }
 });
+
+test("numbered-step lines keep the same number of steps as English", () => {
+  const steps = Object.keys(en).filter((k) => en[k].includes("|"));
+  for (const [code, dict] of Object.entries(DICTIONARIES)) {
+    for (const k of steps) expect(dict![k].split("|").length, `${code}: ${k}`).toBe(en[k].split("|").length);
+  }
+});
